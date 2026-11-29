@@ -84,7 +84,6 @@ The MA10P-V2 front panel is shown below:
 
 Limitations:
 
-- The current firmware does not support outputting raw measurement data (RTCM3).
 - When external QZSS/correction data are input, only DGS-format data streams are supported. Raw L6D Frame data are not currently supported.
 - MADOCA version(MA10P-V2-PPP) only support PPP/RTK float mode w/o PPP-AR.
 - CLAS version(MA10P-V2-CLAS) support CLAS/PPP-RTK.
@@ -139,13 +138,13 @@ By default, NMEA sentences are output over USB serial （SERIAL-A） and BLE.
 
 #### Serial port
 
-For NMEA output over USB, select `SERIAL-A` at 230400 bps (check the COM port in Device Manager).
+For the default NMEA output over USB, select `SERIAL-A` at 230400 bps (check the COM port in Device Manager).
 
 ![USB Serial port](../../../images/ma-10p/v2/usb-serial-com-port.png)
 
 By default, NMEA can also be output through the 6P UART for use with other TTL devices. If you do not need this function, you can ignore it.
 
-On the Advanced page (`/advanced.html`), enable `Forward QZS6C Data to External Port` to output L6 correction data through the 6P UART (6-pin JST) at 230400 bps. Starting with firmware version `1.0.8.1498`, the Advanced page supports configuring simultaneous L6 correction data output through the 6P UART at 230400 bps and USB `SERIAL-B` at 115200 bps. To receive L6 data over USB, select `SERIAL-B` and set your serial application to 115200 bps.
+With firmware version `1.0.8.1498` or later, find **Forward L6 Data** under **QZS6C / L6** on the Advanced page (`/advanced.html`). In **L6 output ports**, check **6P UART**, **USB(SERIAL-B)**, or both. The output format is **DGS/L6**. Both ports use 115200 bps and can output the same L6 stream simultaneously. Click **Apply** to save the settings.
 
 In AP mode, open `http://192.168.4.1/advanced.html`.
 
@@ -153,6 +152,18 @@ In AP mode, open `http://192.168.4.1/advanced.html`.
 
 
 If you know the MA10P-V2 IP address, like 10.10.168.197, you could navigate to this page `http://10.10.168.197/advanced.html` 
+
+#### Raw data and L6 subframe
+
+> **Note:** Starting with firmware version `1.0.8.1498`, the MA10P-V2 supports outputting raw GNSS observations and L6 correction data simultaneously over USB.
+
+Open the Advanced page (`/advanced.html`) and configure both outputs.
+
+1. Enable **RTCM3 Output**. Receive the RTCM3 observation stream on USB `SERIAL-A` at 230400 bps.
+2. Under **Forward L6 Data**, select **USB(SERIAL-B)**. Receive the **DGS/L6** stream on USB `SERIAL-B` at 115200 bps.
+3. Click **Apply** to save the settings.
+
+For testing with external software, we recommend [MRTKLIB](https://github.com/h-shiono/MRTKLIB), which supports the DGS format by default.
 
 #### goRTKBase utility
 
