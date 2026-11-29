@@ -165,15 +165,6 @@ Open the Advanced page (`/advanced.html`) and configure both outputs.
 
 For testing with external software, we recommend [MRTKLIB](https://github.com/h-shiono/MRTKLIB), which supports the DGS format by default.
 
-#### goRTKBase utility
-
-You can also download [goRTKBase](../../../software/gortkbase/latest/goRTKBase-windows-amd64.zip) for testing and evaluation.
-
-![](../../../images/ma-10p/v2/gortkbase-main-01.png)
-
-
->Some goRTKBase features may not be supported by the MA-10P-V2.goRTKBase is currently still in the testing phase. If you have any questions or suggestions, please email info@datagnss.com.
-
 ## Notes
 
 - Use the receiver in an open-sky environment for best PPP performance.
