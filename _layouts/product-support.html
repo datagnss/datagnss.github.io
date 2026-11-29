@@ -1,0 +1,24 @@
+---
+layout: page
+---
+{% assign product = site.data[page.product] %}
+<h1>{{ product.name | escape }}</h1>
+<p><img src="{{ product.image | relative_url }}" width="380" alt="{{ product.name | escape }}"></p>
+{% for section in product.sections %}
+  <section>
+    <h2>{{ section.title | escape }}</h2>
+    <ul>
+      {% for link in section.links %}
+        {% assign url = link.url %}
+        {% assign first_character = url | slice: 0, 1 %}
+        {% if first_character == '/' %}
+          {% assign url = url | relative_url %}
+        {% endif %}
+        <li>
+          <a href="{{ url | escape }}">{{ link.label | escape }}</a><br>
+          {{ link.description | escape }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

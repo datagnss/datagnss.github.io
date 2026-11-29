@@ -1,0 +1,33 @@
+name: NANO RTK Receiver Pro
+image: /images/gnss/NANO-RTK-with-case-ant-bg-760x.png
+sections:
+  - title: Get started
+    links:
+      - label: Quick Start Guide
+        url: /gnss/rtk_receiver/NANO/nano-rtk-receiver-pro-guide/
+        description: Connect to SW Maps over Bluetooth, configure NTRIP, and check RTK status.
+      - label: Receiver documentation
+        url: /gnss/rtk_receiver/NANO/nano-rtk-receiver-esp32/
+        description: Find hardware specifications, pinout, connection options, and receiver settings.
+  - title: Firmware and tools
+    links:
+      - label: Identify your hardware revision
+        url: /gnss/rtk_receiver/NANO/find-v32-and-v35/
+        description: Confirm whether you have V3.2 or V3.5 before choosing firmware.
+      - label: V3.2 USB firmware update
+        url: /gnss/rtk_receiver/NANO/nano-flasher-for-v32/
+        description: Follow this route for V3.2 units on 1.0.5 without a Firmware Update page.
+      - label: V3.5 online firmware flasher
+        url: https://nano.gnsslab.net/flasher/
+        description: Open the online flasher for V3.5.
+      - label: NANO Toolbox User Manual
+        url: /common/nano-toolbox-user-manual/
+        description: Find the Toolbox download and learn how to connect and configure your receiver.
+  - title: RTK and PPK workflows
+    links:
+      - label: Configure a base and rover
+        url: /common/common_setup_base_rover/
+        description: Set up a base to send corrections to a rover.
+      - label: PPK with the NANO RTK Receiver Pro
+        url: /common/common_ppk_guide/
+        description: Record raw observations and post-process them after the survey.
