@@ -40,9 +40,15 @@ It also supports online firmware updates through the web interface.
 | V3.2 | NANO RTK Receiver Pro | [Update firmware with NANO RTK Flasher](../nano-rtk-flasher-user-guide/#update-your-device) |
 | V3.5 | NANO RTK Receiver v3.5 | [Online firmware flasher](https://nano.gnsslab.net/flasher/) |
 
-Starting with firmware version `1.0.8.1497`, you can start an online update from the **Firmware Update** page in the NANO web interface. The receiver automatically downloads and installs the firmware. Future firmware releases will be distributed through this page, and separate firmware downloads will no longer be published.
+**Online firmware updates**
 
-How to identify V3.2 and V3.5, please refer to [this guide](../find-v32-and-v35/).
+Starting with firmware version `1.0.8.1497`, open **Firmware Update** in the NANO web interface to start an online update. The receiver downloads and installs the firmware automatically.
+
+Future firmware releases will be available through **Firmware Update**. Separate firmware downloads will no longer be published.
+
+**Hardware identification**
+
+[How to identify V3.2 and V3.5](../find-v32-and-v35/)
 
 ### 2.2 Supported software
 
@@ -304,9 +310,24 @@ Now you could navigate to main page, and you will see the ntrip client connectio
 
 #### 3.4.4 Base Station Data Stream Requirements
 
-In Rover mode, the NANO RTK Receiver requires an RTCM 3.x correction stream from a base station. The stream must include the base station position (RTCM 1005 or 1006) and continuous GNSS observation messages. MSM4, MSM5, and MSM7 are all supported. The stream only needs one of these MSM formats for each constellation it provides.
+In Rover mode, the NANO RTK Receiver requires a base station correction stream with the following messages.
 
-To check compatibility, ask your correction service provider to confirm that its RTCM 3.x stream includes MSM4, MSM5, or MSM7 observations and an RTCM 1005 or 1006 message containing the base station position.
+- **RTCM version** — RTCM 3.x.
+- **Base station position** — RTCM 1005 or 1006.
+- **GNSS observations** — Continuous MSM4, MSM5, MSM6, or MSM7 messages. One of these MSM formats is sufficient for each constellation in the stream.
+
+**Supported constellations and signals by receiver version**
+
+| Constellation | L1 + L5 version | L1 + L2 version |
+| --- | --- | --- |
+| GPS / QZSS | L1 C/A, L5 | L1 C/A, L2 |
+| Galileo | E1, E5a | E1, E5b |
+| BeiDou | B1I, B2a | B1I, B2I |
+| GLONASS | G1 | G1, G2 |
+
+> **Default shipping configuration** — We ship the **L1 + L5** version by default and recommend it for most users. The modern L5 signal design improves resistance to interference and helps reduce multipath errors. If your correction service provider confirms that you need **L1 + L2**, or if you know your setup specifically requires it, request the **L1 + L2 version** in your order notes.
+
+Before using a correction stream, ask your correction service provider, CORS operator, or base station operator to confirm that the stream meets the RTCM message requirements above and carries observations for the constellations and signals listed for your receiver version.
 
 ### 3.5 Work with Android device
 
