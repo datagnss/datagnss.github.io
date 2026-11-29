@@ -37,8 +37,10 @@ It also supports online firmware updates through the web interface.
 
 | Hardware Version | Web Page Version | Latest Version |
 | --- | --- | --- |
-| V3.2 | NANO RTK Receiver Pro | nano.rtk.s3.15.1.0.7.rc.794 |
+| V3.2 | NANO RTK Receiver Pro | [Update firmware with NANO RTK Flasher](../nano-rtk-flasher-user-guide/#update-your-device) |
 | V3.5 | NANO RTK Receiver v3.5 | [Online firmware flasher](https://nano.gnsslab.net/flasher/) |
+
+Starting with firmware version `1.0.8.1497`, you can start an online update from the **Firmware Update** page in the NANO web interface. The receiver automatically downloads and installs the firmware. Future firmware releases will be distributed through this page, and separate firmware downloads will no longer be published.
 
 How to identify V3.2 and V3.5, please refer to [this guide](../find-v32-and-v35/).
 
