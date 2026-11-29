@@ -144,7 +144,7 @@ For the default NMEA output over USB, select `SERIAL-A` at 230400 bps (check the
 
 By default, NMEA can also be output through the 6P UART for use with other TTL devices. If you do not need this function, you can ignore it.
 
-With firmware version `1.0.8.1498` or later, find **Forward L6 Data** under **QZS6C / L6** on the Advanced page (`/advanced.html`). In **L6 output ports**, check **6P UART**, **USB(SERIAL-B)**, or both. The output format is **DGS/L6**. Both ports use 115200 bps and can output the same L6 stream simultaneously. Click **Apply** to save the settings.
+With firmware version `1.0.8.1498` or later, find **Forward L6 Data** under **QZS6C / L6** on the Advanced page (`/advanced.html`). In **L6 output ports**, check **6P UART** (115200 bps), **USB(SERIAL-B)** (115200 bps), or both. The two ports can output the same **DGS/L6** stream simultaneously. Click **Apply** to save the settings.
 
 In AP mode, open `http://192.168.4.1/advanced.html`.
 
