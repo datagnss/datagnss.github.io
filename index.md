@@ -285,7 +285,6 @@
         <div class="support-card support-card--wide">
             <h2 id="resource-and-download">Resource and download</h2>
             <ul class="support-list">
-                <li><a href="/rtk-board/files/Satrack_client_V1.31.007.zip">Download the latest Satrack v1.31.007</a></li>
                 <li><a href="/rtk-board/files/CP210x_Universal_Windows_Driver.zip">CP210x Windows Drivers</a></li>
                 <li><a href="/rtk-board/files/drivers/Windows-CH340-Driver.zip">CH34x Drivers (Windows)</a></li>
                 <li><a href="/rtk-board/files/drivers/CH341SER_MAC.ZIP">CH34x Drivers (Mac)</a></li>
