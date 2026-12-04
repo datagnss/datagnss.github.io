@@ -1,25 +1,19 @@
 ---
 ---
-{% capture json %}
 [
-  {% for pg in site.pages %}
-  {% if pg.title != nil and pg.search != false %}
+{%- assign searchable_entries = site.pages | concat: site.documents -%}
+{%- assign separator = '' -%}
+{%- for entry in searchable_entries -%}
+  {%- if entry.title and entry.search != false -%}
+    {{ separator }}
     {
-      "title"    : "{{ pg.title | escape }}",
-      "url"      : "{{ site.url }}{{ pg.url }}"
-    } ,
-  {% endif %}
-  {% endfor %}
-
-  {% for doc in site.documents %}
-    {
-      "title"    : "{{ doc.title | escape }}",
-      "category" : "{{ doc.categories[0] | xml_escape }}",
-      {% if site.simple_jekyll_search.fulltext %}"content": {{ doc.content | markdownify | strip_html | replace:'"','' | jsonify | replace:'\n',' ' | replace:'   ',' ' | replace:'  ',' ' | replace:'\',' ' }},{% endif %}
-      "url"      : "{{ site.url }}{{ doc.url }}"
-    } {% unless forloop.last %},{% endunless %}
-  {% endfor %}
+      "title": {{ entry.title | escape | jsonify }},
+      "url": {{ entry.url | relative_url | escape | jsonify }}
+      {%- if site.simple_jekyll_search.fulltext -%}
+        ,"content": {{ entry.content | markdownify | strip_html | normalize_whitespace | jsonify }}
+      {%- endif -%}
+    }
+    {%- assign separator = ',' -%}
+  {%- endif -%}
+{%- endfor -%}
 ]
-{% endcapture %}
-
-{{ json | lstrip }}

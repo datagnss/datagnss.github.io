@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <style>
 .support-home {
     --bg: #f6f1e7;
@@ -96,6 +99,21 @@
     font-size: clamp(2.4rem, 4.2vw, 4.6rem);
     line-height: 0.98;
     letter-spacing: -0.04em;
+}
+
+.support-search {
+    position: relative;
+    margin-top: 20px;
+}
+
+.support-search input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
 }
 
 .support-hero p {
@@ -215,6 +233,9 @@
     <section class="support-hero">
         <div class="support-kicker">DATAGNSS Support Center</div>
         <h1>Support center</h1>
+        <div class="support-search">
+            {% include header-search.html %}
+        </div>
     </section>
 
     <section class="support-grid">
