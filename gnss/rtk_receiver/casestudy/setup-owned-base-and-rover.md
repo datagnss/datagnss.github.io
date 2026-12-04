@@ -45,7 +45,7 @@ Check the label on your Telemetry radios for the communication baud rate — thi
 
 The picture below shows a pair of Telemetry radios with two antennas: one long antenna (~40 cm) with about 15 dB gain (typically used for transmitting at the base station), and one short antenna (~12cm) with about 5 dB gain (used on the receiving end).
 
-![](../../../images/gnss/nano/nano+radio-main-00.jpg)
+![](../../../images/gnss/nano/nano+radio-main-00.png)
 (Telemetry radio with 5dB gain radio antenna)
 
 ![](../../../images/gnss/nano/nano+radio-15db-radio-ant.png)
@@ -71,7 +71,7 @@ The picture below shows a pair of Telemetry radios with two antennas: one long a
 
 ![](../../../images/gnss/nano/nano+radio-main-02.jpg)
 
-![](../../../images/gnss/nano/nano+radio-main-04.jpg)
+![](../../../images/gnss/nano/nano+radio-main-04.png)
 
 
 - Mount the NANO RTK and the RTK antenna. For base stations we recommend the **[AT400](https://www.datagnss.com/collections/rtk-antenna/products/at400-multi-band-antenna-for-rtk)** antenna.  
