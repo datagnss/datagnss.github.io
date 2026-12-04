@@ -352,31 +352,8 @@ The details operation steps refer to the below link:
 
 ### 4.1 update firmware from web [Recommended]
 
-The NANO RTK Receiver is based on the ESP32-S3 platform, offering powerful data processing capabilities and supporting various connectivity options such as WiFi and Bluetooth.
+Starting with firmware version `1.0.8.1497`, the NANO RTK Receiver v3.5 automatically checks for newer official firmware when you open **Update** and select **Online Update**.
 
-{% capture note_web_upgrade %}
-Starting from firmware version 1.0.6.300, upgrading firmware directly from the web page is supported.
-{% endcapture %}
-{% include blocknote.html title="Note" content=note_web_upgrade %}
+When a newer version is available, the receiver downloads and verifies it automatically. Once the page shows **Ready to update**, select **Update firmware** to install it.
 
-By flashing different firmware onto the NANO RTK Receiver, additional functionalities can be achieved.
-
-
-![](../../../images/gnss/nano/firmware_update_01.png)
-
-Choose firmware (*.dgfm, *.dgfw)
-
-![](../../../images/gnss/nano/firmware_update_03.png)
-
-Then press "Upload & Update"
-
-![](../../../images/gnss/nano/firmware_update_02.png)
-
-When the progress bar reaches 100%, the upgrade is complete.
-
-{% capture note_upload_http_error %}
-After upgrading to 100%, there is a small chance that the following message may appear: "Failed to upload firmware: HTTP error! status: 0." In this case, you can ignore the message and press "Home" to return to the homepage.
-{% endcapture %}
-{% include blocknote.html title="Note" content=note_upload_http_error %}
-
-![](../../../images/gnss/nano/firmware_update_04.png)
+![NANO RTK Receiver v3.5 showing a newer official firmware version ready to install and the Update firmware button](../../../images/gnss/nano/firmware-online-update.png)
