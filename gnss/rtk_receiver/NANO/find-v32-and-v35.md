@@ -22,10 +22,10 @@ The image file names indicate the matching hardware version:
 
 ### V3.2
 
-![V3.2 - a-v32-00](../../../images/gnss/nano/v32-v35/a-v32-00.png)
+![V3.2 - a-v32-00](/images/gnss/nano/v32-v35/a-v32-00.png)
 
 ### V3.5
 
-![V3.5 - a-v35-00](../../../images/gnss/nano/v32-v35/a-v35-00.png)
+![V3.5 - a-v35-00](/images/gnss/nano/v32-v35/a-v35-00.png)
 
-![V3.5 - v35-01](../../../images/gnss/nano/v32-v35/v35-01.png)
+![V3.5 - v35-01](/images/gnss/nano/v32-v35/v35-01.png)

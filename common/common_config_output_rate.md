@@ -12,9 +12,9 @@
 
 3. tap menu "tools" - "set NMEA message" or "set RTCM message" 
 
-![nmea-output-rate](../images/common/nmea-output-rate.png)
+![nmea-output-rate](/images/common/Nmea-output-rate.png)
 
-![rtcm-output-rate](../images/common/rtcm-output-rate.png)
+![rtcm-output-rate](/images/common/Rtcm-output-rate.png)
 
 The menu here is primarily for setting the sampling rate. For instance, if the setting in cfg-pwrctl2 is 200ms, that equates to 5Hz.
  
