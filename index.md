@@ -1,5 +1,5 @@
 ---
-layout: null
+layout: default
 ---
 <style>
 .support-home {
