@@ -69,8 +69,6 @@ The picture below shows a pair of Telemetry radios with two antennas: one long a
 
 - Connect the NANO RTK’s 6P port (next to the USB port) to the Radio’s port (also next to the radio’s USB port) using the supplied cable.  
 
-![](../../../images/gnss/nano/nano+radio-main-02.jpg)
-
 ![](../../../images/gnss/nano/nano+radio-main-04.png)
 
 
