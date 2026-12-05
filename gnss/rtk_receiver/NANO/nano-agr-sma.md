@@ -25,6 +25,17 @@ NANO AGR RTK Receiver supports conventional RTK **base and rover** functions. It
 - Support setup base staion automaticlly
 - Support dual-UART interface
 
+## Ordering Information
+
+Choose the receiver version that matches your GNSS antenna cable.
+
+| Part number (SKU) | GNSS antenna connector | Ordering |
+| --- | --- | --- |
+| `NANO-AGR-SMA-15` | SMA-K (female) | Listed in the DATAGNSS store |
+| `NANO-AGR-IPEX-0` | I-PEX I | Contact DATAGNSS for availability |
+
+See the [DATAGNSS product page](https://www.datagnss.com/products/nano-agr-rtk-receiver) for connector photos and ordering information.
+
 ## Specifications
 
 ### GNSS
@@ -54,8 +65,10 @@ NANO AGR RTK Receiver supports conventional RTK **base and rover** functions. It
 ### Interface
 
 - UART: 2 UART, default 230400bps
-- RF: SMA-K connector
+- GNSS antenna RF input: SMA-K (female) or I-PEX I, depending on the receiver version
 - 2.54mm Pin Header, 20 pins
+
+The I-PEX I version uses a compact board-mounted coaxial connector. Use an antenna lead with a matching I-PEX I plug. To connect an SMA antenna to this version, use an I-PEX I-to-SMA coaxial adapter cable with the appropriate SMA connector.
 
 ### Electronic
 
@@ -68,7 +81,7 @@ NANO AGR RTK Receiver supports conventional RTK **base and rover** functions. It
 
 ## Pinout
 
-![NANO AGR PINOUT](../../../images/gnss/nano-agr-sma-pinout.png)
+![NANO AGR SMA version pinout](../../../images/gnss/nano-agr-sma-pinout.png)
 
 ## GNSS Antenna recommendation
 
