@@ -329,6 +329,12 @@ In Rover mode, the NANO RTK Receiver requires a base station correction stream w
 
 Before using a correction stream, ask your correction service provider, CORS operator, or base station operator to confirm that the stream meets the RTCM message requirements above and carries observations for the constellations and signals listed for your receiver version.
 
+##### Check base stream compatibility
+
+To check whether your base station's RTCM 3.x stream meets these requirements, open the [RTCM Stream Analyzer](https://online.gnsslab.net/rtcm). Load your base stream, open the **Compatibility** tab, and select the receiver profile that matches your NANO RTK Receiver. Check the compatibility result as shown below.
+
+![RTCM Stream Analyzer Compatibility tab showing a Compatible result for the NANO RTK L1+L5 draft profile](/images/gnss/nano/rtcm-base-stream-compatibility.png)
+
 ### 3.5 Work with Android device
 
 Follow the 3.1.2 steps, and then connect your Android device to the Type-C port by OTG USB cable.
