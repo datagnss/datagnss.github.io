@@ -8,14 +8,14 @@ Post-Processed Kinematic (PPK) positioning combines raw GNSS observations from t
 
 ## Why use PPK?
 
-In the field, you may be unable to receive real-time RTK corrections from a base station, for example in areas with poor mobile coverage. With PPK, you can record raw GNSS data with the rover during the survey. Back at the office, download the reference station's RINEX observations for the same time period and process them together with the rover recording.
+In the field, you may be unable to receive real-time RTK corrections from a base station, for example in areas with poor mobile coverage. With PPK, you can record raw GNSS data with the rover during the survey. Back at the office, process your SW Maps project in PPK Online using base station observations from the same time period.
 
 ## What you need
 
 - NANO RTK Receiver Pro
 - AT400 antenna or a helix antenna for RTK
 - Android phone with [SW Maps](https://aviyaantech.com/SwMaps/index.html), the recommended app for recording
-- RINEX observation data from a nearby public GNSS reference station, such as a Continuously Operating Reference Station (CORS). Download files that cover the full rover recording session.
+- A RINEX observation file or RTCM3 recording from a nearby base station that covers the full rover recording session
 
 ## 1. Set the receiver to PPK mode
 
@@ -32,37 +32,13 @@ Connect the antenna and open the receiver's web configuration page. Select **PPK
 
 ![Log To File checkbox on the SW Maps GNSS connection screen](/images/gnss/nano/sw-maps-log-to-file.png)
 
-## 3. Retrieve the recording on Android
+## 3. Export the SW Maps project
 
-On Android 11 and later, open your file manager and go to `Android/media/np.com.softwel.swmaps` in internal storage. Look for the recording in the `RawData` folder under the SW Maps root folder. You can check the active root folder in SW Maps under **Settings**. [SW Maps User Manual](https://aviyaantech.com/SwMaps/assets/SW%20Maps%20Manual%20V3.0.pdf)
+In SW Maps, open **Export Project** → **Project** and save the project as a `.swmz` file. Make sure the export includes the raw GNSS log recorded in step 2. Have the `.swmz` file and the base station file ready.
 
-![RawData folder in the SW Maps directory on Android](/images/gnss/nano/sw-maps-rawdata-folder.png)
+## 4. Process the project in PPK Online
 
-## 4. Run PPK processing in goPPK
-
-Copy the rover recording to your computer and have the reference station's RINEX observations for the same time period ready. [Download goPPK for Windows (64-bit)](https://docs.datagnss.com/software/goPPK/goPlot-latest-windows-amd64.zip), extract the ZIP, and open goPPK.
-
-1. Set **Mode** to **PPK** and import the rover file you recorded in SW Maps.
-
-   ![PPK mode and the Import Rover button](/images/gnss/nano/goppk-import-rover.png)
-
-2. Find the imported rover file in the project list on the left. Right-click it, choose **Import Base File...**, and select the reference station's RINEX observation file.
-
-   ![Import Base File command in the rover file's context menu](/images/gnss/nano/goppk-import-base.png)
-
-3. Right-click the rover file in the project list and choose **Process PPK** to start processing.
-
-   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;">
-     <figure style="margin: 0;">
-       <img src="/images/gnss/nano/goppk-single-point-plot.png" alt="Plot showing only the rover's single-point positions" style="width: 100%; height: auto;">
-       <figcaption>Single-point positioning</figcaption>
-     </figure>
-     <figure style="margin: 0;">
-       <img src="/images/gnss/nano/goppk-processed-plot.png" alt="Plot showing the rover positions after PPK processing" style="width: 100%; height: auto;">
-       <figcaption>After PPK processing</figcaption>
-     </figure>
-   </div>
-
-## PPK baseline distance
-
-For the current version of goPPK, we recommend choosing a base station within **20 km** of the rover. Long-baseline PPK is not currently supported. We plan to extend support to baselines of up to **50 km** in a future software update.
+1. Open [PPK Online](https://online.gnsslab.net/ppk/). Under **Rover input**, select **SW Maps project (.swmz)** and add your file under **Rover: SW Maps project**. Check that the tool lists the **Raw data** log after loading the project.
+2. Add the base station file under **Base**, then click **Process**.
+3. In **SW Maps features**, check **Vertices updated** to see how many survey points and line or polygon vertices received PPK positions. Use the corrections CSV to see which ones were updated.
+4. Download the processed `.swmz` file from **SW Maps features**. In SW Maps, choose **Import Project** and select the downloaded file.
