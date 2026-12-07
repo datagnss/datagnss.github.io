@@ -43,5 +43,8 @@ In SW Maps, open **Export Project** → **Project** and save the project as a `.
 
    ![PPK Online with the SW Maps project and base station file loaded](/images/gnss/nano/ppk-online-sw-maps-import.png)
 
-3. Click **Process**. In **SW Maps features**, check **Vertices updated** to see how many survey points and line or polygon vertices received PPK positions. Use the corrections CSV to see which ones were updated.
+3. Click **Process**. In **SW Maps features**, check **Vertices updated** to see how many survey points and line or polygon vertices received PPK positions. Look for **Updated** in the **Result** column to see which ones changed. You can also download the corrections CSV.
+
+   ![PPK Online results showing 8 of 16 vertices updated, with Updated rows marked by red arrows](/images/gnss/nano/ppk-online-sw-maps-results.png)
+
 4. Download the processed `.swmz` file from **SW Maps features**. In SW Maps, choose **Import Project** and select the downloaded file.
