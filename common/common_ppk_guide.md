@@ -39,6 +39,9 @@ In SW Maps, open **Export Project** → **Project** and save the project as a `.
 ## 4. Process the project in PPK Online
 
 1. Open [PPK Online](https://online.gnsslab.net/ppk/). Under **Rover input**, select **SW Maps project (.swmz)** and add your file under **Rover: SW Maps project**. Check that the tool lists the **Raw data** log after loading the project.
-2. Add the base station file under **Base**, then click **Process**.
-3. In **SW Maps features**, check **Vertices updated** to see how many survey points and line or polygon vertices received PPK positions. Use the corrections CSV to see which ones were updated.
+2. Add the base station file under **Base**.
+
+   ![PPK Online with the SW Maps project and base station file loaded](/images/gnss/nano/ppk-online-sw-maps-import.png)
+
+3. Click **Process**. In **SW Maps features**, check **Vertices updated** to see how many survey points and line or polygon vertices received PPK positions. Use the corrections CSV to see which ones were updated.
 4. Download the processed `.swmz` file from **SW Maps features**. In SW Maps, choose **Import Project** and select the downloaded file.
