@@ -5,6 +5,11 @@ date: 2025-01-10
 
 ## 1. Overview
 
+{% capture firmware_upgrade_notice %}
+We recommend that all users upgrade to firmware **1.0.8.1497 or later**. Starting with version 1.0.8.1497, you can update firmware directly online through the receiver's web interface. This release also includes numerous performance improvements.
+{% endcapture %}
+{% include blocknote.html title="Firmware Upgrade Recommended" content=firmware_upgrade_notice %}
+
 ![NANO RTK Receiver](../../../images/gnss/NANO-RTK-with-case-ant-bg-760x.png)
 
 The new-generation NANO RTK Receiver is redesigned around the D10P RTK module and the ESP32-S3 chipset.
