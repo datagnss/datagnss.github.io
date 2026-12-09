@@ -370,3 +370,7 @@ Starting with firmware version `1.0.8.1497`, the NANO RTK Receiver v3.5 automati
 When a newer version is available, the receiver downloads and verifies it automatically. Once the page shows **Ready to update**, select **Update firmware** to install it.
 
 ![NANO RTK Receiver v3.5 showing a newer official firmware version ready to install and the Update firmware button](../../../images/gnss/nano/firmware-online-update.png)
+
+## 5. Resources
+
+- [Download the NANO RTK Receiver v3.5 3D model (STEP, ZIP)](/gnss/rtk_receiver/NANO/nano_rtk_receiver_v35.zip)
