@@ -7,11 +7,6 @@ date: 2026-08-18
 <div class="blocknote" style="background: #fff9e6; border-color: #ead89d;">
   <div class="blocknote__title" style="background: #fff1c2; border-bottom-color: #ead89d;">MA10P-V2-CLAS Firmware Upgrade Recommended</div>
   <div class="blocknote__body">
-    <p><a href="./fw/ma10p.v2.ppprtk.0.8.0.150.2a1669.zip">Download MA10P-V2-CLAS firmware 0.8.0.150 (ZIP)</a></p>
-    <ul>
-      <li>Use the extracted <code>.bin</code> file with NANO RTK Firmware Update in the browser over USB <code>SERIAL-B</code>.</li>
-      <li>Use the extracted <code>.dgfw</code> file on the receiver's Firmware Update page over Wi-Fi.</li>
-    </ul>
     <p>The MA10P-V2-CLAS positioning engine has been updated. We recommend upgrading all MA10P-V2-CLAS receivers to firmware <strong>0.8.0.150</strong>.</p>
     <ul>
       <li>The positioning engine now runs in PPP-RTK mode.</li>
