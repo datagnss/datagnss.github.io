@@ -4,7 +4,7 @@ date: 2026-08-18
 ---
 # MA-10P V2 Wiki
 
-<div class="blocknote" style="background: #fff9e6; border-color: #ead89d;">
+<div class="blocknote" hidden style="background: #fff9e6; border-color: #ead89d;">
   <div class="blocknote__title" style="background: #fff1c2; border-bottom-color: #ead89d;">MA10P-V2-CLAS Firmware Upgrade Recommended</div>
   <div class="blocknote__body">
     <p>The MA10P-V2-CLAS positioning engine has been updated. We recommend upgrading all MA10P-V2-CLAS receivers to firmware <strong>0.8.0.150</strong>.</p>
