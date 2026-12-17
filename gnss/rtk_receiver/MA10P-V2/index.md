@@ -190,6 +190,8 @@ For testing with external software, we recommend [MRTKLIB](https://github.com/h-
 - [English field test report (PDF)](./whitepaper/MA10P-V2-CLAS_Field_Test_White_Paper_en.pdf)
 - [Japanese field test report (PDF)](./whitepaper/MA10P-V2-CLAS_Field_Test_White_Paper_ja.pdf)
 
+All tests in these reports used MA10P-V2-CLAS firmware `0.8.0.150.80d2f0`.
+
 ## Notes
 
 - Use the receiver in an open-sky environment for best PPP performance.
