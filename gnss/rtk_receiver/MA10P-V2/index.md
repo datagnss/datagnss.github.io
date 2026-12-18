@@ -187,10 +187,10 @@ For testing with external software, we recommend [MRTKLIB](https://github.com/h-
 
 ## MA10P-V2-CLAS Field Test Reports
 
-- [English field test report (PDF)](./whitepaper/MA10P-V2-CLAS_Field_Test_White_Paper_en.pdf)
-- [Japanese field test report (PDF)](./whitepaper/MA10P-V2-CLAS_Field_Test_White_Paper_ja.pdf)
+- [English field test report (PDF, updated December 18, 2026)](./whitepaper/MA10P-V2-CLAS_Field_Test_White_Paper_en.pdf)
+- [Japanese field test report (PDF, updated December 18, 2026)](./whitepaper/MA10P-V2-CLAS_Field_Test_White_Paper_ja.pdf)
 
-All tests in these reports used MA10P-V2-CLAS firmware `0.8.0.150.80d2f0`.
+The static test and first two test rounds used MA10P-V2-CLAS firmware `0.8.0.150.80d2f0`; the third round used `0.8.0.154.11186e`.
 
 ## Notes
 
