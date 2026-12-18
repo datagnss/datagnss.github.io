@@ -57,6 +57,18 @@ Future firmware releases will be available through **Firmware Update**. Separate
 
 [How to identify V3.2 and V3.5](../find-v32-and-v35/)
 
+**Interactive 3D Model**
+
+Explore the receiver, connectors, and antenna from different angles.
+
+<iframe src="/nano-s3-rtk/NANO-RTK-3D/"
+    title="NANO RTK Receiver interactive 3D model"
+    loading="lazy"
+    style="display: block; width: 100%; height: clamp(420px, 65vw, 560px); border: 1px solid #dce3e9; border-radius: 8px;"
+    allowfullscreen></iframe>
+
+<p><a href="/nano-s3-rtk/NANO-RTK-3D/" target="_blank" rel="noopener noreferrer">Open 3D model in a new tab</a></p>
+
 ### 2.2 Supported software
 
 #### SW Maps
