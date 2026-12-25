@@ -66,7 +66,7 @@ See the [DATAGNSS product page](https://www.datagnss.com/products/nano-agr-rtk-r
 
 - UART: 2 UART, default 230400bps
 - GNSS antenna RF input: SMA-K (female) or I-PEX I, depending on the receiver version
-- 2.54mm Pin Header, 20 pins
+- SMA version: 20-pin header with 2.0 mm pitch
 
 The I-PEX I version uses a compact board-mounted coaxial connector. Use an antenna lead with a matching I-PEX I plug. To connect an SMA antenna to this version, use an I-PEX I-to-SMA coaxial adapter cable with the appropriate SMA connector.
 
