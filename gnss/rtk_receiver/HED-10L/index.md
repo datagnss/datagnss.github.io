@@ -1,15 +1,34 @@
 ---
-title: "HED-10L"
+title: "NANO-HED10L-00 Dual-Antenna RTK Receiver"
 date: 2025-04
 ---
 
-# HED-10L Heading RTK module
+# NANO-HED10L-00 Dual-Antenna RTK Receiver
 
 ## Overview
 
-## NANO Dual-Antenna RTK Receiver
+The NANO-HED10L-00 combines two GNSS modules on one board for RTK positioning and dual-antenna heading. The board reports the position of the master antenna and the heading of the baseline between the antennas. Heading works without external corrections. Supply RTCM corrections for absolute RTK positioning.
 
-![NANO-HED10L-evk](../../../images/gnss/HED-10L/NANO-HED10L-00.png)
+![NANO-HED10L-00 receiver board](../../../images/gnss/HED-10L/NANO-HED10L-00.png)
+
+## Receiver specifications
+
+| Parameter | Receiver specification |
+| --- | --- |
+| Hardware channels | 128 |
+| GNSS frequencies | GPS and QZSS L1, L5 · BeiDou B1, B2a · Galileo E1, E5a |
+| Default position update rate | 5 Hz |
+| Serial ports | Two UARTs |
+| RTK position accuracy | Horizontal 10 mm + 1 ppm, vertical 30 mm + 1 ppm |
+| Dual-antenna heading accuracy | 0.1° at a 1 m antenna baseline |
+| RTK initialization | Less than 10 s |
+| Power and communication | USB Type-C or 6-pin connector (1.25 mm pitch) |
+| Supply voltage / current | 4.75–5.25 V / approximately 200 mA |
+| Operating temperature | −20 °C to +60 °C |
+| Antenna connectors | Two SMA connectors, one master and one secondary |
+| Dimensions / weight | 65 × 36 mm / 13 g |
+
+Antennas are sold separately for this SKU. See the [NANO-HED10L receiver product listing](https://www.datagnss.com/products/nano-hed10l-rtk-receiver).
 
 ### PINOUT
 
@@ -26,11 +45,11 @@ date: 2025-04
 >- USB UART Baud rate: 230400bps
 >- 6P UART Baud rate: 230400bps
 >- Output protocol: Rover mode, NMEA 1Hz(GGA,GSA,GSV,ZDA,GST,RMC,PALYSBLS)
->- Default baseline length: 0.96m
+>- Baseline setting in this receiver guide: 0.96 m. Measure the installed antenna spacing and enter it in Satrack as described below.
 
 ### Quick guide
 
-The HED-10L is designed for simplicity. For first-time use, simply install and secure the antennas, then power on the device.
+Secure both antennas before powering on the board.
 
 Both 2 antennas should be placed in an open-sky environment, with a distance of approximately 0.95–1.05 meters between them.
 
@@ -43,7 +62,7 @@ Open the "View - Baseline Information View" window in the menu to begin testing.
 
 ### DIP Switcher
 
-the pin 3 and 4 connected to the M module for USB type C, output positioning data and heading data. so if you want to output data via usb, please keep 3 and 4 to ON position.
+Set DIP switches 3 and 4 to ON to receive positioning and heading data over USB Type-C.
 
 ### Protocol 
 
@@ -82,11 +101,10 @@ GPS_POS1_X = 0
 GPS_POS1_Y = +0.25
 GPS_POS1_Z = -0.14
 
->We used self-compiled firmware for the above test, as the standard official AP firmware does not yet support this module.
+> This installation example was tested with a custom ArduPilot firmware build.
 
 ## Resources
 
-- [AN2024-HED10L-001](../../../assets/datasheet/AN-HED10L-240927.pdf)
 - [Allystar GNSS binary protocol](../../../common/common_allystar_binary_protocol)
 - [Satrack_User_Manual](../../../assets/datasheet/Satrack_User_Manual.pdf)
 - [HED-10L 3D Step file](../../../assets/drawing_files/NANO-HED-10L-3D_20260224.zip)
