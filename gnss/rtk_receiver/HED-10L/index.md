@@ -45,7 +45,7 @@ Antennas are sold separately for this SKU. See the [NANO-HED10L receiver product
 >- USB UART Baud rate: 230400bps
 >- 6P UART Baud rate: 230400bps
 >- Output protocol: Rover mode, NMEA 1Hz(GGA,GSA,GSV,ZDA,GST,RMC,PALYSBLS)
->- Baseline setting in this receiver guide: 0.96 m. Measure the installed antenna spacing and enter it in Satrack as described below.
+>- Baseline setting in this receiver guide: 0.96 m. Measure the installed antenna spacing and enter it in Satrack.
 
 ### Quick guide
 
@@ -96,30 +96,3 @@ $PALYSBLS,025217.000,-0.577,1.030,0.782,1.416,119.25,33.55,F*4A
 The figure below is a typical installation method for UAV, where the baseline length is the distance between the centers of two antennas, which needs to be measured to obtain this value.
 
 ![HED-10L-installation-1](../../../images/gnss/HED-10L/HED-10L-installation-1.png)
-
-#### Config baseline
-
-After installation, the baseline length needs to be configured.
-
-Then open [Satrack software](../../../assets/software/satrack_latest.zip) , "View" - "AS Message View", choose "CFG-BLCNST" to config the baseline length and tolerant like below screenshot, then press "send":
-
-![HED-10L-installation-config-bl](../../../images/gnss/HED-10L/HED-10L-installation-config-bl.png)
-
->If the distance between the two antennas remains unchanged, this setting only needs to be done once.
-
-#### Configuration for Ardupilot
-
-If we install according to the diagram above, the dimensions are also as shown in the picture.
-The parameters of Ardupilot need to be set as follows:
-
-GPS_POS1_X = 0
-GPS_POS1_Y = +0.25
-GPS_POS1_Z = -0.14
-
-> This installation example was tested with a custom ArduPilot firmware build.
-
-## Resources
-
-- [Allystar GNSS binary protocol](../../../common/common_allystar_binary_protocol)
-- [Satrack_User_Manual](../../../assets/datasheet/Satrack_User_Manual.pdf)
-- [HED-10L 3D Step file](../../../assets/drawing_files/NANO-HED-10L-3D_20260224.zip)
