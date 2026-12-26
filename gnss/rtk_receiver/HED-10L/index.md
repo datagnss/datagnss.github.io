@@ -66,11 +66,26 @@ Set DIP switches 3 and 4 to ON to receive positioning and heading data over USB 
 
 ### Protocol 
 
-**PALYSBLS Message** for heading data
+The `$PALYSBLS` sentence reports baseline length, yaw, pitch and solution mode.
 
->$PALYSBLS,025217.000,-0.577,1.030,0.782,1.416,119.25,33.55,F*4A
+```text
+$PALYSBLS,025217.000,-0.577,1.030,0.782,1.416,119.25,33.55,F*4A
+```
 
-![HED-10L-protocol](../../../images/gnss/HED-10L/HED-10L-protocol.png)
+| No. | Field | Example | Description |
+| --- | --- | --- | --- |
+| 1 | Start character | `$` | Start of sentence (hex 24). |
+| 2 | Address | `PALYSBLS` | Sentence identifier. |
+| 3 | Fix time | `025217.000` | Time of the heading fix in hours, minutes and seconds (`hhmmss.sss`). |
+| 4 | Latitude component | `-0.577` | Baseline projection along the latitude axis, in metres. |
+| 5 | Longitude component | `1.030` | Baseline projection along the longitude axis, in metres. |
+| 6 | Height component | `0.782` | Vertical projection of the baseline, in metres. |
+| 7 | Baseline length | `1.416` | Distance between the rover and base antennas, in metres. |
+| 8 | Yaw | `119.25` | Baseline heading relative to north, in degrees. |
+| 9 | Pitch | `33.55` | Angle between the baseline and the horizontal plane, in degrees. |
+| 10 | Solution mode | `F` | `A` = autonomous, `D` = differential, `F` = RTK float, `R` = RTK fixed, `E` = estimated (dead reckoning), `N` = invalid. |
+| 11 | Checksum | `*4A` | Asterisk (hex 2A) followed by the two-digit hexadecimal checksum. |
+| 12 | Terminator | `<CR><LF>` | Carriage return (hex 0D) followed by line feed (hex 0A). |
 
 ### How to Install
 
