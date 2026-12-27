@@ -53,9 +53,9 @@ Secure both antennas before powering on the board.
 
 Both 2 antennas should be placed in an open-sky environment, with a distance of approximately 0.95–1.05 meters between them.
 
-After securing the antennas, connect the main board's Type-C port to your computer's USB port. Open the Device Manager on Windows to check the corresponding USB COM port number. Then, launch the Satrack software, select the correct port, set the baud rate to 230400 bps, and connect.
-
-Open the "View - Baseline Information View" window in the menu to begin testing.
+1. Connect the receiver board to your computer via USB Type-C.
+2. Open the [online NANO Toolbox](https://online.gnsslab.net/nano-toolbox), select the receiver's serial port and connect at 230400 bps.
+3. Click **Show baseline** to view the baseline length, heading and pitch reported by the receiver's `$PALYSBLS` sentences.
 
 ### DIP Switcher
 
