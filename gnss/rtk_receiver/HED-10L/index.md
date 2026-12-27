@@ -45,7 +45,7 @@ Antennas are sold separately for this SKU. See the [NANO-HED10L receiver product
 >- USB UART Baud rate: 230400bps
 >- 6P UART Baud rate: 230400bps
 >- Output protocol: Rover mode, NMEA 1Hz(GGA,GSA,GSV,ZDA,GST,RMC,PALYSBLS)
->- Baseline setting in this receiver guide: 0.96 m. Measure the installed antenna spacing and enter it in Satrack.
+>- The baseline length used in this guide is 0.96 m. Measure the distance between the centers of your installed antennas. We recommend using the [online NANO Toolbox configuration page](https://online.gnsslab.net/nano-toolbox/#config) to enter the measured baseline length and set the allowed deviation from that length (baseline tolerance).
 
 ### Quick guide
 
@@ -56,9 +56,6 @@ Both 2 antennas should be placed in an open-sky environment, with a distance of 
 After securing the antennas, connect the main board's Type-C port to your computer's USB port. Open the Device Manager on Windows to check the corresponding USB COM port number. Then, launch the Satrack software, select the correct port, set the baud rate to 230400 bps, and connect.
 
 Open the "View - Baseline Information View" window in the menu to begin testing.
-
->Related link:
->- Download [Satrack latest version](../../../assets/software/satrack_latest.zip).
 
 ### DIP Switcher
 
