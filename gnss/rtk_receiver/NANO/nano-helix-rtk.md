@@ -89,6 +89,6 @@ For example,NANO is connected to the autopilot's SERIAL4 port, it should work wi
 
 ## Resources
 
-- [Allystar GNSS binary protocol](../../../../common/common_allystar_binary_protocol)
+- [GNSS receiver commands](../../../../common/common_allystar_binary_protocol)
 - [Satrack_User_Manual](../../../assets/datasheet/Satrack_User_Manual.pdf)
 - [NANO HELIX RTK 2D Drawing](../../../assets/drawing_files/NANO-HELIX-RTK-2D.pdf)

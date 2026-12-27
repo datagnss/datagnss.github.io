@@ -52,7 +52,7 @@ It can be widely used in mower, Intelligent transportation, surveying and mappin
 - [D10P_datasheet](../../../assets/datasheet/D10P_datasheet.pdf)
 - [Satrack_User_Manual](../../../assets/datasheet/Satrack_User_Manual.pdf)
 - [Common RTK Commands](../../../common/common_cmds_for_rtk)
-- [Allystar GNSS Binary Protocol](../../../common/common_allystar_binary_protocol)
+- [GNSS receiver commands](../../../common/common_allystar_binary_protocol)
 
 ## TEST EVK
 

@@ -54,7 +54,6 @@ Compaible with:
 
 #### GNSS
 
-- Allystar CYNOSURE IV GNSS SOC
 - 128 hardware channels
 - 3D accuracy: 1.5m CEP
 - RTK accuracy: 1cm +1PPM(H), 3cm+1PPM(V)
@@ -138,6 +137,6 @@ If you are interested in the use of NANO RTK Receiver in the surveying applicati
 
 ## Resources
 
-- [Allystar GNSS binary protocol](../../../../common/common_allystar_binary_protocol)
+- [GNSS receiver commands](../../../../common/common_allystar_binary_protocol)
 - [CP210x Drivers](../../../assets/drivers/CP210x_Windows_Drivers.zip)
 - [Satrack_User_Manual](../../../assets/datasheet/Satrack_User_Manual.pdf)
