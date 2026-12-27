@@ -16,7 +16,7 @@ DEV-EDGE-1302基于华硕工业级ARM平台——Tinkerboard EDGE R开发的RTK�
 
 
 
-DEV-EDGE-1302 通过mini PCIe接口，内置Allystar TAU1302高精度GNSS模组，TAU1302支持1/2/5/10Hz 的原始观测量
+DEV-EDGE-1302 通过mini PCIe接口，内置TAU1302高精度GNSS模组，TAU1302支持1/2/5/10Hz 的原始观测量
 输出，支援RTCM3.2 MSM4和MSM7数据输出，可以非常方便高效的进行高精度 RTK 定位及定向。
 
 
