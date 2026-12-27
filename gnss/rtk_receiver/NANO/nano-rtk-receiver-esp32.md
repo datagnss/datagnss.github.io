@@ -106,11 +106,19 @@ Many screenshots and descriptions below are based on firmware from version 1.0.6
 {% endcapture %}
 {% include blocknote.html title="Note" content=note_firmware_version %}
 
-The NANO RTK Receiver Kits include the following items:
+### Package contents
 
-- NANO RTK Receiver
-- Type-C cable, 1m
-- 6P GH 1.25 cable, 20/30cm
+Each option includes one NANO RTK Receiver Pro, one USB Type-A to USB-C cable (1 m), one 6-pin GH 1.25 mm cable and one 6-pin GH 1.25 mm to Dupont 2.54 mm cable.
+
+| SKU | Additional items included |
+| --- | --- |
+| NANO-DG-95-15 | None. Supply your own antenna. |
+| NANO-RTK-15-H01 | One Helix antenna and one USB-C cable |
+| NANO-DG-1206-KITS-H01 | One Helix antenna and one USB-C cable |
+| NANO-DG-1206-KITS-A2 | One AT400 antenna, one 1.5 m RF cable and one antenna mounting adapter |
+| NANO-PRO-KITS-A5 | One Helix antenna, one 25 cm handheld rod and one accessory set (universal clamp, L-bracket and 1/4-inch screw) |
+
+Compare current kits and local prices in the [international store](https://www.datagnss.com/pages/rtk-receiver-comparison) or [Japan store](https://www.datagnss.jp/pages/rtk-receiver-comparison).
 
 The 6P cable is used to connect the NANO RTK Receiver to other devices, such as Ardupilot or PX4.
 
@@ -356,11 +364,8 @@ To check whether your base station's RTCM 3.x stream meets these requirements, o
 
 ### 3.5 Work with Android device
 
-Follow the 3.1.2 steps, and then connect your Android device to the Type-C port by OTG USB cable.
+Follow section 3.1.2, then connect the receiver to your Android device with a compatible USB-C data cable. For a wired connection, select USB serial in your app.
 
-For Android devices, we recommend connecting NANO RTK Receiver via Type C cable, which is better and stable than Bluetooth connection.
-
-OTG USB cable refer to this link in datagnss store: [USB OTG cable](https://www.datagnss.com/collections/accessories/products/usb-otg-cable)
 
 ### 3.6 Work with iPad and iPhone devices
 

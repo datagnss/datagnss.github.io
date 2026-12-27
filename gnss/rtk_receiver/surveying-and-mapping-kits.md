@@ -6,7 +6,7 @@ date: 2024-12-02
 
 ## Overview
 
-[Order link](https://www.datagnss.com/collections/evk/products/multi-band-rtk-receiver-package?variant=40933450809379)
+[Order link](https://www.datagnss.com/products/multi-band-rtk-receiver-package?variant=40933450809379)
 
 
 The NANO RTK Receiver can be conveniently used for surveying and mapping applications. It supports RTK positioning, providing real-time centimeter-level accuracy.
@@ -27,29 +27,23 @@ The NANO RTK Receiver surveying kits offers an out-of-the-box solution for surve
 - Support iPhone / iPad, Android
 - Compatible with SW Maps, Mapit GIS, etc.
   
-We provide an OTG cable, which can be used to connect NANO RTK Receiver to Android devices.
-On iPhone / iPad, the OTG cable can support power from iPad / iPhone, no additional power-bank needed.
-
-**Please note that this OTG cable has two Type C interfaces on both ends, but it is not a normal USB Type C cable. It supports device connection on Android devices. Or it can be powered the NANO RTK Receiver from iPhone / iPad.**
-
-![OTG Cable](../../images/rtk/surveying-and-mapping/TYPE-C-OTG-CABLE-500x.png)
+For Android USB serial, use a USB-C data cable compatible with your phone. For Bluetooth LE, power the receiver separately.
 
 ## Quick guide
 
 ### Packing List
 
-- NANO RTK Receiver pro
-- RTK Helix antenna
-- Type C cable
-- OTG type cable
-- 6P cable (0.3m)
-- 3M magic tape
+The Surveying and Mapping kit (NANO-PRO-KITS-A5) contains one of each item below.
 
-![Kits_list](../../images/rtk/surveying-and-mapping/surveying_kits_list.png)
+- NANO RTK Receiver Pro
+- Helix antenna for RTK
+- USB Type-A to USB-C cable (1 m)
+- 6-pin GH 1.25 mm cable (6P-125-20-04)
+- 6-pin GH 1.25 mm to Dupont 2.54 mm cable
+- Handheld rod (25 cm)
+- Accessory set (universal clamp, L-bracket and 1/4-inch screw)
 
-- Handheld accesseries
-
-![handheld_accesseries](../../images/rtk/surveying-and-mapping/accessories_2.png)
+For a survey pole setup with an AT400 antenna, select NANO-DG-1206-KITS-A2 and supply your own pole.
 
 ### Installation
 
@@ -111,11 +105,11 @@ If you use an iPhone, you can use the installation method shown in the figure 1 
 
 If you use an iPad, you can use the installation method shown in the figure 2 directly.
 
-First, attach the 3M adhesive tape provided with the kit to the back side of the iPad. Note the usage habits, usually sticking to the upper right position of the back side of the iPad, and pay attention not to block the camera.
+First, attach your own adhesive tape to the back side of the iPad. Note the usage habits, usually sticking to the upper right position of the back side of the iPad, and pay attention not to block the camera.
 
 ![NANO attach to iPad](../../images/rtk/surveying-and-mapping/nano-attched-on-the-back-side.png)
 
-Then, connect NANO RTK Receiver to the iPad via the OTG cable.
+Power the receiver via USB-C and connect to the iPad over Bluetooth LE.
 
 ![NANO attach to iPad](../../images/rtk/surveying-and-mapping/nano-with-ipad-300x.png)
 

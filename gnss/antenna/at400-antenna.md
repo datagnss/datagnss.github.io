@@ -45,8 +45,11 @@ It supports L1/L2/L5/L6 bands [new updated].
 
 ## 4. Package list
 
-- AT400 Antenna
-- 1.5m RF cable (TNC-SMA)
+- 1 × AT400 antenna
+- 1 × 1.5 m RF cable (TNC male to SMA male with center pin)
+- 1 × antenna mounting adapter
+
+The 3 m and 5 m cable options are sold separately and include only the selected cable.
 
 ![](../../images/antenna/TNC-cable.png)
 

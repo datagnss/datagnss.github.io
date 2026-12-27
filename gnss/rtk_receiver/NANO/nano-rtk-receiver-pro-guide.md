@@ -9,13 +9,13 @@ date: 2025-01-10
 
 This guide shows how to use the NANO RTK Receiver Pro with a base station for RTK high-precision positioning.
 
-Before you start, make sure you have the following items ready:
+Prepare the following equipment and services for setup. Check the [package contents for your SKU](../nano-rtk-receiver-esp32/#package-contents) to see which items are supplied.
 
 - NANO RTK Receiver Pro
 - GNSS antenna for RTK
 - iPhone or Android phone
 - Base station NTRIP access account
-- Type-C to Type-C cable with OTG support
+- USB-C cable suitable for your power source or data connection
 - Software
 
 We recommend using SW Maps because it supports both iOS and Android and covers the most common field data-collection workflows.

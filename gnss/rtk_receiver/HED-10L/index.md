@@ -11,6 +11,10 @@ The NANO-HED10L-00 combines two GNSS modules on one board for RTK positioning an
 
 ![NANO-HED10L-00 receiver board](../../../images/gnss/HED-10L/NANO-HED10L-00.png)
 
+## Package contents
+
+NANO-HED10L-00 includes one dual-antenna receiver, one USB Type-A to USB-C cable, two SMA extension cables and one 6-pin GH 1.25 mm cable. For heading, purchase two GNSS antennas separately.
+
 ## Receiver specifications
 
 | Parameter | Receiver specification |
@@ -18,6 +22,7 @@ The NANO-HED10L-00 combines two GNSS modules on one board for RTK positioning an
 | Hardware channels | 128 |
 | GNSS frequencies | GPS and QZSS L1, L5 · BeiDou B1, B2a · Galileo E1, E5a |
 | Default position update rate | 5 Hz |
+| Maximum position update rate | 5 Hz |
 | Serial ports | Two UARTs |
 | RTK position accuracy | Horizontal 10 mm + 1 ppm, vertical 30 mm + 1 ppm |
 | Dual-antenna heading accuracy | 0.1° at a 1 m antenna baseline |
