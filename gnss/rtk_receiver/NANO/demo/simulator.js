@@ -205,9 +205,9 @@
         mode: config.gnss.mode,
         position,
         quality: {
-          satellites: fix ? 24 : 0,
-          hdop: fix ? 0.8 : 0,
-          pdop: fix ? 1.4 : 0,
+          satellites: fix ? usedSatellites.size : 0,
+          hdop: fix ? 0.42 : 0,
+          pdop: fix ? 0.83 : 0,
           age: connected ? 1.2 : 0,
           lat_accuracy: acc,
           lon_accuracy: acc,
@@ -273,15 +273,94 @@
       incoming_stats_enabled: advanced.incoming_stats_enabled,
     };
   }
+  // Representative open-sky constellation from the supplied receiver
+  // screenshot. In-view satellites remain independent of correction state.
+  const sky = {
+    G: [
+      [5, 47],
+      [10, 39],
+      [12, 38],
+      [13, 37],
+      [15, 49],
+      [18, 46],
+      [20, 44],
+      [21, 30],
+      [22, 35],
+      [23, 44],
+      [24, 50],
+    ],
+    R: [
+      [1, 41],
+      [2, 53],
+      [3, 52],
+      [4, 26],
+      [11, 43],
+      [12, 53],
+      [13, 46],
+      [14, 41],
+      [17, 48],
+      [18, 49],
+      [19, 43],
+    ],
+    E: [
+      [2, 39],
+      [3, 40],
+      [7, 46],
+      [8, 45],
+      [13, 46],
+      [15, 37],
+      [25, 26],
+      [26, 46],
+      [29, 40],
+      [30, 40],
+      [33, 36],
+    ],
+    J: [
+      [2, 40],
+      [3, 45],
+      [7, 40],
+    ],
+    C: [
+      [1, 49],
+      [2, 44],
+      [3, 49],
+      [4, 51],
+      [6, 51],
+      [7, 48],
+      [8, 26],
+      [9, 47],
+      [10, 45],
+      [13, 42],
+      [14, 52],
+      [21, 54],
+      [22, 44],
+      [24, 31],
+      [26, 48],
+      [34, 40],
+      [36, 35],
+      [38, 30],
+      [39, 51],
+      [42, 49],
+    ],
+  };
+  const visibleSatellites = Object.entries(sky).flatMap(([sys, entries]) =>
+    entries.map(([prn, snr]) => ({ sys, prn, snr })),
+  );
+  const usedSatellites = new Set(
+    [...visibleSatellites].sort((a, b) => b.snr - a.snr).slice(0, 36),
+  );
   const satellites = () => ({
     type: 'sat_view',
     source: 'nmea',
+    gsa_age: 0,
     sats: fix
-      ? Array.from({ length: 24 }, (_, i) => ({
-          sys: ['G', 'E', 'C', 'J'][Math.floor(i / 6)],
-          prn: (i % 6) + 1,
-          snr: 32 + ((i * 13) % 17),
-          used: true,
+      ? visibleSatellites.map((sat, index) => ({
+          ...sat,
+          // Small, smooth fluctuations make the chart feel like live data.
+          snr: Math.round(
+            sat.snr + Math.sin((Date.now() - started) / 4000 + index) * 1.5,
+          ),
+          used: usedSatellites.has(sat) ? 1 : 0,
         }))
       : [],
   });
