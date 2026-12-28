@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="favicon.ico"><script src="bridge.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Advanced Settings - NANO RTK</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #fafafa;
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 2px rgba(0,0,0,0.04);
+            border: 1px solid #eaeaea;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .title-block {
+            display: flex;
+            align-items: center;
+        }
+        
+        .title-block h1 {
+            margin: 0 0 0 12px;
+            line-height: 35px;
+            color: #171717;
+            font-size: 22px;
+        }
+
+        .back-link {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: 15px;
+            padding: 12px;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            color: #171717;
+            font-size: 16px;
+        }
+        
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+        }
+        
+        .setting-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .setting-info {
+            flex: 1;
+        }
+
+        .oled-enable-item {
+            flex-wrap: wrap;
+        }
+
+        .oled-restart-notice {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .oled-restart-notice .setting-description {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .oled-restart-notice .send-button {
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        
+        .setting-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .setting-description {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .l6-forward-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            margin-top: 6px;
+            padding: 0;
+            border: 0;
+        }
+
+        .l6-forward-options label {
+            white-space: nowrap;
+        }
+
+        .l6-forward-options:disabled {
+            color: #757575;
+        }
+        
+        /* Toggle switch style */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 26px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #2ecc71;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        .toggle-switch input:disabled + .toggle-slider {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .status-bar {
+            margin-top: 15px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-text {
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .status-text.success {
+            color: #2ecc71;
+        }
+        
+        .status-text.error {
+            color: #dc2626;
+        }
+        
+        .apply-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .apply-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .apply-button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .apply-button .spinner {
+            display: none;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 6px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .category-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+        
+        .command-section {
+            margin-top: 8px;
+        }
+        
+        .command-input-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .command-prefix {
+            font-family: monospace;
+            font-size: 14px;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        .command-select {
+            padding: 10px 8px;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: monospace;
+            background-color: white;
+            min-width: 120px;
+        }
+
+        .command-select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .command-input {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px 12px;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: monospace;
+        }
+
+        .command-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .send-button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .send-button:hover {
+            background-color: #219a52;
+        }
+        
+        .send-button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .danger-button {
+            background-color: #e67e22;
+        }
+
+        .danger-button:hover {
+            background-color: #d35400;
+        }
+        
+        #gnss-rst {
+            min-width: 130px;
+            box-shadow: 0 3px 0 #a64508, 0 4px 5px rgba(0, 0, 0, .16);
+            transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+        }
+
+        #gnss-rst[aria-pressed="true"] {
+            transform: translateY(3px);
+            background-color: #9c360b;
+            box-shadow: inset 0 3px 5px rgba(0, 0, 0, .48), inset 0 -1px 0 rgba(255, 255, 255, .24);
+        }
+
+        #gnss-rst[aria-pressed="mixed"] {
+            background-color: #596775;
+            box-shadow: none;
+        }
+
+        .command-response {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 13px;
+            word-break: break-all;
+        }
+        
+        .command-response.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .command-response.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .command-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #888;
+            font-family: monospace;
+        }
+
+        .gnss-control-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .gnss-control-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .gnss-control-buttons {
+                flex-wrap: wrap;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-header">
+            <div class="title-block">
+                <a href="https://www.datagnss.com" target="_blank">
+                    <img src="logo.png" alt="DATAGNSS" style="height: 35px; vertical-align: middle;">
+                </a>
+                <h1>Advanced Settings</h1>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                <a href="receiver.html" class="back-link">&larr; Back</a>
+                <button id="apply-button-top" class="apply-button" style="display:none;">
+                    <span class="spinner"></span>
+                    <span class="button-text">Apply</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="ble-name-setting" class="section" style="display:none;">
+            <div class="category-label">Bluetooth</div>
+            <div class="setting-item">
+                <div class="setting-info">
+                    <label for="ble-custom-name" class="setting-title">Broadcast Name</label>
+                    <div id="ble-name-help" class="setting-description">Up to 12 printable ASCII characters, with no leading or trailing spaces. Clear the field to use the default. Apply, then restart.</div>
+                    <div id="ble-restart-notice" class="setting-description" role="status" style="display:none;">Restart the device to apply the saved Bluetooth name.</div>
+                </div>
+                <input type="text" id="ble-custom-name" class="command-input"
+                    aria-describedby="ble-name-help" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="category-label">Serial Output</div>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-title">Output NMEA to Debug Port</div>
+                    <div class="setting-description">Forward NMEA sentences to the USB debug serial port (Serial0)</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="out-nmea-to-debug-port">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div id="oled-setting" role="group" aria-labelledby="oled-settings-title" style="display:none;">
+                <div class="category-label" id="oled-settings-title" style="margin-top: 16px;">OLED</div>
+                <div class="setting-item oled-enable-item">
+                    <div class="setting-info">
+                        <div class="setting-title" id="oled-enable-label">Enable OLED Display Module</div>
+                        <div class="setting-description">Support an SSD1306 128×32 or SSD1312 128×64 OLED on the UART2 connector (RX → SCL, TX → SDA). External UART communication is unavailable while enabled. QZS6C remains active on dual-GNSS models. OLED and Forward QZS6C to External Port cannot both be enabled. Apply, then restart the device for changes to take effect.</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="oled-enabled" aria-labelledby="oled-enable-label">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <div id="oled-restart-notice" class="oled-restart-notice" style="display:none;">
+                        <div class="setting-description">OLED setting saved. Restart the device to apply it.</div>
+                        <button type="button" id="oled-restart-button" class="send-button">Restart now</button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-title" id="oled-display-type-label">Display Type</div>
+                        <div class="setting-description">Select your display module. Both sizes use three rows; 128×64 uses finer native fonts. Apply, then restart to change the display type.</div>
+                    </div>
+                    <select id="oled-display-type" class="command-select" aria-labelledby="oled-display-type-label" disabled>
+                        <option value="0">SSD1306 128×32</option>
+                        <option value="1">SSD1312 128×64</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-title" id="oled-always-on-label">Always On</div>
+                        <div class="setting-description">Keep the display on. When off, the display sleeps after 60 seconds; briefly press F1 to wake it. Apply to save; no restart is needed if OLED is already active.</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="oled-always-on" aria-labelledby="oled-always-on-label" disabled>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-item" id="send-gnss-setting">
+                <div class="setting-info">
+                    <div class="setting-title">Send GNSS Data to External Port</div>
+                    <div class="setting-description">Forward GNSS data to External UART (Serial2)</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="send-data-to-serial2">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item" id="uart-ble-merge-setting" style="display:none;">
+                <div class="setting-info">
+                    <div class="setting-title" id="uart-ble-merge-label">Merge 6P UART Input into BLE and TCP output</div>
+                    <div class="setting-description">v3.5 only: merge complete $PALYSBLS sentences into BLE and TCP Server output unchanged. Other input sentences are excluded.</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="uart-ble-merge-enabled" aria-labelledby="uart-ble-merge-label">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div id="gnss2-settings-group" role="group" aria-labelledby="gnss2-settings-title" style="display:none;">
+                <div class="category-label" id="gnss2-settings-title" style="margin-top: 16px;">QZS6C / L6</div>
+                <div class="setting-item" id="forward-gnss2-setting">
+                    <div class="setting-info">
+                        <div class="setting-title">Forward L6 Data</div>
+                        <div class="l6-forward-options" role="group" aria-label="L6 output ports">
+                            <label><input type="checkbox" id="forward-gnss2-to-usb" checked disabled> USB(SERIAL-B)</label>
+                            <label><input type="checkbox" id="forward-gnss2-to-external" checked> 6P UART</label>
+                        </div>
+                        <div class="l6-forward-options">
+                            <label title="Insert complete L6 frames between GNSS messages on BLE and 6P. While on, 6P carries GNSS + L6 instead of the 6P UART L6-only output."><input type="checkbox" id="l6-merge-enabled" disabled> Mix L6 data into main GNSS stream (BLE/6P)</label>
+                        </div>
+                        <fieldset class="l6-forward-options" aria-label="L6 output format" disabled>
+                            <label><input type="radio" name="l6-output-format" value="dgs" checked> DGS/L6</label>
+                            <label><input type="radio" name="l6-output-format" value="raw"> L6 RAW subframe</label>
+                        </fieldset>
+                    </div>
+                </div>
+
+                <div class="setting-item" id="l6-parsed-forward-setting">
+                    <div class="setting-info">
+                        <div class="setting-title">L6 Parsed Forward</div>
+                        <div class="setting-description">v3.5D only: instead of raw passthrough, parse QZS6C/L6 data and forward only complete, checksum-valid L6Frame (0x0210) packets to D10P</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="l6-parsed-forward-enabled">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item" id="l6-snr-filter-setting">
+                    <div class="setting-info">
+                        <div class="setting-title">L6 SNR Satellite Filter</div>
+                        <div class="setting-description">v3.5D only: requires L6 Parsed Forward. Track SNR per satellite and forward only the currently selected (strongest) satellite's L6 packets</div>
+                        <div class="setting-description">For testing only. Leave disabled for normal use.</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="l6-snr-filter-enabled">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="category-label" style="margin-top: 16px;">Debug Level</div>
+            
+            <div class="setting-item" style="display:none;">
+                <div class="setting-info">
+                    <div class="setting-title">Debug to TCP</div>
+                    <div class="setting-description">Send debug messages to TCP clients (port 9009)</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="debug-to-tcp">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-title">Diagnostic Log</div>
+                    <div class="setting-description">Download device models, firmware versions and active settings for support. Excludes account details, network names and location. Nothing is uploaded.</div>
+                </div>
+                <a href="/api/v1/system/diagnostic_log" download="nano-diagnostic.log" aria-label="Download diagnostic log" class="send-button" style="text-decoration:none;display:inline-block;">Download</a>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-title">Boot Log</div>
+                    <div class="setting-description">Trace output captured during the most recent boot (overwritten every restart)</div>
+                </div>
+                <a href="/api/v1/system/boot_log" download="boot_log.txt" class="send-button" style="text-decoration:none;display:inline-block;">Download</a>
+            </div>
+
+            <div id="rtcm3-output-setting" style="display:none;">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-title">RTCM3 Output</div>
+                        <div class="setting-description">Output GPS, Galileo and QZSS RTCM3 observations. Apply to save changes.</div>
+                        <div style="margin-top: 8px;">
+                            <label><input type="checkbox" id="rtcm3-output-msm7" checked disabled> MSM7</label>
+                            <label style="margin-left: 16px;"><input type="checkbox" id="rtcm3-output-eph" disabled> EPH</label>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="rtcm3-output-enabled" aria-label="RTCM3 Output">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-title">Enhance Incoming RTCM Compatible</div>
+                    <div class="setting-description">Enable incoming RTCM compatibility enhancement</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="rtcm-converter-enabled">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:8px;">
+                <div class="setting-info">
+                    <div class="setting-title">Manual Base Position (RTCM 1005)</div>
+                    <div class="setting-description">When the incoming stream has no station-info message, periodically emit RTCM 1005 using this fixed position instead</div>
+                    <div class="setting-description">Please input the lat, lon and h for 1005, for example 34.67342374, 135.57439644, 55.03. Negative values mean southern hemisphere / western longitude</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <input type="checkbox" id="rtcm-manual-base-enabled">
+                    <input type="text" id="rtcm-manual-base-llh" placeholder="lat, lon, h" disabled
+                        style="flex:1;min-width:0;max-width:420px;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;padding:6px 8px;">
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-title">Incoming Packet Statistics</div>
+                    <div class="setting-description">Count and display incoming RTCM packet types (disable to reduce CPU load)</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="incoming-stats-enabled">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                    <div class="setting-info">
+                        <div class="setting-title">Extra Initial Commands</div>
+                        <div class="setting-description">Send custom commands to GNSS receiver on startup (one per line)</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="extra-init-cmd-enabled">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <textarea id="extra-init-commands" rows="4"
+                    style="width:100%;box-sizing:border-box;font-family:monospace;font-size:13px;border:1px solid #ccc;border-radius:6px;padding:6px 8px;resize:vertical;overflow-y:auto;"
+                    placeholder="e.g. !HEX F1 D9 06 0B 08 00 C2 B8 32 3E C2 B8 32 3E ED 5D"></textarea>
+            </div>
+
+            <div class="category-label" style="margin-top: 16px;">Command Console</div>
+            
+            <div class="command-section">
+                <div class="command-input-row">
+                    <span class="command-prefix">$PCTL,</span>
+                    <select id="command-type" class="command-select">
+                        <option value="">(Custom)</option>
+                        <option value="CFG-SYS,">CFG-SYS</option>
+                        <option value="CFG-RESERVED,">CFG-RESERVED</option>
+                        <option value="CFG-WIFI,">CFG-WIFI</option>
+                        <option value="CFG-GNSS,">CFG-GNSS</option>
+                        <option value="CFG-RTCM,">CFG-RTCM</option>
+                        <option value="CFG-KEY,">CFG-KEY</option>
+                        <option value="CFG-SAVE">CFG-SAVE</option>
+                    </select>
+                    <input type="text" id="command-input" class="command-input" placeholder="parameters">
+                    <button id="send-command" class="send-button">Send</button>
+                </div>
+                <div class="command-hint" id="command-hint"></div>
+                <div id="command-response" class="command-response" style="display: none;"></div>
+            </div>
+
+            <div class="category-label" style="margin-top: 16px;">GNSS Control</div>
+
+            <div class="setting-item gnss-control-item">
+                <div class="setting-info">
+                    <div class="setting-title">Reset the RTK</div>
+                    <div class="setting-description">Send reset command to GNSS module (not ESP32)</div>
+                </div>
+                <div class="gnss-control-buttons">
+                    <button id="reset-rtk-button" class="send-button danger-button">soft-reboot</button>
+                    <button id="hard-reset-rtk-button" class="send-button danger-button">hard-reboot</button>
+                    <button id="gnss-rst" type="button" aria-label="Hold GNSS reset" aria-pressed="mixed" class="send-button danger-button" style="display:none" title="Hold GNSS in reset until released, even if you close this page">Hold RST</button>
+                </div>
+            </div>
+
+            <div class="category-label" style="margin-top: 16px;" id="survey-in-category">Survey-In</div>
+
+            <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:8px;">
+                <div class="setting-info" style="width:100%;">
+                    <div class="setting-title">Survey-In Parameters</div>
+                    <div class="setting-description">Configure minimum duration and accuracy limit for Survey-In mode</div>
+                </div>
+                <div style="display:flex;gap:16px;width:100%;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:120px;">
+                        <label style="font-size:12px;color:#666;display:block;margin-bottom:4px;">Min Duration (s)</label>
+                        <input type="number" id="adv-survey-duration" min="10" max="3600" value="60"
+                            style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:13px;">
+                    </div>
+                    <div style="flex:1;min-width:120px;">
+                        <label style="font-size:12px;color:#666;display:block;margin-bottom:4px;">Accuracy Limit (mm)</label>
+                        <input type="number" id="adv-survey-acc-limit" min="1000" max="65535" value="5000"
+                            style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:13px;">
+                    </div>
+                </div>
+                <button type="button" id="survey-defaults-button" class="send-button" disabled>Defaults</button>
+            </div>
+
+            <div class="status-bar">
+                <span id="status-text" class="status-text">Loading settings...</span>
+                <button id="apply-button" class="apply-button">
+                    <span class="spinner"></span>
+                    <span class="button-text">Apply</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+        let initialConfig = {};
+        let surveyDefaults = null;
+
+        function getEffectiveSendDataToSerial2(data) {
+            return data.is_nano_v35d ? !data.forward_gnss2_to_external : !!data.send_data_to_serial2;
+        }
+        
+        $('#oled-restart-button').on('click', function() {
+            const button = $(this).prop('disabled', true);
+            $.ajax({
+                url: '/api/v1/system/reboot', method: 'POST', timeout: 5000,
+                success: function() {
+                    updateStatus('Restarting device...', 'success');
+                    setTimeout(function() { window.location.reload(); }, 10000);
+                },
+                error: function() {
+                    updateStatus('Restart request failed. Check device connection.', 'error');
+                    button.prop('disabled', false);
+                }
+            });
+        });
+
+        // Load current configuration
+        function loadConfig() {
+            $.ajax({
+                url: '/api/v1/config/advanced',
+                method: 'GET',
+                timeout: 5000,
+                success: function(response) {
+                    if (response.data) {
+                        const data = response.data;
+                        $('#ble-name-setting').toggle(typeof data.ble_custom_name === 'string');
+                        $('#ble-custom-name').val(data.ble_custom_name || '').prop('placeholder', data.ble_default_name || '');
+                        $('#ble-restart-notice').toggle(!!data.ble_restart_required);
+                        $('#oled-setting').toggle(!!data.oled_supported);
+                        $('#oled-enabled').prop('checked', !!data.oled_enabled);
+                        $('#oled-always-on').prop('checked', data.oled_always_on !== false);
+                        $('#oled-display-type').val(String(data.oled_display_type === 1 ? 1 : 0));
+                        updateOledAlwaysOnControl();
+                        $('#oled-restart-notice').toggle(!!data.oled_restart_required);
+                        
+                        $('#out-nmea-to-debug-port').prop('checked', data.out_nmea_to_debug_port || false);
+                        const effectiveSendDataToSerial2 = getEffectiveSendDataToSerial2(data);
+
+                        $('#send-gnss-setting').hide();
+                        $('#send-data-to-serial2').prop('checked', effectiveSendDataToSerial2);
+                        $('#gnss2-settings-group').toggle(!!data.is_nano_v35d);
+                        $('#forward-gnss2-to-usb').prop('checked', !!data.forward_l6_to_usb)
+                            .prop('disabled', typeof data.forward_l6_to_usb !== 'boolean');
+                        $('#l6-merge-enabled').prop('checked', !!data.l6_merge_enabled)
+                            .prop('disabled', typeof data.l6_merge_enabled !== 'boolean');
+                        $('#forward-gnss2-to-external').prop('checked', data.forward_gnss2_to_external || false);
+                        $('#l6-parsed-forward-enabled').prop('checked', data.l6_parsed_forward_enabled || false);
+                        $('#l6-snr-filter-enabled').prop('checked', data.l6_snr_filter_enabled || false);
+                        $('#uart-ble-merge-setting').toggle(!!data.uart_ble_merge_supported);
+                        $('#uart-ble-merge-enabled').prop('checked', !!data.uart_ble_merge_enabled);
+                        $('#rtcm3-output-setting').toggle(!!data.rtcm3_output_supported);
+                        $('#rtcm3-output-enabled').prop('checked', !!data.rtcm3_output_enabled);
+                        $('#rtcm3-output-eph').prop('checked', !!data.rtcm3_output_eph);
+                        updateRtcm3OutputControls();
+                        $('#debug-to-tcp').prop('checked', data.debug_to_tcp || false);
+                        $('#rtcm-converter-enabled').prop('checked', data.rtcm_converter_enabled || false);
+                        $('#rtcm-manual-base-enabled').prop('checked', data.rtcm_manual_base_enabled || false);
+                        $('#rtcm-manual-base-llh').val(data.rtcm_manual_base_llh || '');
+                        $('#rtcm-manual-base-llh').prop('disabled', !data.rtcm_manual_base_enabled);
+                        $('#incoming-stats-enabled').prop('checked', data.incoming_stats_enabled || false);
+                        $('#extra-init-cmd-enabled').prop('checked', data.extra_init_cmd_enabled || false);
+                        $('#extra-init-commands').val(data.extra_init_commands || '');
+                        surveyDefaults = data.survey_defaults || null;
+                        $('#survey-defaults-button').prop('disabled', !surveyDefaults);
+                        $('#adv-survey-duration').val(data.survey_min_duration || 60);
+                        $('#adv-survey-acc-limit').val(data.survey_acc_limit || 5000);
+
+                        initialConfig = {
+                            ble_custom_name: data.ble_custom_name,
+                            oled_supported: !!data.oled_supported,
+                            oled_enabled: !!data.oled_enabled,
+                            oled_always_on: data.oled_always_on !== false,
+                            oled_display_type: data.oled_display_type === 1 ? 1 : 0,
+                            out_nmea_to_debug_port: data.out_nmea_to_debug_port || false,
+                            send_data_to_serial2: effectiveSendDataToSerial2,
+                            forward_l6_to_usb: data.forward_l6_to_usb,
+                            l6_merge_enabled: data.l6_merge_enabled,
+                            forward_gnss2_to_external: data.forward_gnss2_to_external || false,
+                            l6_parsed_forward_enabled: data.l6_parsed_forward_enabled || false,
+                            l6_snr_filter_enabled: data.l6_snr_filter_enabled || false,
+                            is_nano_v35d: data.is_nano_v35d || false,
+                            uart_ble_merge_supported: !!data.uart_ble_merge_supported,
+                            uart_ble_merge_enabled: !!data.uart_ble_merge_enabled,
+                            rtcm3_output_supported: !!data.rtcm3_output_supported,
+                            rtcm3_output_enabled: !!data.rtcm3_output_enabled,
+                            rtcm3_output_eph: !!data.rtcm3_output_eph,
+                            debug_to_tcp: data.debug_to_tcp || false,
+                            rtcm_converter_enabled: data.rtcm_converter_enabled || false,
+                            rtcm_manual_base_enabled: data.rtcm_manual_base_enabled || false,
+                            rtcm_manual_base_llh: data.rtcm_manual_base_llh || '',
+                            incoming_stats_enabled: data.incoming_stats_enabled || false,
+                            extra_init_cmd_enabled: data.extra_init_cmd_enabled || false,
+                            extra_init_commands: data.extra_init_commands || '',
+                            survey_min_duration: data.survey_min_duration || 60,
+                            survey_acc_limit: data.survey_acc_limit || 5000
+                        };
+
+                        // Scroll to survey-in section if hash is #survey-in
+                        if (window.location.hash === '#survey-in') {
+                            setTimeout(function() {
+                                document.getElementById('survey-in-category').scrollIntoView({behavior: 'smooth'});
+                            }, 100);
+                        }
+
+                        // This section is hidden until the capability response arrives.
+                        if (data.rtcm3_output_supported && window.location.hash === '#rtcm3-output-setting') {
+                            setTimeout(function() {
+                                document.getElementById('rtcm3-output-setting').scrollIntoView({behavior: 'smooth'});
+                            }, 100);
+                        }
+
+                        updateStatus('Settings loaded', 'success');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to load advanced config:', error);
+                    updateStatus('Failed to load settings', 'error');
+                }
+            });
+        }
+        
+        // Check if config has changed
+        function hasConfigChanged() {
+            return (
+                (typeof initialConfig.ble_custom_name === 'string' && $('#ble-custom-name').val() !== initialConfig.ble_custom_name) ||
+                (initialConfig.oled_supported && $('#oled-enabled').is(':checked') !== initialConfig.oled_enabled) ||
+                (initialConfig.oled_supported && $('#oled-enabled').is(':checked') && Number($('#oled-display-type').val()) !== initialConfig.oled_display_type) ||
+                (initialConfig.oled_supported && $('#oled-enabled').is(':checked') && $('#oled-always-on').is(':checked') !== initialConfig.oled_always_on) ||
+                $('#out-nmea-to-debug-port').is(':checked') !== initialConfig.out_nmea_to_debug_port ||
+                $('#send-data-to-serial2').is(':checked') !== initialConfig.send_data_to_serial2 ||
+                (typeof initialConfig.forward_l6_to_usb === 'boolean' && $('#forward-gnss2-to-usb').is(':checked') !== initialConfig.forward_l6_to_usb) ||
+                (typeof initialConfig.l6_merge_enabled === 'boolean' && $('#l6-merge-enabled').is(':checked') !== initialConfig.l6_merge_enabled) ||
+                (initialConfig.is_nano_v35d && $('#forward-gnss2-to-external').is(':checked') !== initialConfig.forward_gnss2_to_external) ||
+                (initialConfig.is_nano_v35d && $('#l6-parsed-forward-enabled').is(':checked') !== initialConfig.l6_parsed_forward_enabled) ||
+                (initialConfig.is_nano_v35d && $('#l6-snr-filter-enabled').is(':checked') !== initialConfig.l6_snr_filter_enabled) ||
+                (initialConfig.rtcm3_output_supported && $('#rtcm3-output-enabled').is(':checked') !== initialConfig.rtcm3_output_enabled) ||
+                (initialConfig.rtcm3_output_supported && $('#rtcm3-output-eph').is(':checked') !== initialConfig.rtcm3_output_eph) ||
+                (initialConfig.uart_ble_merge_supported && $('#uart-ble-merge-enabled').is(':checked') !== initialConfig.uart_ble_merge_enabled) ||
+                $('#debug-to-tcp').is(':checked') !== initialConfig.debug_to_tcp ||
+                $('#rtcm-converter-enabled').is(':checked') !== initialConfig.rtcm_converter_enabled ||
+                $('#rtcm-manual-base-enabled').is(':checked') !== initialConfig.rtcm_manual_base_enabled ||
+                $('#rtcm-manual-base-llh').val() !== initialConfig.rtcm_manual_base_llh ||
+                $('#incoming-stats-enabled').is(':checked') !== initialConfig.incoming_stats_enabled ||
+                $('#extra-init-cmd-enabled').is(':checked') !== initialConfig.extra_init_cmd_enabled ||
+                $('#extra-init-commands').val() !== initialConfig.extra_init_commands ||
+                parseInt($('#adv-survey-duration').val()) !== initialConfig.survey_min_duration ||
+                parseInt($('#adv-survey-acc-limit').val()) !== initialConfig.survey_acc_limit
+            );
+        }
+        
+        // Update status display
+        function updateStatus(message, type) {
+            const statusText = $('#status-text');
+            statusText.text(message);
+            statusText.removeClass('success error');
+            if (type) {
+                statusText.addClass(type);
+            }
+        }
+        
+        // Check for changes and show/hide apply button
+        function checkChanges() {
+            if (hasConfigChanged()) {
+                $('#apply-button, #apply-button-top').show();
+                updateStatus('Configuration changed - click Apply to save', '');
+            } else {
+                $('#apply-button, #apply-button-top').hide();
+                updateStatus('Settings loaded', 'success');
+            }
+        }
+        
+        function updateRtcm3OutputControls() {
+            $('#rtcm3-output-msm7').prop('checked', true).prop('disabled', true);
+            $('#rtcm3-output-eph').prop('disabled', !$('#rtcm3-output-enabled').is(':checked'));
+        }
+
+        $('#rtcm3-output-enabled').on('change', updateRtcm3OutputControls);
+        $('#rtcm3-output-eph').on('change', checkChanges);
+
+        function updateOledAlwaysOnControl() {
+            $('#oled-always-on, #oled-display-type').prop('disabled', !$('#oled-enabled').is(':checked'));
+        }
+
+        $('#oled-display-type').on('change', checkChanges);
+
+        // These two functions share the external connector pins on D boards.
+        $('#oled-enabled').on('change', function() {
+            updateOledAlwaysOnControl();
+            if (initialConfig.is_nano_v35d && this.checked) {
+                $('#forward-gnss2-to-external').prop('checked', false);
+            }
+        });
+        $('#forward-gnss2-to-external').on('change', function() {
+            if (initialConfig.is_nano_v35d && this.checked) {
+                $('#oled-enabled').prop('checked', false);
+                updateOledAlwaysOnControl();
+            }
+            checkChanges();
+        });
+        $('#forward-gnss2-to-usb').on('change', checkChanges);
+        $('#l6-merge-enabled').on('change', checkChanges);
+
+        // Handle toggle and textarea changes
+        $('.toggle-switch input').on('change', function() {
+            checkChanges();
+        });
+        $('#rtcm-manual-base-enabled').on('change', function() {
+            $('#rtcm-manual-base-llh').prop('disabled', !$(this).is(':checked'));
+            checkChanges();
+        });
+        $('#rtcm-manual-base-llh').on('input', function() {
+            checkChanges();
+        });
+        $('#extra-init-commands, #ble-custom-name').on('input', function() {
+            checkChanges();
+        });
+        $('#survey-defaults-button').on('click', function() {
+            if (!surveyDefaults) return;
+            $('#adv-survey-duration').val(surveyDefaults.min_duration);
+            $('#adv-survey-acc-limit').val(surveyDefaults.acc_limit);
+            checkChanges();
+        });
+
+        $('#adv-survey-duration, #adv-survey-acc-limit').on('input', function() {
+            checkChanges();
+        });
+        
+        // Validate "lat, lon, h" (WGS84 degrees, degrees, meters)
+        function isValidManualBaseLLH(str) {
+            const parts = str.split(',').map(function(s) { return s.trim(); });
+            if (parts.length !== 3) return false;
+            const lat = parseFloat(parts[0]);
+            const lon = parseFloat(parts[1]);
+            const h = parseFloat(parts[2]);
+            if (!isFinite(lat) || !isFinite(lon) || !isFinite(h)) return false;
+            if (lat < -90 || lat > 90) return false;
+            if (lon < -180 || lon > 180) return false;
+            if (h < -1000 || h > 10000) return false;
+            return true;
+        }
+
+        // Apply configuration
+        $('#apply-button').on('click', function() {
+            const bleName = $('#ble-custom-name').val();
+            const bleNameChanged = typeof initialConfig.ble_custom_name === 'string' && bleName !== initialConfig.ble_custom_name;
+            if (bleNameChanged && (bleName.length > 12 || /[^ -~]/.test(bleName) || bleName.trim() !== bleName)) {
+                updateStatus('Bluetooth name must be 1–12 printable ASCII characters with no leading or trailing spaces.', 'error');
+                return;
+            }
+            if ($('#rtcm-manual-base-enabled').is(':checked') &&
+                !isValidManualBaseLLH($('#rtcm-manual-base-llh').val())) {
+                updateStatus('Invalid manual base position: expected "lat, lon, h" (lat -90..90, lon -180..180, h -1000..10000)', 'error');
+                return;
+            }
+
+            const button = $(this);
+            const spinner = button.find('.spinner');
+            const buttonText = button.find('.button-text');
+
+            // Show loading state
+            button.prop('disabled', true);
+            $('#apply-button-top').prop('disabled', true);
+            spinner.show();
+            buttonText.text('Applying...');
+            updateStatus('Saving configuration...', '');
+            
+            const configData = {
+                'advanced.out_nmea_to_debug_port': $('#out-nmea-to-debug-port').is(':checked') ? '1' : '0',
+                'advanced.send_data_to_serial2': initialConfig.is_nano_v35d ? '1' : ($('#send-data-to-serial2').is(':checked') ? '1' : '0'),
+                'advanced.l6_parsed_forward_enabled': $('#l6-parsed-forward-enabled').is(':checked') ? '1' : '0',
+                'advanced.l6_snr_filter_enabled': $('#l6-snr-filter-enabled').is(':checked') ? '1' : '0',
+                'advanced.debug_to_tcp': $('#debug-to-tcp').is(':checked') ? '1' : '0',
+                'advanced.rtcm_converter_enabled': $('#rtcm-converter-enabled').is(':checked') ? '1' : '0',
+                'advanced.rtcm_manual_base_enabled': $('#rtcm-manual-base-enabled').is(':checked') ? '1' : '0',
+                'advanced.rtcm_manual_base_llh': $('#rtcm-manual-base-llh').val(),
+                'advanced.incoming_stats_en': $('#incoming-stats-enabled').is(':checked') ? '1' : '0',
+                'advanced.extra_init_cmd_enabled': $('#extra-init-cmd-enabled').is(':checked') ? '1' : '0',
+                'advanced.extra_init_commands': $('#extra-init-commands').val(),
+                'advanced.survey_min_duration': $('#adv-survey-duration').val(),
+                'advanced.survey_acc_limit': $('#adv-survey-acc-limit').val()
+            };
+            if (bleNameChanged) configData['advanced.ble_custom_name'] = bleName;
+
+            const forwardToUsb = $('#forward-gnss2-to-usb').is(':checked');
+            const forwardTo6p = $('#forward-gnss2-to-external').is(':checked');
+            if (typeof initialConfig.forward_l6_to_usb === 'boolean' && forwardToUsb !== initialConfig.forward_l6_to_usb) {
+                configData['advanced.forward_l6_to_usb'] = forwardToUsb;
+            }
+            const l6Merge = $('#l6-merge-enabled').is(':checked');
+            if (typeof initialConfig.l6_merge_enabled === 'boolean' && l6Merge !== initialConfig.l6_merge_enabled) {
+                configData['advanced.l6_merge_enabled'] = l6Merge;
+            }
+            if (initialConfig.is_nano_v35d && forwardTo6p !== initialConfig.forward_gnss2_to_external) {
+                configData['advanced.forward_gnss2_to_external'] = forwardTo6p;
+            }
+            
+            if (initialConfig.rtcm3_output_supported) {
+                // An unrelated Apply must not claim the legacy/default-off profile.
+                if ($('#rtcm3-output-enabled').is(':checked') !== initialConfig.rtcm3_output_enabled) {
+                    configData['advanced.rtcm3_output_enabled'] = $('#rtcm3-output-enabled').is(':checked') ? '1' : '0';
+                }
+                if ($('#rtcm3-output-eph').is(':checked') !== initialConfig.rtcm3_output_eph) {
+                    configData['advanced.rtcm3_output_eph'] = $('#rtcm3-output-eph').is(':checked') ? '1' : '0';
+                }
+            }
+
+            if (initialConfig.uart_ble_merge_supported) {
+                configData['advanced.uart_ble_merge_enabled'] = $('#uart-ble-merge-enabled').is(':checked') ? '1' : '0';
+            }
+
+            if (initialConfig.oled_supported) {
+                configData['advanced.oled_enabled'] = $('#oled-enabled').is(':checked');
+                if ($('#oled-enabled').is(':checked')) {
+                    configData['advanced.oled_always_on'] = $('#oled-always-on').is(':checked');
+                    configData['advanced.oled_display_type'] = Number($('#oled-display-type').val());
+                }
+            }
+
+            $.ajax({
+                url: '/api/v1/config/advanced',
+                method: 'PUT',
+                contentType: 'application/json',
+                data: JSON.stringify({ data: configData }),
+                timeout: 10000,
+                success: function(response) {
+                    console.log('Advanced config saved:', response);
+                    // A concurrent partial Apply may have changed the other option.
+                    if (initialConfig.rtcm3_output_supported && typeof response.rtcm3_output_enabled === 'boolean') {
+                        $('#rtcm3-output-enabled').prop('checked', response.rtcm3_output_enabled);
+                        $('#rtcm3-output-eph').prop('checked', !!response.rtcm3_output_eph);
+                        updateRtcm3OutputControls();
+                    }
+
+                    
+                    if (!$('#oled-enabled').is(':checked')) {
+                        $('#oled-always-on').prop('checked', initialConfig.oled_always_on);
+                        $('#oled-display-type').val(String(initialConfig.oled_display_type));
+                    }
+                    // Update initial config
+                    initialConfig = {
+                        ble_custom_name: bleNameChanged ? bleName : initialConfig.ble_custom_name,
+                        oled_supported: initialConfig.oled_supported,
+                        oled_enabled: $('#oled-enabled').is(':checked'),
+                        oled_always_on: $('#oled-always-on').is(':checked'),
+                        oled_display_type: Number($('#oled-display-type').val()),
+                        out_nmea_to_debug_port: $('#out-nmea-to-debug-port').is(':checked'),
+                        send_data_to_serial2: $('#send-data-to-serial2').is(':checked'),
+                        forward_l6_to_usb: configData['advanced.forward_l6_to_usb'] ?? initialConfig.forward_l6_to_usb,
+                        l6_merge_enabled: configData['advanced.l6_merge_enabled'] ?? initialConfig.l6_merge_enabled,
+                        forward_gnss2_to_external: configData['advanced.forward_gnss2_to_external'] ?? initialConfig.forward_gnss2_to_external,
+                        l6_parsed_forward_enabled: $('#l6-parsed-forward-enabled').is(':checked'),
+                        l6_snr_filter_enabled: $('#l6-snr-filter-enabled').is(':checked'),
+                        is_nano_v35d: initialConfig.is_nano_v35d,
+                        uart_ble_merge_supported: initialConfig.uart_ble_merge_supported,
+                        uart_ble_merge_enabled: $('#uart-ble-merge-enabled').is(':checked'),
+                        rtcm3_output_supported: initialConfig.rtcm3_output_supported,
+                        rtcm3_output_enabled: $('#rtcm3-output-enabled').is(':checked'),
+                        rtcm3_output_eph: $('#rtcm3-output-eph').is(':checked'),
+                        debug_to_tcp: $('#debug-to-tcp').is(':checked'),
+                        rtcm_converter_enabled: $('#rtcm-converter-enabled').is(':checked'),
+                        rtcm_manual_base_enabled: $('#rtcm-manual-base-enabled').is(':checked'),
+                        rtcm_manual_base_llh: $('#rtcm-manual-base-llh').val(),
+                        incoming_stats_enabled: $('#incoming-stats-enabled').is(':checked'),
+                        extra_init_cmd_enabled: $('#extra-init-cmd-enabled').is(':checked'),
+                        extra_init_commands: $('#extra-init-commands').val(),
+                        survey_min_duration: parseInt($('#adv-survey-duration').val()),
+                        survey_acc_limit: parseInt($('#adv-survey-acc-limit').val())
+                    };
+                    
+                    // Reset button state
+                    button.prop('disabled', false);
+                    spinner.hide();
+                    buttonText.text('Apply');
+                    button.hide();
+                    $('#apply-button-top').prop('disabled', false).hide();
+
+                    if (typeof response.ble_restart_required === 'boolean') {
+                        $('#ble-restart-notice').toggle(response.ble_restart_required);
+                    }
+                    $('#oled-restart-notice').toggle(!!(response.oled_restart_required ??
+                        (response.restart_required && !response.ble_restart_required)) && initialConfig.oled_supported);
+                    updateStatus(response.restart_required ? 'Settings saved. Restart the device to apply changes.' : 'Settings saved successfully', 'success');
+                    if (hasConfigChanged()) checkChanges();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to save advanced config:', error);
+                    
+                    // Reset button state
+                    button.prop('disabled', false);
+                    $('#apply-button-top').prop('disabled', false);
+                    spinner.hide();
+                    buttonText.text('Apply');
+
+                    let errorMsg = 'Failed to save settings';
+                    if (xhr.responseText) {
+                        try {
+                            const errorData = JSON.parse(xhr.responseText);
+                            errorMsg = errorData.error || errorMsg;
+                        } catch (e) {
+                            errorMsg = xhr.responseText;
+                        }
+                    }
+                    updateStatus(errorMsg, 'error');
+                }
+            });
+        });
+        
+        // Top apply button delegates to bottom apply button
+        $('#apply-button-top').on('click', function() {
+            $('#apply-button').trigger('click');
+        });
+
+        // Initial load
+        loadConfig();
+        
+        // Command hints for each command type
+        const commandHints = {
+            '': 'Enter full command (e.g. CFG-RESERVED,10,1)',
+            'CFG-SYS,': 'reboot | configuration | version',
+            'CFG-RESERVED,': 'no[,value] (e.g. 10,1 to set, or 10 to get)',
+            'CFG-WIFI,': 'get | 0 (status) | ssid,password',
+            'CFG-GNSS,': 'get | 0(Rover) | 1(Base) | 2(Unconfigured) | 3(Custom) | 4(RawData) | 5(PPK) | PPK | raw,"hex"',
+            'CFG-RTCM,': 'get | 0(BT) | 1(External UART) | 2(NTRIP)',
+            'CFG-KEY,': 'F1,1 | F1,2 | F2,1 | F2,2 (1=short, 2=long)',
+            'CFG-SAVE': '(no parameters needed)',
+        };
+        
+        // Update hint when command type changes
+        $('#command-type').on('change', function() {
+            const cmdType = $(this).val();
+            const hint = commandHints[cmdType] || '';
+            $('#command-hint').text(hint ? 'Usage: ' + hint : '');
+            
+            // Update placeholder based on selection
+            if (cmdType === '') {
+                $('#command-input').attr('placeholder', 'full command without $PCTL,');
+            } else if (cmdType === 'CFG-SAVE') {
+                $('#command-input').attr('placeholder', '(none)');
+            } else {
+                $('#command-input').attr('placeholder', 'parameters');
+            }
+        });
+        
+        // Command console functionality
+        function sendCommand() {
+            const cmdType = $('#command-type').val();
+            const input = $('#command-input');
+            const button = $('#send-command');
+            const responseDiv = $('#command-response');
+            let params = input.val().trim();
+            
+            // Build full command
+            let command;
+            if (cmdType === '') {
+                // Custom mode - user enters everything after $PCTL,
+                if (!params) {
+                    responseDiv.text('Please enter a command').removeClass('success').addClass('error').show();
+                    return;
+                }
+                command = '$PCTL,' + params;
+            } else {
+                // Dropdown selected - combine type + params
+                command = '$PCTL,' + cmdType + params;
+            }
+            
+            // Disable button while sending
+            button.prop('disabled', true).text('Sending...');
+            responseDiv.hide();
+            
+            // Add CRLF
+            command += '\r\n';
+            
+            $.ajax({
+                url: '/api/v1/command',
+                method: 'POST',
+                contentType: 'text/plain',
+                data: command,
+                // GNSS rate changes reset the module and verify the result (#29)
+                timeout: 30000,
+                success: function(response) {
+                    button.prop('disabled', false).text('Send');
+                    
+                    let msg = 'Command sent';
+                    if (response.ack && response.ack.length > 0) {
+                        msg = 'Response: ' + response.ack;
+                    } else if (response.status === 'ok') {
+                        msg = 'Command executed (no response)';
+                    }
+                    responseDiv.text(msg).removeClass('error').addClass('success').show();
+                },
+                error: function(xhr, status, error) {
+                    button.prop('disabled', false).text('Send');
+                    
+                    let errorMsg = 'Failed to send command';
+                    if (xhr.responseText) {
+                        try {
+                            const errorData = JSON.parse(xhr.responseText);
+                            errorMsg = errorData.error || errorMsg;
+                        } catch (e) {
+                            errorMsg = xhr.responseText;
+                        }
+                    }
+                    responseDiv.text(errorMsg).removeClass('success').addClass('error').show();
+                }
+            });
+        }
+        
+        // Send button click
+        $('#send-command').on('click', sendCommand);
+        
+        // Enter key in input
+        $('#command-input').on('keypress', function(e) {
+            if (e.which === 13) {
+                sendCommand();
+            }
+        });
+
+        // Manual GNSS reset. Only a confirmed pin level selects the next action.
+        const rstButton = $('#gnss-rst');
+        const rebootButtons = $('#reset-rtk-button, #hard-reset-rtk-button');
+        let rstAction = 'GET';
+        let rstBusy = false;
+
+        async function syncResetPin(action) {
+            if (rstBusy) return;
+            rstBusy = true;
+            rstButton.prop('disabled', true);
+            try {
+                const response = await $.ajax({
+                    url: '/api/v1/command',
+                    method: 'POST',
+                    contentType: 'text/plain',
+                    data: '$PCTL,CFG-GNSS,RST,' + action + '\r\n',
+                    timeout: 5000
+                });
+                const ack = (response.ack || '').trim().split('*')[0];
+                if (ack === '$PCTL,CFG-GNSS,RST,FAIL,UNSUPPORTED') {
+                    rstButton.hide();
+                    return;
+                }
+                const held = ack === '$PCTL,CFG-GNSS,RST,HELD';
+                if (!held && ack !== '$PCTL,CFG-GNSS,RST,RELEASED') throw new Error();
+                rstAction = held ? 'RELEASE' : 'HOLD';
+                rstButton.attr('aria-pressed', String(held))
+                    .attr('title', held ? 'GNSS held in reset. Click to release.' : 'Hold GNSS in reset until released, even if you close this page')
+                    .text(held ? 'Release RST' : 'Hold RST').show();
+                rebootButtons.prop('disabled', held);
+                if (action !== 'GET' && held !== (action === 'HOLD')) {
+                    updateStatus('GNSS RST did not change as requested', 'error');
+                } else if (held || action !== 'GET') {
+                    updateStatus(held ? 'GNSS held in reset until released' : 'GNSS reset released', 'success');
+                }
+            } catch {
+                rstAction = 'GET';
+                rstButton.attr('aria-pressed', 'mixed').attr('title', 'Read GNSS reset state').text('Check RST').show();
+                updateStatus('GNSS reset state unknown. Click Check RST to retry.', 'error');
+            } finally {
+                rstBusy = false;
+                rstButton.prop('disabled', false);
+            }
+        }
+
+        rstButton.on('click', () => syncResetPin(rstAction));
+        syncResetPin('GET');
+
+        // GNSS software reset (RTK reset only)
+        $('#reset-rtk-button').on('click', function() {
+            const button = $(this);
+            const originalText = button.text();
+
+            button.prop('disabled', true).text('Applying...');
+            updateStatus('Sending GNSS software reset command...', '');
+
+            $.ajax({
+                url: '/api/v1/system/reset_rtk',
+                method: 'POST',
+                timeout: 5000,
+                success: function() {
+                    updateStatus('GNSS reset command sent', 'success');
+                },
+                error: function(xhr) {
+                    let errorMsg = 'Failed to send GNSS reset command';
+                    if (xhr.responseText) {
+                        try {
+                            const errorData = JSON.parse(xhr.responseText);
+                            errorMsg = errorData.error || errorMsg;
+                        } catch (e) {
+                            errorMsg = xhr.responseText;
+                        }
+                    }
+                    updateStatus(errorMsg, 'error');
+                },
+                complete: function() {
+                    button.prop('disabled', false).text(originalText);
+                }
+            });
+        });
+
+        // GNSS hardware reset via command console path
+        $('#hard-reset-rtk-button').on('click', function() {
+            const button = $(this);
+            const originalText = button.text();
+
+            button.prop('disabled', true).text('Applying...');
+            updateStatus('Sending GNSS hardware reset command...', '');
+
+            $.ajax({
+                url: '/api/v1/command',
+                method: 'POST',
+                contentType: 'text/plain',
+                data: '$PCTL,CFG-GNSS,HARDRESET\r\n',
+                timeout: 10000,
+                success: function(response) {
+                    if (response && response.ack && response.ack.indexOf('HARDRESET,OK') >= 0) {
+                        updateStatus('GNSS hard reset command sent', 'success');
+                    } else if (response && response.ack && response.ack.indexOf('HARDRESET,FAIL') >= 0) {
+                        updateStatus('GNSS hard reset failed: ' + response.ack, 'error');
+                    } else if (response && response.ack && response.ack.length > 0) {
+                        updateStatus('GNSS hard reset response: ' + response.ack, 'success');
+                    } else {
+                        updateStatus('GNSS hard reset command sent', 'success');
+                    }
+                },
+                error: function(xhr) {
+                    let errorMsg = 'Failed to send GNSS hard reset command';
+                    if (xhr.responseText) {
+                        try {
+                            const errorData = JSON.parse(xhr.responseText);
+                            errorMsg = errorData.error || errorMsg;
+                        } catch (e) {
+                            errorMsg = xhr.responseText;
+                        }
+                    }
+                    updateStatus(errorMsg, 'error');
+                },
+                complete: function() {
+                    button.prop('disabled', false).text(originalText);
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

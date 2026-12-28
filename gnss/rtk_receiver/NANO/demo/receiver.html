@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="favicon.ico"><script src="bridge.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NANO RTK Receiver Pro</title>
+    <style>
+/* ============================================
+   Geist Design System Tokens
+   Based on vercel.com/design.md
+   ============================================ */
+:root {
+    /* Typography */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Menlo, Courier, monospace;
+
+    /* Colors — Gray scale */
+    --gray-100: #f2f2f2;
+    --gray-200: #ebebeb;
+    --gray-300: #e6e6e6;
+    --gray-400: #eaeaea;
+    --gray-500: #c9c9c9;
+    --gray-600: #a8a8a8;
+    --gray-700: #8f8f8f;
+    --gray-800: #7d7d7d;
+    --gray-900: #4d4d4d;
+    --gray-1000: #171717;
+
+    /* Semantic colors */
+    --color-background-100: #ffffff;
+    --color-background-200: #fafafa;
+    --color-foreground: #171717;
+    --color-secondary: #666666;
+    --color-tertiary: #006bff;
+    --color-border: #eaeaea;
+    --color-border-hover: #c9c9c9;
+
+    /* Accent */
+    --blue-700: #006bff;
+    --blue-100: #f0f7ff;
+    --red-700: #ea001d;
+    --red-100: #ffeeef;
+    --green-700: #1a7f37;
+    --green-100: #ecfdec;
+    --amber-700: #f5a623;
+    --amber-100: #fff6de;
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-card: 0 2px 2px rgba(0,0,0,0.04);
+    --shadow-popover: 0 1px 1px rgba(0,0,0,0.02), 0 4px 8px -4px rgba(0,0,0,0.04), 0 16px 24px -8px rgba(0,0,0,0.06);
+    --shadow-modal: 0 1px 1px rgba(0,0,0,0.02), 0 8px 16px -4px rgba(0,0,0,0.04), 0 24px 32px -8px rgba(0,0,0,0.06);
+
+    /* Focus */
+    --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--blue-700);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    --duration-fast: 150ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+
+    /* Component sizes */
+    --input-height: 40px;
+    --input-height-sm: 32px;
+    --button-height: 40px;
+    --button-height-sm: 32px;
+}
+
+body {
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 12px;
+    background-color: var(--color-background-200);
+    font-size: 14px;
+    color: var(--color-foreground);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--color-background-100);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+}
+.section {
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-background-100);
+}
+.sat-snr-legend-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 4px;
+}
+.sat-snr-legend-shell[data-overflow] {
+    grid-template-columns: minmax(0, 1fr) 12px;
+}
+.sat-snr-legend {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+.sat-snr-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.sat-snr-legend-items span {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+.sat-snr-legend i {
+    width: 8px;
+    height: 8px;
+}
+.sat-snr-plot {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12px;
+    align-items: stretch;
+}
+.sat-snr-axis {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 22px;
+    background: #fff;
+    color: #686868;
+    font: 10px/1 sans-serif;
+    pointer-events: none;
+}
+.sat-snr-axis-title {
+    position: absolute;
+    top: 17px;
+    left: 0;
+    white-space: nowrap;
+}
+#sat-snr-ticks span {
+    position: absolute;
+    right: 4px;
+    transform: translateY(-50%);
+}
+.sat-snr-edge {
+    align-content: center;
+    text-align: right;
+    color: var(--color-secondary);
+    background: linear-gradient(to left, #ececec, transparent);
+    pointer-events: none;
+    user-select: none;
+}
+.sat-snr-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+#sat-snr-canvas[hidden] {
+    display: none;
+}
+#sat-snr-canvas {
+    display: block;
+    height: 188px;
+}
+.sat-snr-empty {
+    text-align: center;
+    color: var(--color-secondary);
+    font-size: 13px;
+    padding: 8px 0 2px;
+}
+.sat-snr-empty.hidden {
+    display: none;
+}
+.card-help {
+    margin-top: 8px;
+    color: var(--color-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.card-help summary {
+    overflow: hidden;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-foreground);
+    cursor: pointer;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.card-help summary:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+}
+.card-help p {
+    margin: 4px 0 0;
+}
+
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    max-width: 800px;
+    margin: 15px auto 0;
+    padding: 15px 12px;
+    box-sizing: border-box;
+    color: #666;
+    font-size: 12px;
+}
+
+.footer-live-status {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 18px;
+    margin-left: auto;
+}
+
+.footer-live-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.footer-live-icon {
+    width: 14px;
+    height: 14px;
+    align-self: center;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.footer-live-item strong {
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+
+.footer-links {
+    margin: 0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        align-items: center;
+        justify-content: center;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .footer-live-status {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+        margin-left: 0;
+    }
+
+    .footer-links {
+        order: 2;
+        width: 100%;
+        text-align: center;
+    }
+}
+.section-title-with-help {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.help-icon {
+    border: none;
+    background: transparent;
+    color: var(--blue-700);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1;
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    margin-left: 4px;
+    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    text-align: center;
+}
+.help-icon:hover,
+.help-icon:focus-visible {
+    background: var(--blue-700);
+    color: #fff;
+}
+h1 {
+    color: var(--color-foreground);
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 8px 0 15px;
+    letter-spacing: -0.4px;
+}
+h2 {
+    color: var(--color-foreground);
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.32px;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.section-header h2 {
+    margin-bottom: 0;
+}
+.ntrip-client-header,
+.ntrip-client-header-actions {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+.ntrip-client-header-actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+.ntrip-client-check-link {
+    color: var(--color-tertiary);
+    font-size: 13px;
+}
+.section-content {
+    padding-top: 5px;
+}
+.form-group {
+    margin-bottom: 8px;
+}
+
+/* Info Tips Style */
+.info-tips {
+    margin-top: 12px;
+    padding: 12px;
+    background-color: var(--blue-100);
+    border-left: 3px solid var(--blue-700);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: #1a4a8a;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.info-tips .tips-icon {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.info-tips .tips-text {
+    line-height: 1.5;
+}
+.form-row {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.form-row .form-group {
+    margin-bottom: 0;
+}
+
+.ntrip-caster-credentials {
+    margin-bottom: 8px;
+}
+
+.ntrip-caster-inputs {
+    max-width: 520px;
+}
+
+.ntrip-caster-email-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.ntrip-caster-email-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ntrip-caster-email-row a {
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+.ntrip-caster-email-row .scan-button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 70px;
+}
+
+.ntrip-caster-note {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--gray-700);
+}
+
+#ntrip-client-config select:disabled,
+#ntrip-client-config input:disabled,
+#ntrip-client-config button:disabled,
+#ntrip-server-config select:disabled,
+#ntrip-server-config input:disabled,
+#ntrip-server-config button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Configuration Summary */
+.config-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.config-summary-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    background: var(--color-background-200);
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.config-summary-link {
+    cursor: pointer;
+}
+
+.config-summary-link:hover,
+.config-summary-link:focus-visible {
+    border-color: var(--blue-700);
+    box-shadow: 0 0 0 1px rgba(0, 107, 255, 0.15);
+    outline: none;
+}
+
+.config-summary-title {
+    color: var(--gray-900);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.config-summary-value {
+    color: var(--color-foreground);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.config-summary-meta {
+    color: var(--gray-900);
+    font-size: 12px;
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+.config-summary-card.state-active {
+    border-color: var(--green-700);
+    background: var(--green-100);
+}
+
+.config-summary-card.state-warning {
+    border-color: var(--amber-700);
+    background: var(--amber-100);
+}
+
+.config-summary-card.state-inactive {
+    border-color: var(--color-border);
+    background: var(--color-background-200);
+}
+
+@media (max-width: 640px) {
+    .config-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.gnss-mode-rate-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.gnss-mode-rate-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+/* Password toggle wrapper */
+.password-wrapper {
+    position: relative;
+}
+.password-wrapper input {
+    padding-right: 44px;
+}
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--gray-800);
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    touch-action: manipulation;
+}
+.password-toggle:active {
+    transform: translateY(-50%);
+}
+.password-toggle svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--gray-800);
+}
+.password-toggle:hover svg,
+.password-toggle:focus-visible svg {
+    stroke: var(--color-foreground);
+}
+.password-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+}
+.help-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+.help-modal.active {
+    display: flex;
+}
+.help-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+.help-modal-content {
+    position: relative;
+    background: var(--color-background-100);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    max-width: 420px;
+    width: min(90%, 420px);
+    box-shadow: var(--shadow-modal);
+    z-index: 1;
+    text-align: left;
+    font-size: 14px;
+    border: 1px solid var(--color-border);
+}
+.help-modal-body {
+    color: var(--color-foreground);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.help-modal-body p {
+    margin: 0 0 10px;
+}
+.help-modal-body ul {
+    margin: 0 0 10px 18px;
+    padding: 0;
+}
+.help-modal-content img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    margin: 12px 0;
+    border: 1px solid var(--color-border);
+}
+.section-highlight {
+    animation: sectionHighlight 1.5s ease;
+    box-shadow: 0 0 0 2px rgba(0, 107, 255, 0.3);
+    border-radius: var(--radius-md);
+}
+@keyframes sectionHighlight {
+    0% { background-color: rgba(0, 107, 255, 0.06); }
+    100% { background-color: transparent; }
+}
+.status-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.status-legend li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.status-chip {
+    min-width: 70px;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.05em;
+}
+.status-desc {
+    flex: 1;
+    color: var(--color-foreground);
+    font-size: 13px;
+}
+.status-chip.status-single { background-color: #d4a017; color: #3d2c00; }
+.status-chip.status-dgps { background-color: #2563eb; }
+.status-chip.status-pps { background-color: #7c3aed; }
+.status-chip.status-rtk-fix { background-color: #16a34a; }
+.status-chip.status-rtk-float { background-color: #0d9488; }
+.help-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    width: 28px;
+    height: 28px;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: var(--radius-full);
+    background: var(--gray-100);
+    font-size: 16px;
+    line-height: 1;
+    color: var(--gray-900);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease;
+}
+.help-modal-close:hover,
+.help-modal-close:focus-visible {
+    background: var(--gray-200);
+    color: var(--color-foreground);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--gray-900);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 0 12px;
+    height: var(--input-height);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    font-size: 14px;
+    font-family: var(--font-sans);
+    color: var(--color-foreground);
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--color-background-100);
+    transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+    outline: none;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="number"]:hover,
+select:hover {
+    border-color: var(--color-border-hover);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--blue-700);
+    box-shadow: var(--focus-ring);
+}
+
+/* Disabled state styling for form controls */
+select:disabled,
+input:disabled,
+button:disabled {
+    background-color: var(--gray-100) !important;
+    color: var(--gray-700) !important;
+    border-color: var(--color-border) !important;
+    cursor: not-allowed !important;
+    opacity: 1;
+}
+
+.custom-control-input:disabled ~ .custom-control-label {
+    color: var(--gray-700) !important;
+    cursor: not-allowed !important;
+}
+
+.custom-control-input:disabled ~ .custom-control-label::before {
+    background-color: var(--gray-100) !important;
+    border-color: var(--color-border) !important;
+    cursor: not-allowed !important;
+}
+
+.custom-control-input:checked:disabled ~ .custom-control-label::before {
+    background-color: var(--gray-600) !important;
+    border-color: var(--gray-600) !important;
+}
+
+/* Disabled message items styling */
+.message-item:has(.message-toggle:disabled) .message-label {
+    color: var(--gray-700) !important;
+}
+
+/* Alternative for browsers that don't support :has() */
+.message-item.disabled .message-label {
+    color: var(--gray-700) !important;
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    body {
+        padding: 8px;
+    }
+    .container {
+        padding: 8px;
+    }
+    .section {
+        padding: 12px;
+        margin-bottom: 8px;
+    }
+    .form-group {
+        margin-bottom: 8px;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+        margin-bottom: 2px;
+    }
+    button {
+        padding: 0 16px;
+        height: var(--button-height);
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    .button-group button {
+        width: auto;
+        flex: 1;
+        margin-bottom: 0;
+    }
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .info-item {
+        padding: 8px;
+        background: var(--color-background-200);
+        border-radius: var(--radius-sm);
+    }
+    .info-item label {
+        font-weight: 500;
+        margin-right: 8px;
+        min-width: 70px;
+    }
+}
+
+/* Buttons — Primary (default) */
+button {
+    background-color: var(--gray-1000);
+    color: var(--color-background-100);
+    padding: 0 12px;
+    height: var(--button-height);
+    border: 1px solid var(--gray-1000);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    margin: 4px;
+    transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    line-height: 20px;
+}
+button:hover {
+    background-color: #333333;
+    border-color: #333333;
+}
+button:active {
+    background-color: #555555;
+    border-color: #555555;
+}
+button:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.password-toggle {
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border: none;
+    border-radius: var(--radius-full);
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-800);
+    transition: none;
+}
+.password-toggle:hover,
+.password-toggle:active {
+    background-color: transparent !important;
+    transform: translateY(-50%);
+}
+.password-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+
+/* Danger button */
+.danger-button {
+    background-color: var(--red-700);
+    border-color: var(--red-700);
+    color: #fff;
+}
+.danger-button:hover {
+    background-color: #cc0019;
+    border-color: #cc0019;
+}
+
+/* Secondary/scan button */
+.scan-button {
+    background-color: var(--color-background-100);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    min-width: 70px;
+    white-space: nowrap;
+    padding: 0 16px;
+    height: var(--button-height);
+}
+.scan-button:hover {
+    background-color: var(--color-background-200);
+    border-color: var(--color-border-hover);
+}
+
+.status {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    text-align: center;
+}
+.status.success {
+    background-color: var(--green-100);
+    color: var(--green-700);
+}
+.status.error {
+    background-color: var(--red-100);
+    color: var(--red-700);
+}
+
+/* Firmware upgrade status */
+.firmware-status {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    text-align: center;
+    display: none;
+}
+.firmware-status.success {
+    background-color: var(--green-100);
+    color: var(--green-700);
+    display: block;
+}
+.firmware-status.error {
+    background-color: var(--red-100);
+    color: var(--red-700);
+    display: block;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.rtcm-status {
+    margin-top: 8px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* Loading spinner */
+.spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(23,23,23,.2);
+    border-radius: var(--radius-full);
+    border-top-color: var(--color-foreground);
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* Button group */
+.button-group {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.firmware-button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+@media (min-width: 768px) {
+    button {
+        width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .firmware-button-group {
+        flex-direction: row;
+        gap: 8px;
+    }
+    .firmware-button-group button {
+        flex: 1;
+    }
+}
+
+/* System info grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 16px;
+    grid-row-gap: 8px;
+}
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: 24px;
+    padding: 4px 0;
+}
+.info-item label {
+    margin-bottom: 2px;
+    font-weight: 500;
+    color: var(--gray-900);
+    min-width: 0;
+    display: block;
+    text-align: left;
+    font-size: 12px;
+}
+.info-item span {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    color: var(--color-foreground);
+    font-family: inherit;
+    font-weight: 400;
+    word-break: break-all;
+}
+.info-item span span {
+    display: inline;
+}
+.model-partno {
+    font-size: 0.85em;
+}
+.info-item.stacked label {
+    margin-bottom: 2px;
+}
+.info-item.stacked span {
+    display: block;
+    text-align: left;
+}
+.system-control-buttons button {
+    min-width: 170px;
+}
+.system-controls {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+.system-control-buttons {
+    gap: 6px;
+}
+.datagnss-fields {
+    display: flex;
+    gap: 12px;
+}
+.datagnss-fields .form-group {
+    flex: 1;
+}
+.datagnss-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+.datagnss-buttons button {
+    flex: 1;
+}
+@media (max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+    .info-item {
+        background: var(--color-background-200);
+        border-radius: var(--radius-sm);
+        padding: 6px 8px;
+        margin-bottom: 2px;
+        min-height: 35px;
+    }
+    .info-item label {
+        font-weight: 500;
+        color: var(--gray-900);
+        min-width: 0;
+        text-align: left;
+        font-size: 12px;
+    }
+    .datagnss-fields {
+        flex-direction: column;
+        gap: 0;
+    }
+    .datagnss-buttons button {
+        width: auto;
+        margin-bottom: 0;
+    }
+    .system-control-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .system-control-buttons button {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+}
+
+.signal-strong { color: #16a34a; }
+.signal-medium { color: #d97706; }
+.signal-weak { color: #dc2626; }
+
+.custom-control {
+    position: relative;
+    display: block;
+    min-height: 1.3rem;
+    padding-left: 1.3rem;
+    margin-top: 0px;
+}
+.custom-control-input {
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+}
+.custom-control-label {
+    position: relative;
+    margin-bottom: 0;
+    vertical-align: top;
+    padding-top: 1px;
+    font-size: 14px;
+}
+.custom-control-input:checked ~ .custom-control-label::before {
+    color: #fff;
+    border-color: var(--color-foreground);
+    background-color: var(--color-foreground);
+}
+.custom-control-label::before {
+    position: absolute;
+    top: 0;
+    left: -1.3rem;
+    display: block;
+    width: 0.9rem;
+    height: 0.9rem;
+    pointer-events: none;
+    content: "";
+    background-color: var(--color-background-100);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+}
+.custom-control-label::after {
+    position: absolute;
+    top: 0;
+    left: -1.3rem;
+    display: block;
+    width: 0.9rem;
+    height: 0.9rem;
+    content: "";
+    background: no-repeat 50% / 50% 50%;
+}
+.custom-control-input:checked ~ .custom-control-label::after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3e%3c/svg%3e");
+}
+
+/* Sticky header container */
+.sticky-header-container {
+    position: sticky;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+    margin: -16px -16px 12px -16px;
+    padding: 12px 16px 0 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 0px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+.main-header .title-block {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+.main-header .title-block h1 {
+    margin: 0 0 0 12px;
+    line-height: 35px;
+}
+.main-header .separator {
+    width: 1px;
+    background-color: var(--color-border);
+    margin: 0 20px;
+}
+.gnss-status-block {
+    display: flex;
+    gap: 20px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--gray-900);
+}
+.gnss-status-block .status-column {
+    flex: 1;
+}
+.gnss-status-block .status-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1px;
+}
+.gnss-status-block strong {
+    padding-right: 1em;
+    color: var(--gray-900);
+}
+.gnss-status-block .status-item > span {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--color-foreground);
+}
+@media (max-width: 600px) {
+    .base-position-item > span {
+        display: block;
+        margin-top: 4px;
+    }
+}
+.status-overview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.status-label-value {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+.status-label-value.status-label-stack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+.status-key {
+    font-weight: 600;
+    color: var(--gray-900);
+    letter-spacing: 0.01em;
+    font-size: 13px;
+}
+.status-key-with-help {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.status-label-value.status-label-stack .status-key-with-help {
+    width: 100%;
+}
+.status-key-with-help .help-icon {
+    margin-left: 0;
+}
+.status-value {
+    font-weight: 500;
+    color: var(--color-foreground);
+    text-align: right;
+    font-size: 13px;
+    white-space: pre-line;
+}
+.status-label-value.status-label-stack .status-value {
+    text-align: left;
+    display: block;
+    width: 100%;
+}
+/* Override stacked 100% width when value is inside a clickable status-link */
+.status-label-value.status-label-stack button.status-link .status-value {
+    display: inline-flex;
+    width: auto;
+    max-width: 100%;
+}
+.status-label-value.status-label-stack button.status-link {
+    align-self: flex-start;
+    width: auto;
+}
+.status-link {
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    height: auto;
+}
+.status-link:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 2px;
+}
+.status-link:hover .status-value,
+.status-link:focus-visible .status-value {
+    text-decoration: underline;
+}
+
+.status-packets-list {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--gray-900);
+    white-space: normal;
+    word-break: break-word;
+}
+/* .status-packets-list's white-space:normal collapses the '\n'-separated
+   lines home.js writes into #incoming-packets-value; force pre-line back on
+   directly so each group (bytes / RTCM+ALS counts / L6-by-PRN) stays on its
+   own line. */
+.incoming-packets-lines {
+    white-space: pre-line;
+}
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    background-color: #dc2626;
+}
+.status-indicator.green { background-color: #16a34a; }
+.status-indicator.orange { background-color: #d97706; }
+.status-indicator.red { background-color: #dc2626; }
+.status-supplemental {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--gray-900);
+    font-weight: 500;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .status-supplemental {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--gray-900);
+        font-weight: 400;
+        padding-left: 0;
+    }
+    .status-label-value {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .status-label-value {
+        gap: 6px;
+    }
+    .status-overview-item {
+        margin-bottom: 15px;
+    }
+    .status-value {
+        text-align: left;
+    }
+}
+
+@media (max-width: 768px) {
+    .sticky-header-container {
+        margin: -8px -8px 10px -8px;
+        padding: 8px 12px 0 12px;
+    }
+    .main-header {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .main-header .separator {
+        display: none;
+    }
+    .main-header .title-block {
+        margin-bottom: 2px;
+    }
+    .gnss-status-block {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px 18px;
+    }
+    .gnss-status-block .status-column {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* Navigation Menu */
+nav {
+    background-color: transparent;
+    border-bottom: none;
+    margin-bottom: 0;
+}
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+nav ul li a {
+    display: block;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: var(--gray-900);
+    font-weight: 500;
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+    transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+nav ul li a:hover {
+    color: var(--color-foreground);
+}
+nav ul li a.active {
+    color: var(--color-foreground);
+    border-bottom-color: var(--color-foreground);
+}
+.page {
+    display: none;
+}
+.page.active {
+    display: block;
+}
+
+.section-title-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 24px;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.section-title-group h2 {
+    margin: 0;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.section-title-group .custom-control {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+    height: 20px;
+}
+
+.section-title-group .custom-control-input {
+    margin-top: 0;
+}
+
+.section-title-group .custom-control-label {
+    margin-bottom: 0;
+    padding-top: 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 1.25rem;
+}
+
+.section-title-group .custom-control-label::before,
+.section-title-group .custom-control-label::after {
+    top: 50%;
+    transform: translateY(-50%);
+}
+.section-header-static {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.section-header-static h2 {
+    margin: 0;
+}
+
+/* Message configuration styling */
+.message-group {
+    background: var(--color-background-200);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.message-group h4 {
+    margin: 0 0 8px 0;
+    color: var(--color-foreground);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 8px;
+}
+
+.message-group .custom-control {
+    margin-bottom: 8px;
+}
+
+.message-group .custom-control-label {
+    font-size: 13px;
+    color: var(--gray-900);
+}
+
+.message-group-disabled {
+    opacity: 0.5;
+}
+
+.message-group-disabled .message-title,
+.message-group-disabled .custom-control-label,
+.message-group-disabled .message-label,
+.message-group-disabled .toggle-icon {
+    color: var(--gray-700) !important;
+}
+
+.message-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.message-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.message-label {
+    flex: 0 0 65%;
+    font-size: 13px;
+    color: var(--gray-900);
+    margin: 0;
+    font-weight: 500;
+    padding-right: 10px;
+}
+
+.message-toggle {
+    flex: 0 0 auto;
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.message-toggle:focus {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.message-toggle:disabled {
+    cursor: not-allowed;
+}
+
+.message-header-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+}
+.message-header-toggle input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    margin: 0;
+    position: relative;
+    background-color: var(--color-background-100);
+    transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+.message-header-toggle input:checked {
+    background-color: var(--color-foreground);
+    border-color: var(--color-foreground);
+}
+.message-header-toggle input:checked::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 4px;
+    height: 8px;
+    border: 2px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+}
+.message-header-toggle input:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 768px) {
+    .message-group {
+        padding: 10px;
+    }
+
+    .message-group h4 {
+        font-size: 13px;
+    }
+
+    .message-group .custom-control-label {
+        font-size: 12px;
+    }
+
+    .message-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .message-label {
+        flex: 0 0 60%;
+        font-size: 12px;
+        padding-right: 8px;
+    }
+
+    .message-toggle {
+        margin-left: auto;
+    }
+}
+
+/* Message Group Toggle Styles */
+.message-group-header {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    transition: color var(--duration-fast) ease;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    min-height: 24px;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.message-group-header .custom-control {
+    margin-bottom: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+    height: 20px;
+}
+
+.message-group-header .custom-control-input {
+    margin-top: 0;
+}
+
+.message-group-header .custom-control-label {
+    margin-bottom: 0;
+    padding-top: 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 1.25rem;
+}
+
+.message-group-header .custom-control-label::before,
+.message-group-header .custom-control-label::after {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.message-group-header:hover {
+    color: var(--blue-700);
+}
+
+.toggle-icon {
+    font-family: monospace;
+    font-weight: bold;
+    margin-right: 8px;
+    font-size: 16px;
+    min-width: 16px;
+    text-align: center;
+    transition: transform var(--duration-fast) ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.message-title {
+    display: flex;
+    align-items: center;
+    line-height: 1.2;
+    margin-right: auto;
+}
+
+.message-content {
+    transition: all var(--duration-normal) ease;
+    overflow: hidden;
+}
+
+.message-content.expanded {
+    display: block !important;
+}
+
+.message-content.collapsed {
+    display: none !important;
+}
+
+/* Real-time Monitor Styles */
+.websocket-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+/* WebSocket status indicator animation */
+@keyframes pulse {
+    0% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+    }
+    70% {
+        opacity: 0.6;
+        box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+    }
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+    }
+}
+
+.status-indicator.connected {
+    background-color: #16a34a;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.disconnected {
+    background-color: #dc2626;
+    animation: none;
+}
+
+.realtime-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-item label {
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 0;
+}
+
+.stat-item span {
+    color: var(--color-foreground);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+/* System Info memory progress bar styling */
+.info-item .progress-bar-container {
+    margin-top: 3px;
+    height: 6px;
+}
+
+#heap-progress-bar,
+#system-memory-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #16a34a 0%, #d97706 70%, #dc2626 90%);
+    border-radius: var(--radius-full);
+    transition: width var(--duration-normal) ease;
+    min-width: 2px;
+}
+
+@media (min-width: 600px) {
+    .realtime-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.firmware-update-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-700);
+    margin-left: 8px;
+    text-decoration: none;
+}
+.firmware-update-link:hover,
+.firmware-update-link:focus-visible {
+    text-decoration: underline;
+}
+
+/* WiFi Profiles Grid */
+.wifi-profiles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+.wifi-profiles-header {
+    display: contents;
+}
+.wifi-profiles-header span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-foreground);
+    opacity: 0.5;
+    padding-bottom: 2px;
+}
+.wifi-profiles-row {
+    display: contents;
+}
+.wifi-profiles-row input {
+    margin: 0;
+}
+</style>
+</head>
+<body data-page="home">
+    <div class="container">
+        <div class="sticky-header-container">
+            <div class="main-header">
+                <div class="title-block">
+                    <a href="https://www.datagnss.com" target="_blank" rel="noopener">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAzySURBVHhe7Z0JXFTVHsdhmIVhBGKRRUDZNQUE9bmiGVJEKqRiabm/Zy5lrrnV82NZUu+VzyVcyrJS3LLcnoIKgjKIsggIKAqigiAiyCYwDMu8U/yfD2QuzTlz7xkf3O+nT57fAT/ptzv/e7Z70VepVHo83COAX3k4hhdNCV40JXjRlOBFU4IXTQleNCV40ZTgRVOCF00JXjQleNGU4EVTghdNCV40JThcj959LHv9rhQILCESCoykQhMjkdRQaG4icexh7GxnjP7t4WLe06YbfNNzCYeit/+StXpbIgTusbEwGuJhNdTTKmCYg6uDCfQ+N3Qe0a3p62Q2bmTPSWOcX3R6Abp0Tees0dfvlP/j5/QhM4/6Lzi1PzJX2dAMX9AdnfxmmJhVMn9jXP8pR9DHq66+CXp1QZcYdRQ+qkFFbMDbv4ZH5DQ362YzugsN75DuBaHyl+aeTM0uhS6KdLlxdHpOmd/8f38UlkS5knQ50YimZtW2Q5mj3z1x404FdHFPVxTdArI8et7JA5G5kDmm64pG1Cka522MQ9NXCqe1urToFjaFX5u1PobrsTYv+neOxtydvu58fQOHt0deNBARXzBpxTnuhiK86P9xMfXB3A0X0JgEMqvwottw4uK9VVuvQGCV50u0TCoykYk7+EdowPkf+Nvfbnx3NBsCezxfy6Ty74O93MwhMFNaoSguq7t9v/J6XvmVzEeXMx7WKhrha2wgEgrOhr0+8MXukNng/1L0M6DRgjy1+LeYO79G32HLuL2VLOHHN0y7iSFrTWeo0RKRwZjBdmGrfHOPTfli0WC77jL4ghbcL6lht1h3qpthNyPRwsn90g+GbFgwCBV06CVlf2Ru5KUCCFrTCUcdYpFg8VTPlPCJY317QhcpyzYloGk6BO3ohKJbsDaXHtg4ZuuHI1BhgS58UAHZfCADgnZ0WtEtzBrvjsYPVmZSyPhs3p+BdEPQgk4uGuHTxzJqx1gnO2PImKBJ+aZ91yBoQecXjXDsYXx6ayAasUHGZN/pnOKyWgikdAnRCDTmO74pgGxcrFA2fXMoCwIpXUU0wq2n6d4NfgKBPmQc9p7OQbohEPEciQ4c4eBi31ElPX/ndGltCQQiRg+0XTmjPwQcyqvqj8XchUDEcyHaQKD/6fxBBzf6y6Qi6GqLskm57crne9O3WxpZQRcpK2f2R7dHCDj8ePImtIjQvWgbC6NTWwOXvO2pz/CZflBdsOLs7LO3j3vbDIEuLRAaCLYsH05QQBIyHpaU10HAR8ei0Wc5/ofg4V7WkNtxqeD8ksgZd8pzUNvbZnBLp5Z497aYGuAKQWNUKr2TF+9BwEdnotH1u3qW99GvA7qbGUJXWxqbG79L2RQat7q2AeYLbIlGfDTHRyTE/rufkudDCx/diDY3kRz96tW1c3xQdYautjyqKV4d9e6Jmwch6+k5mbmZGppB0Bp7a9lEPycIGnMp/WFjE+FmuQ5ED+5nFb8n2O8vdpDbkVJ0aXHk9JulmZD/gJUC3ZoFIX2hpTG1isbU7DIImNAW/d6b/SK2BTItGTermvem7/gkdml1fSV0/RcftkUP6GOJRtYQNCY+vRhamNATbSwThX/mF/r+YKbiWK4o+/v59w9n7VHpPbvpIxKI+1l5Q2CPyf7O0NKYzNvl0MKEkmgvN3P57uDxo3pBbkdmydXFp6dde5gMuS0vdvcSG0ggsMcrQxjLFxNZtx9DCxMaomcH9Y7aMY5p/Qxdv0eu/7Q2eiG6oqGrHT62LNeNFrx7W6LPGQTNuHmvkuzgB7eipYbC7z4etWXFcEOx+tX3amXVhthlP6WFqVQd3c1ZvxO2gMY8Pu54s0Q06ih5TDJt4VC0q4Np7K7xb73qArkdt8qyFkdMSyqKh8yAscTUxcwdAtt4uGJvuhcS7QNwKPrVofYdPH128tbhVefmovEyZGb6Ww/S1+fqz+nUA3tDgGwiTqNGP0NdQ+2X8jXfJn+F5n7Q1SEc1Y0W7PB3A8qr6qGFA23Rdyty0WREnh8NWQM4uhO2QLAV0ND4/N0MnyEq7+TyM7MeVGMclrA1drCS2ULgAJlUCC2NqVU0QAsHSqKVTfWbL3+y5fIGZZMSujTDh72FJLUQr13gQkN0YXX+sjOzovNOQcahP8eia+qwz8cYCEikcS5anh+1JGLGvYrbkHFAgw005IDADdW12HWgmxF2tUFwKLqxuWFn8j+/lK9VNBLu1bub95WJCc9jaEhB8RNoaYy5ifoF9I7hSnRJzYOV5+aeuvULZCK8bbmtG4jcgipoaYy5KcmqCyeikwrlaMqXU3YdMiksbqkwcfMe9sOz9tYkB3FYFt2kavop7ZtPLyx7oqyGLlIMhdI+lp4QuEHZ0Jxy4xEEzRAJBbYWRhBwYFP047pHH0cvPHL9Z8ja4WE1QCjAW1rDBVnGfd7NzcGU7AgOa6LTi5MWR0zPLEmFrDUU6kZUYiG0NKavC+G+JQuiVarmQ5k//D1mUYWCcFFcLVyLVqn0Dp3FHnT69LaAFibaiq6qr1gfu2TftZ0dLyjjYi617PUC4/oqKyRkPMzHH9sN8SA8KqWV6OzSDDS6uPrgMmT24HpCiNh5BHtQJDUUemNuFDyFULRKT3U8e//qc+9qeeqQCa6XOHLyK49fwD60+NIAW7GI0BjJb6tpeBIat2r31c1oMAddbMP1FR36YxrB85UBw+yhhQ+26LzyW0sipicUxELmAFSdUY2GwAHytOIjUXkQNAaN6oJGOULAB090ZO7RFWfmFD/BHhVhwel4A01Slv8rAQIOo3xsmI4JagKG6LDEL8ISQxua8RaUCeBU9LqdyWTvrJr2uhu0iMB4FlzZpMwsuZpcKE8skj98UgS9bCMUCA+ERKP5N2RWOR2fP2UNxi7aU8xMJDd/e4vp0IQmED50f7/qbnLRpaTCuKySNHZviR5WPqH+uyCwSvqtstcWRdTUkWxErZjutW7uQAhEaPt2g9qGmrTiK4mF8pSiS6zMDKd5zX/LYw4E9sgrrHpl4alH5QrIOKALOePwZGtzrT5krL1GAo2scx9no8KSVBSfW3aj/UFFDfk6YI+7RT8ILJGVVz5h+VniZwUXhPT98gNtd+I5eV9HpaI8uSg+Ku8k7hqTTGy8f9I5AavHZeJSi6euja6qIbyHGxkK0w5MsiFaGm0Nm3+lp5gamo1xHvfhiM/FBninJrysB7JoGV1Cm8KvBS2NJLaMWPqOp/aWEZyIbgFNOvydx0PQDBYPJaGiHLwscv2uFG3e+tXL1viDKexsPnAoGjGp7wysK5SVQ0lPahtC96QOmXEsNuUBdJGyZcUwqYR8SNcabkVbyWxHO74G4c9A32zbjXwxAVFaoUCK+0w6HLonTfvXMk4f69bBgza4cHIzbE1B5Z33Tk3RZBAS4PrG+4PXQsABleCY5KKDZ26fSbjP1skjxx7GCXuCmZ7kJYBz0YiNcSs1WYRa5Rvq23MMBAYUyiZUGdCk435JTW5BVfbdiitotppdyu4L5SUig6gdY/u7E26mqIWGaDS+Xho5AwID+nr64ZPOGkvUPCYVvOwMumAhUCFslS+qGxBYgtsa3YKreZ8BtkMhMOBi3lutZXQJX854CIEKi6d6sm4ZQUM0IqTvTGgx4MPwf+JyRgnNl/FP9nf+ZJ5WaxpMUBLtaT2w49MwTEujsRSLRuAIhx1rRpId2/hTKIlGvMm8VCQ2kPSx9ILQlugkbjcZnoIs7/3Uj3hL8E+hJ3pQj+FOZuprXz8rb7WT9cdV9ddyCJ+9xuKdQLd9Gzi0jKAnGo0rmCq1j436Ah2bUsT9mEhvzWzv7at9Cd4qgQU90YiRPf1tjR0gtIKpQMckcVug0Xwk/DO/NbN9mF5+wyJURevrCya3u6hNJWaOZurfB3Oeyzuhd28L+fdBHTyezi5URSNedgq0NGrzYh9v28GoqkBoRV5hFcFxfE0QGghWzfSO2j7OxZ7ez5ekLVooEL3R520If8BUN6ITObmch3lZX9wd9NFffTi99bWHtmjEa64TWk8Cmdag0Z0QWizhZGf8w7qXIre97kF69FYbdCBaIjR8elHbmziqfZVdU7PqgtaryU9xtjPZvGJ4yr6JIf7OFO57atGBaMRYtxCZ6Pcfesx0mDE1u1Sb/acWkNOXB/XY95nf1fCJc4J6U/iJFx2gm/+2TGwc6DYRNZgOM2o5IUTFYf28gdcOhhzfFBA0qhdHs2osaCyTqqVSUf63ExN+nnBaKlKz9Rm4KAL3NVH2VrKhXtYjvW1eGWJP9uAUp+hMNEKeH+Xb0x9CKxTKpmGzjikb1e+VSMUGErGBhanE3MTQzkrWy7abe68XPF3NLEzJTyBSQJeiuxS6vD90KXjRlOBFU4IXTQleNCV40ZTgRVOCF00JXjQleNGU4EVTghdNCV40FfT0/gOMu2dD9IRMyQAAAABJRU5ErkJggg==" alt="DATAGNSS" style="height: 35px; vertical-align: middle;">
+                    </a>
+                    <h1>NANO RTK Receiver Pro</h1>
+                </div>
+                <a href="advanced.html" style="color: #3498db; text-decoration: none; font-size: 13px; white-space: nowrap;">Advanced</a>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="receiver.html" id="nav-home" data-page-link="home">Home</a></li>
+                    <li><a href="gnss.html" id="nav-gnss" data-page-link="gnss">GNSS</a></li>
+                    <li><a href="settings.html" id="nav-settings" data-page-link="settings">Settings</a></li>
+                    <li><a href="system.html" id="nav-system" data-page-link="system">System</a></li>
+                </ul>
+            </nav>
+        </div>
+
+<div id="page-home" class="page active">
+            <div id="gnss-status-websocket-section" class="section">
+                <div class="section-header">
+                    <div class="section-title-with-help">
+                        <h2 id="gnss-status-title">GNSS Status</h2>
+
+                    </div>
+                    <div class="websocket-status">
+                        <span id="ws-status-home" class="status-indicator" style="background-color: #dc2626;"></span>
+                    </div>
+                </div>
+                <div id="gnss-status-live-block" class="gnss-status-block">
+                    <div class="status-column">
+                        <div id="gnss-item-stat-ws" class="status-item"><strong>Stat:</strong> <span id="gnss-status-val-ws">-</span></div>
+                        <div id="gnss-item-svs-ws" class="status-item"><strong>Sats:</strong> <span id="gnss-sats-val-ws">-</span></div>
+                        <div id="gnss-item-utc-ws" class="status-item"><strong>UTC:</strong> <span id="gnss-time-val-ws">-</span></div>
+                    </div>
+                    <div class="status-column">
+                        <div id="gnss-item-lat-ws" class="status-item"><strong>Lat(°):</strong> <span id="gnss-lat-val-ws">-</span></div>
+                        <div id="gnss-item-lon-ws" class="status-item"><strong>Lon(°):</strong> <span id="gnss-lon-val-ws">-</span></div>
+                        <div id="gnss-item-height-ws" class="status-item"><strong>H(m):</strong> <span id="gnss-height-val-ws">-</span></div>
+                    </div>
+                    <div class="status-column">
+                        <div id="gnss-item-pdop-ws" class="status-item"><strong>PDOP:</strong> <span id="gnss-pdop-val-ws">-</span></div>
+                        <div id="gnss-item-hdop-ws" class="status-item"><strong>HDOP:</strong> <span id="gnss-hdop-val-ws">-</span></div>
+                        <div id="gnss-item-age-ws" class="status-item"><strong>AGE(s):</strong> <span id="gnss-age-val-ws">-</span></div>
+                    </div>
+                    <div class="status-column">
+                        <div id="gnss-item-lat-acc-ws" class="status-item"><strong>Lat.Acc(m):</strong> <span id="gnss-lat-acc-val-ws">-</span></div>
+                        <div id="gnss-item-lon-acc-ws" class="status-item"><strong>Lon.Acc(m):</strong> <span id="gnss-lon-acc-val-ws">-</span></div>
+                        <div id="gnss-item-alt-acc-ws" class="status-item"><strong>H.Acc(m):</strong> <span id="gnss-alt-acc-val-ws">-</span></div>
+                    </div>
+                </div>
+                <div id="gnss-status-base-block" style="display: none;">
+                    <div class="status-grid">
+                        <div class="status-item"><strong>Current Mode:</strong> <span id="gnss-current-mode">-</span></div>
+                        <div class="status-item base-position-item"><strong>Base Position:</strong> <span id="gnss-base-position">-,-,-</span></div>
+                        <div class="status-item" id="svin-dur-item" style="display:none;"><strong>SVIN Duration:</strong> <span id="svin-dur-val">-</span></div>
+                        <div class="status-item" id="svin-acc-item" style="display:none;"><strong>SVIN Accuracy:</strong> <span id="svin-acc-val">-</span></div>
+                        <div class="status-item" id="svin-fix-item" style="display:none;"><strong>SVIN Status:</strong> <span id="svin-fix-val">-</span></div>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>See what your GNSS position means.</summary>
+                    <p>Stat shows the position solution. Single uses standalone GNSS, DGPS uses differential corrections, and RTK Float and RTK Fixed indicate whether carrier-phase ambiguities are resolved.</p>
+                    <p>Sats counts satellites used in the solution. Lat and Lon are in degrees, height and position accuracy in meters, and time is UTC. Smaller HDOP and PDOP indicate more favorable satellite geometry. Age shows how old the corrections are.</p>
+                    <p>In Base mode, check the base coordinates and, when available, the survey-in status, duration, and accuracy.</p>
+                </details>
+            </div>
+            <div id="gnss-sat-snr-section" class="section">
+                <div class="section-header">
+                    <h2>Satellite SNR</h2>
+                </div>
+                <div id="sat-snr-legend-shell" class="sat-snr-legend-shell">
+                    <div id="sat-snr-legend" class="sat-snr-legend" role="region" aria-label="Satellite signal legend">
+                        <div id="sat-snr-legend-items" class="sat-snr-legend-items"></div>
+                    </div>
+                    <span id="sat-snr-legend-more" class="sat-snr-edge" aria-hidden="true" hidden></span>
+                </div>
+                <div class="sat-snr-plot">
+                    <div id="sat-snr-axis" class="sat-snr-axis" hidden>
+                        <span class="sat-snr-axis-title">SNR (dB-Hz)</span>
+                        <div id="sat-snr-ticks" aria-hidden="true"></div>
+                    </div>
+                    <div class="sat-snr-scroll">
+                        <canvas id="sat-snr-canvas" height="188"></canvas>
+                    </div>
+                    <span id="sat-snr-more" class="sat-snr-edge" aria-hidden="true" hidden>›</span>
+                </div>
+                <div id="sat-snr-empty" class="sat-snr-empty">No satellite data yet</div>
+                <details class="card-help">
+                    <summary>Chart help · Higher bars mean stronger signals.</summary>
+                    <p>Bars show signal strength in dB-Hz, grouped by satellite in fixed frequency slots. Use the legend to identify the signal codes. Swipe the chart sideways to see more satellites.</p>
+                    <p>A short gray mark means no reading. A colored mark labeled 0 means the receiver reported zero. Dimmed bars mark satellites outside the current GSA fix.</p>
+                </details>
+            </div>
+            <div id="overall-status-section" class="section">
+                <div class="section-header">
+                    <h2>Data Status</h2>
+                </div>
+                <div id="overall-status-content">
+                    <!--
+                    <div class="status-overview-item">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key">GNSS Mode:</span>
+                            <span class="status-value status-packets-list" id="gnss-mode-status-text">-</span>
+                        </div>
+                        <span id="gnss-mode-stats" class="status-supplemental"></span>
+                    </div>
+                    -->
+                    <div class="status-overview-item" id="gnss-mode-packets-row">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key" style="padding-bottom:3px;padding-top:3.5px">Outgoing Packet:</span>
+                            <span class="status-value status-packets-list" id="gnss-mode-packets-value">-</span>
+                        </div>
+                    </div>
+                    <div class="status-overview-item" id="incoming-packets-row">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key status-key-with-help">
+                                <span>Correction:</span>
+                                <button type="button" class="help-icon" aria-label="Incoming packet help"
+                                    data-help-title="Correction"
+                                    data-help-text="RTK Correction source: NTRIP Client/External Port/Bluetooth. RTCM type 1005/1006(Base station position). RTCM type 1074/1075/1077 (GPS), 1084/1085/1087 (GLONASS), 1094/1095/1097 (GALILEO), 1114/1115/1117 (QZSS), and 1124/1125/1127 (BDS). 1005 and 107x(GPS) are required data, while 108x/109x/111x/112x are optional.">?</button>
+                            </span>
+                            <span class="status-value status-packets-list incoming-packets-stack">
+                                <span id="incoming-packets-empty" class="incoming-packets-empty" style="display: none;">-</span>
+                                <span id="incoming-packets-value" class="incoming-packets-lines">-</span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Connection details are shown in Configuration Summary. Keep these status rows hidden. -->
+                    <div class="status-overview-item" style="display: none;">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key">NTRIP Client:</span>
+                            <span class="status-value status-packets-list" id="ntrip-client-status-text">-</span>
+                        </div>
+                        <span id="ntrip-client-stats" class="status-supplemental"></span>
+                    </div>
+                    <div class="status-overview-item" style="display: none;">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key">NTRIP Server:</span>
+                            <span class="status-value status-packets-list" id="ntrip-server-status-text">-</span>
+                        </div>
+                        <span id="ntrip-server-stats" class="status-supplemental"></span>
+                    </div>
+                    <div class="status-overview-item" style="display: none;">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key">TCP Server:</span>
+                            <button type="button" class="status-link" id="tcp-server-status-link" aria-label="Go to TCP Server settings">
+                                <span class="status-value status-packets-list" id="tcp-server-status-text">-</span>
+                            </button>
+                        </div>
+                        <span id="tcp-server-stats" class="status-supplemental"></span>
+                    </div>
+                    <div class="status-overview-item" style="display: none;">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key">RTK Correction Source:</span>
+                            <button type="button" class="status-link" id="rtcm-source-status-link" aria-label="Go to RTK correction source settings">
+                                <span class="status-value status-packets-list" id="rtcm-source-status-text">-</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="status-overview-item" style="display: none;">
+                        <div class="status-label-value status-label-stack">
+                            <span class="status-key">External Port:</span>
+                            <span class="status-value status-packets-list" id="external-port-status-text">-</span>
+                        </div>
+                    </div>
+
+                </div>
+                <details class="card-help">
+                    <summary>Check whether data is flowing.</summary>
+                    <p>Use this card to see whether GNSS messages and RTCM corrections are arriving. The Correction row has a separate guide to sources and RTCM message types.</p>
+                </details>
+            </div>
+
+            <div id="config-summary-section" class="section">
+                <div class="section-header">
+                    <h2>Configuration Summary</h2>
+                </div>
+                <div class="section-content">
+                    <div class="config-summary-grid">
+                        <div class="config-summary-card config-summary-link" id="summary-rtcm-source-card" role="button" tabindex="0" data-nav-page="page-gnss" data-nav-section="rtcm-source-section">
+                            <div class="config-summary-title">RTCM Source</div>
+                            <div class="config-summary-value" id="summary-rtcm-source-value">-</div>
+                            <div class="config-summary-meta" id="summary-rtcm-source-meta">-</div>
+                        </div>
+                        <div class="config-summary-card config-summary-link" id="summary-ntrip-client-card" role="button" tabindex="0" data-nav-page="page-gnss" data-nav-section="ntrip-client-section">
+                            <div class="config-summary-title">NTRIP Client</div>
+                            <div class="config-summary-value" id="summary-ntrip-client-value">-</div>
+                            <div class="config-summary-meta" id="summary-ntrip-client-meta">-</div>
+                        </div>
+                        <div class="config-summary-card config-summary-link" id="summary-tcp-client-card" role="button" tabindex="0" data-nav-page="page-gnss" data-nav-section="tcp-client-section">
+                            <div class="config-summary-title">TCP Client for RTCM incoming</div>
+                            <div class="config-summary-value" id="summary-tcp-client-value">-</div>
+                            <div class="config-summary-meta" id="summary-tcp-client-meta">-</div>
+                        </div>
+                        <div class="config-summary-card config-summary-link" id="summary-ntrip-server-card" role="button" tabindex="0" data-nav-page="page-gnss" data-nav-section="ntrip-server-section">
+                            <div class="config-summary-title">NTRIP Server</div>
+                            <div class="config-summary-value" id="summary-ntrip-server-value">-</div>
+                            <div class="config-summary-meta" id="summary-ntrip-server-meta">-</div>
+                        </div>
+                        <div class="config-summary-card config-summary-link" id="summary-tcp-server-card" role="button" tabindex="0" data-nav-page="page-settings" data-nav-section="tcp-server-section">
+                            <div class="config-summary-title">TCP Server for output</div>
+                            <div class="config-summary-value" id="summary-tcp-server-value">-</div>
+                            <div class="config-summary-meta" id="summary-tcp-server-meta">-</div>
+                        </div>
+                        <div class="config-summary-card config-summary-link" id="summary-external-port-card" role="button" tabindex="0" data-nav-page="page-settings" data-nav-section="external-port-section">
+                            <div class="config-summary-title">External Port</div>
+                            <div class="config-summary-value" id="summary-external-port-value">-</div>
+                            <div class="config-summary-meta" id="summary-external-port-meta">-</div>
+                        </div>
+                        <div class="config-summary-card config-summary-link" id="summary-bluetooth-card" role="button" tabindex="0" data-nav-page="page-system" data-nav-section="system-info">
+                            <div class="config-summary-title">Bluetooth</div>
+                            <div class="config-summary-value" id="summary-bluetooth-value">-</div>
+                            <div class="config-summary-meta" id="summary-bluetooth-meta">-</div>
+                        </div>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Review your active settings.</summary>
+                    <p>The tiles summarize the current receiver and connection settings. Select a linked tile to jump to the matching controls.</p>
+                </details>
+            </div>
+
+            <div id="home-status" class="status" style="display: none;"></div>
+        </div>
+
+        <div class="help-modal" id="global-help-modal" aria-hidden="true">
+            <div class="help-modal-backdrop" data-help-close></div>
+            <div class="help-modal-content" role="dialog" aria-modal="true" aria-labelledby="global-help-modal-title" tabindex="-1">
+                <button type="button" class="help-modal-close" data-help-close aria-label="Close">&times;</button>
+                <h3 id="global-help-modal-title"></h3>
+                <div id="global-help-modal-body" class="help-modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p class="footer-links">
+            © 2013-2026 <a href="https://www.datagnss.com" target="_blank" rel="noopener" style="color: #006bff; text-decoration: none;">DATAGNSS</a> | <a href="update.html" style="color: #006bff; text-decoration: none;">Firmware Update</a>
+        </p>
+        <div class="footer-live-status" aria-label="Live system status">
+            <span class="footer-live-item"><span>Uptime</span><strong id="footer-uptime">-</strong></span>
+            <span class="footer-live-item" title="CPU Load">
+                <svg class="footer-live-icon" viewBox="0 0 24 24" role="img" aria-label="CPU Load"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3M10 10h4v4h-4z"></path></svg>
+                <strong id="footer-cpu-load">-</strong>
+            </span>
+            <span class="footer-live-item" title="CPU Temperature">
+                <svg class="footer-live-icon" viewBox="0 0 24 24" role="img" aria-label="CPU Temperature"><path d="M14 14.76V5a4 4 0 0 0-8 0v9.76a6 6 0 1 0 8 0zM10 9v8"></path></svg>
+                <strong id="footer-cpu-temp">-</strong>
+            </span>
+            <span class="footer-live-item" title="Memory Usage">
+                <svg class="footer-live-icon" viewBox="0 0 24 24" role="img" aria-label="Memory Usage"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10v4M11 10v4M15 10v4M19 10v4M7 3v3M17 3v3M7 18v3M17 18v3"></path></svg>
+                <strong id="footer-memory">-</strong>
+            </span>
+        </div>
+    </footer>
+
+
+    <script>
+/* ui-core.js */
+(function () {
+    'use strict';
+
+    const pageRoutes = {
+        'page-home': 'receiver.html',
+        'page-gnss': 'gnss.html',
+        'page-settings': 'settings.html',
+        'page-system': 'system.html'
+    };
+
+    function pageUrl(pageId, sectionId) {
+        const route = pageRoutes[pageId] || 'receiver.html';
+        return sectionId ? route + '#' + encodeURIComponent(sectionId) : route;
+    }
+
+    const ntripClientSection = 'ntrip-client-section';
+    const shortcutInputEvents = ['click', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
+    const ntripShortcutInstruction = 'Select NTRIP Client under Source to open its settings.';
+    let ntripShortcutPending = false;
+    let ntripShortcutTimer;
+    let ntripShortcutHint;
+    let ntripShortcutTimedOut = false;
+
+    function hashSectionId() {
+        try {
+            return decodeURIComponent(window.location.hash.slice(1));
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function highlightSection(section) {
+        if (!section) return;
+        section.scrollIntoView({ block: 'start' });
+        section.classList.add('section-highlight');
+        setTimeout(() => section.classList.remove('section-highlight'), 2000);
+    }
+
+    function cancelNtripShortcut() {
+        ntripShortcutPending = false;
+        clearTimeout(ntripShortcutTimer);
+        for (const event of shortcutInputEvents) {
+            document.removeEventListener(event, cancelNtripShortcut, true);
+        }
+    }
+
+    function dismissNtripShortcutHint() {
+        document.getElementById('rtcm-source')?.removeEventListener('change', dismissHintForSelectedClient);
+        ntripShortcutHint?.remove();
+        ntripShortcutHint = null;
+        ntripShortcutTimedOut = false;
+    }
+
+    function dismissHintForSelectedClient(event) {
+        if (event.currentTarget.value === '2') dismissNtripShortcutHint();
+    }
+
+    function showNtripShortcut(clientSelected, message = '', timedOut = false) {
+        if (!ntripShortcutPending) return;
+        cancelNtripShortcut();
+        if (hashSectionId() !== ntripClientSection) return;
+        const client = document.getElementById(ntripClientSection);
+        const target = clientSelected && client?.getClientRects().length
+            ? client : document.getElementById('rtcm-source-section');
+        if (!target) return;
+        if (target !== client) {
+            const hint = document.createElement('p');
+            hint.id = 'ntrip-shortcut-hint';
+            hint.setAttribute('role', 'status');
+            hint.textContent = message + ntripShortcutInstruction;
+            target.querySelector('.section-content')?.prepend(hint);
+            ntripShortcutHint = hint;
+            ntripShortcutTimedOut = timedOut;
+            document.getElementById('rtcm-source')?.addEventListener('change', dismissHintForSelectedClient);
+        }
+        const header = document.querySelector('.sticky-header-container');
+        if (header) {
+            target.style.scrollMarginTop = Math.ceil(header.getBoundingClientRect().height) + 8 + 'px';
+        }
+        highlightSection(target);
+    }
+
+    function finishNtripShortcut(clientSelected, configFailed) {
+        const error = 'Configuration could not be loaded. ';
+        if (ntripShortcutTimedOut) {
+            if (configFailed) {
+                ntripShortcutHint.textContent = error + ntripShortcutInstruction;
+                ntripShortcutTimedOut = false;
+            } else {
+                dismissNtripShortcutHint();
+            }
+            return;
+        }
+        if (!ntripShortcutPending) return;
+        clearTimeout(ntripShortcutTimer);
+        requestAnimationFrame(() => showNtripShortcut(clientSelected, configFailed ? error : ''));
+    }
+
+    function initNavigation() {
+        const currentPage = document.body.dataset.page || 'home';
+        document.querySelectorAll('[data-page-link]').forEach((link) => {
+            link.classList.toggle('active', link.dataset.pageLink === currentPage);
+        });
+
+        document.querySelectorAll('.config-summary-link').forEach((card) => {
+            const target = pageUrl(card.dataset.navPage, card.dataset.navSection);
+            const navigate = () => { window.location.href = target; };
+            card.addEventListener('click', navigate);
+            card.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    navigate();
+                }
+            });
+        });
+
+        const rtcmLink = document.getElementById('rtcm-source-status-link');
+        if (rtcmLink) rtcmLink.addEventListener('click', () => { window.location.href = 'gnss.html#rtcm-source-section'; });
+        const tcpLink = document.getElementById('tcp-server-status-link');
+        if (tcpLink) tcpLink.addEventListener('click', () => { window.location.href = 'settings.html#tcp-server-section'; });
+
+        const sectionId = hashSectionId();
+        if (currentPage === 'gnss' && sectionId === ntripClientSection) {
+            ntripShortcutPending = true;
+            ntripShortcutTimer = setTimeout(() => {
+                showNtripShortcut(false, 'Configuration is still loading. ', true);
+            }, 8000);
+            for (const event of shortcutInputEvents) {
+                document.addEventListener(event, cancelNtripShortcut, { capture: true, passive: true });
+            }
+        } else if (sectionId) {
+            requestAnimationFrame(() => highlightSection(document.getElementById(sectionId)));
+        }
+    }
+
+    function initPasswordToggles() {
+        document.querySelectorAll('.password-wrapper').forEach((wrapper) => {
+            const input = wrapper.querySelector('input');
+            const toggle = wrapper.querySelector('.password-toggle');
+            if (!input || !toggle || toggle.dataset.bound === 'true') return;
+            toggle.dataset.bound = 'true';
+            const reveal = (event) => { event.preventDefault(); input.type = 'text'; };
+            const conceal = () => { input.type = 'password'; };
+            toggle.addEventListener('mousedown', reveal);
+            toggle.addEventListener('touchstart', reveal, { passive: false });
+            ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((name) => toggle.addEventListener(name, conceal));
+            toggle.addEventListener('click', (event) => { event.preventDefault(); input.focus(); });
+        });
+    }
+
+    function initHelpModal() {
+        const modal = document.getElementById('global-help-modal');
+        const title = document.getElementById('global-help-modal-title');
+        const body = document.getElementById('global-help-modal-body');
+        const content = modal ? modal.querySelector('.help-modal-content') : null;
+        if (!modal || !title || !body || !content) return;
+
+        const getFocusableElements = () => {
+            const selectors = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]';
+            return Array.from(modal.querySelectorAll(selectors))
+                .filter((el) => el.tabIndex !== -1 && !el.hasAttribute('disabled') && el.offsetParent !== null);
+        };
+        const handleFocusTrap = (event) => {
+            if (event.key !== 'Tab' || !modal.classList.contains('active')) return;
+            const focusable = getFocusableElements();
+            if (focusable.length === 0) {
+                event.preventDefault();
+                content.focus();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey) {
+                if (document.activeElement === first) { event.preventDefault(); last.focus(); }
+            } else if (document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+
+        const fetchWithTimeout = (url, timeout) => {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeout);
+            return fetch(url, { cache: 'no-store', signal: controller.signal }).finally(() => clearTimeout(timer));
+        };
+
+        let previousFocus = null;
+        const close = () => {
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            if (previousFocus) previousFocus.focus();
+            previousFocus = null;
+        };
+        const open = async (button) => {
+            previousFocus = document.activeElement;
+            const text = button.dataset.helpText || '';
+            const remote = button.dataset.helpRemote;
+            const src = button.dataset.helpSrc;
+            title.textContent = button.dataset.helpTitle || 'Information';
+            body.textContent = text;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            (modal.querySelector('.help-modal-close') || content).focus();
+            if (!remote && !src) return;
+
+            const attempts = [];
+            if (remote) attempts.push({ url: remote, timeout: 2500 });
+            if (src) attempts.push({ url: src, timeout: 2000 });
+            body.innerHTML = '<p>Loading...</p>';
+            for (const attempt of attempts) {
+                try {
+                    const response = await fetchWithTimeout(attempt.url, attempt.timeout);
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    body.innerHTML = await response.text();
+                    return;
+                } catch (_) { /* try the next source */ }
+            }
+            body.textContent = text || 'Help content is temporarily unavailable.';
+        };
+        document.querySelectorAll('.help-icon').forEach((button) => button.addEventListener('click', () => open(button)));
+        modal.querySelectorAll('[data-help-close]').forEach((element) => element.addEventListener('click', close));
+        modal.addEventListener('click', (event) => { if (event.target === modal) close(); });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('active')) close();
+            handleFocusTrap(event);
+        });
+    }
+
+    window.UiCore = {
+        pageUrl,
+        finishNtripShortcut,
+        requestJson: async function (url, options) {
+            const response = await fetch(url, options);
+            const contentType = response.headers.get('content-type') || '';
+            if (!response.ok) {
+                let message = 'HTTP ' + response.status;
+                if (contentType.includes('json')) {
+                    try { message = (await response.json()).error || message; } catch (_) { /* body wasn't the expected shape */ }
+                }
+                throw new Error(message);
+            }
+            return contentType.includes('json') ? response.json() : response.text();
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initNavigation();
+        initPasswordToggles();
+        initHelpModal();
+    }, { once: true });
+})();
+;
+
+/* ui-status.js */
+(function () {
+    'use strict';
+
+    const blockedKeys = new Set(['__proto__', 'prototype', 'constructor']);
+    const listeners = new Set();
+    let socket = null;
+    let cache = null;
+    let reconnectTimer = null;
+    let reconnectDelay = 3000;
+    let lastMessageAt = 0;
+    let watchdog = null;
+    let stopped = false;
+
+    function mergeSafe(target, patch) {
+        if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return patch;
+        const output = target && typeof target === 'object' && !Array.isArray(target) ? target : {};
+        Object.keys(patch).forEach((key) => {
+            if (blockedKeys.has(key)) return;
+            const value = patch[key];
+            output[key] = value && typeof value === 'object' && !Array.isArray(value)
+                ? mergeSafe(Object.prototype.hasOwnProperty.call(output, key) ? output[key] : {}, value)
+                : value;
+        });
+        return output;
+    }
+
+    function publish(data) {
+        cache = data;
+        listeners.forEach((listener) => {
+            try { listener(data); } catch (error) { console.error('Status listener failed:', error); }
+        });
+    }
+
+    function setConnectionState(connected) {
+        ['ws-status-home', 'ws-status-base'].forEach((id) => {
+            const element = document.getElementById(id);
+            if (element) element.style.backgroundColor = connected ? '#16a34a' : '#dc2626';
+        });
+    }
+
+    function closeSocket() {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+        clearInterval(watchdog);
+        watchdog = null;
+        if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) socket.close();
+        socket = null;
+        setConnectionState(false);
+    }
+
+    function scheduleReconnect() {
+        if (stopped || document.hidden || reconnectTimer) return;
+        reconnectTimer = setTimeout(() => {
+            reconnectTimer = null;
+            connect();
+        }, reconnectDelay);
+        reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+    }
+
+    function connect() {
+        if (stopped || document.hidden || !listeners.size) return;
+        if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+        const protocol = location.protocol === 'https:' ? 'wss://' : 'ws://';
+        const host = location.hostname.includes(':') ? '[' + location.hostname + ']' : location.hostname;
+        socket = new WebSocket(protocol + host + ':81/');
+        socket.onopen = () => {
+            reconnectDelay = 3000;
+            lastMessageAt = Date.now();
+            socket.send(JSON.stringify({ type: 'subscribe', schema: 2, profile: 'status' }));
+            setConnectionState(true);
+            clearInterval(watchdog);
+            watchdog = setInterval(() => {
+                if (Date.now() - lastMessageAt > 20000) closeSocket();
+                if (!socket) scheduleReconnect();
+            }, 5000);
+        };
+        socket.onmessage = (event) => {
+            lastMessageAt = Date.now();
+            let incoming;
+            try { incoming = JSON.parse(event.data); } catch (_) { return; }
+            if (incoming.type === 'sat_view') {
+                if (typeof window.renderSatSnr === 'function') window.renderSatSnr(incoming);
+                return;
+            }
+            if (incoming.type === 'gnss_fw_progress') return;
+            if (incoming.type === 'status_realtime') publish(mergeSafe(cache || {}, incoming));
+            else publish(incoming);
+        };
+        socket.onerror = () => setConnectionState(false);
+        socket.onclose = () => {
+            socket = null;
+            setConnectionState(false);
+            scheduleReconnect();
+        };
+    }
+
+    async function loadBaseline() {
+        try { publish(await window.UiCore.requestJson('/api/v1/system/status')); }
+        catch (error) { console.error('Initial status fetch failed:', error); }
+    }
+
+    window.UiStatus = {
+        subscribe(listener) {
+            listeners.add(listener);
+            if (cache) listener(cache);
+            if (listeners.size === 1) {
+                stopped = false;
+                loadBaseline();
+                connect();
+            }
+            return () => {
+                listeners.delete(listener);
+                if (!listeners.size) closeSocket();
+            };
+        },
+        mergeSafe
+    };
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) closeSocket();
+        else connect();
+    });
+    window.addEventListener('pagehide', () => { stopped = true; closeSocket(); });
+})();
+;
+
+/* sat-snr.js */
+// Satellite SNR bar chart — driven by the {"type":"sat_view",...} WebSocket
+// message (see src/sat_view.cpp / docs discussion in sessions.md).
+//
+// Hand-drawn on canvas (no chart library — the device serves this over its
+// own SPIFFS/LittleFS, so keeping the footprint small matters). Sorting,
+// color palette and the "dim when not used in fix" convention follow the
+// goRTKBase wails UI (see /data/rinex20/work/goRTKBase
+// wails_ui/frontend/src/components/tabs/satellite-snr.ts) so the two tools
+// read the same way at a glance.
+(function () {
+    'use strict';
+
+    var SYSTEM_ORDER = ['G', 'R', 'E', 'J', 'C', 'I', 'S', '?'];
+    var SYSTEM_COLOR = {
+        G: '#006600', // GPS
+        R: '#EE9900', // GLONASS
+        E: '#CC00CC', // Galileo
+        J: '#0000AA', // QZSS
+        C: '#CC0000', // BDS
+        I: '#007777', // NavIC
+        S: '#777777', // SBAS
+        '?': '#999999'
+    };
+    var SYSTEM_LABEL = { G: 'GPS', R: 'GLO', E: 'GAL', J: 'QZS', C: 'BDS', I: 'NavIC', S: 'SBAS' };
+    // Slot order follows this repository's RTKLIB code2idx(), with a shared display slot for BDS B1I/B1C.
+    // Each band supplies its RINEX digit(s) and default getcodepri() order.
+    var BANDS = {
+        G: [['L1', '1', 'CPYWMNSLX'], ['L2', '2', 'CPYWMNDLSX'], ['L5', '5', 'IQX']],
+        R: [['G1', '14', 'CPABX'], ['G2', '26', 'CPABX'], ['G3', '3', 'IQX']],
+        E: [['E1', '1', 'CABXZ'], ['E5b', '7', 'XIQ'], ['E5a', '5', 'XIQ'],
+            ['E6', '6', 'ABCXZ'], ['E5ab', '8', 'IQX']],
+        J: [['L1', '1', 'CLSXZBE'], ['L2', '2', 'LSX'], ['L5', '5', 'IQXDPZ'], ['L6', '6', 'LSXEZ']],
+        C: [['B1', '21', 'IQX', 'DPXSLZAN'], ['B2b', '7', 'IQXDPZ'], ['B2a', '5', 'DPX'],
+            ['B3', '6', 'IQXDPZA'], ['B2ab', '8', 'DPX']],
+        I: [['L5', '5', 'ABCX'], ['S', '9', 'ABCX'], ['L1', '1', 'DPX']],
+        S: [['L1', '1', 'C'], ['L5', '5', 'IQX']]
+    };
+    // ALS GSV labels and relative priority from RTKbridge AlsSignalTable.
+    // The RINEX digit maps the physical band into the local slot order.
+    var NMEA_SIGNALS = {
+        G: { 1: ['L1 C/A', '1', 1], 5: ['L2CM', '2', 1], 6: ['L2CL', '2', 2],
+             7: ['L5-I', '5', 2], 8: ['L5-Q', '5', 1] },
+        R: { 1: ['L1 C/A', '1', 1], 3: ['L2 C/A', '2', 1] },
+        E: { 1: ['E5a', '5', 1], 2: ['E5b', '7', 1], 3: ['E5a+b', '8', 1],
+             4: ['E6-A', '6', 9], 5: ['E6-BC', '6', 1], 7: ['E1-BC', '1', 1] },
+        J: { 1: ['L1 C/A', '1', 1], 2: ['L1C (D)', '1', 2], 3: ['L1C (P)', '1', 3],
+             4: ['L1S', '1', 9], 5: ['L2C-M', '2', 2], 6: ['L2C-L', '2', 1],
+             7: ['L5-I', '5', 2], 8: ['L5-Q', '5', 1], 9: ['L6D', '6', 1], 10: ['L6E', '6', 2] },
+        C: { 1: ['B1I', '2', 1], 2: ['B1Q', '2', 2], 3: ['B1C', '1', 3], 4: ['B1A', '1', 11],
+             5: ['B2-a', '5', 1], 6: ['B2-b', '7', 4], 7: ['B2a+b', '8', 1],
+             8: ['B3I', '6', 1], 9: ['B3Q', '6', 2], 10: ['B3A', '6', 9],
+             11: ['B2I', '7', 1], 12: ['B2Q', '7', 2] },
+        I: { 1: ['L5-SPS', '5', 1] },
+        S: { 1: ['L1 C/A', '1', 1] }
+    };
+    // MSM IDs are indexed independently, using lib/rtklib/rtcm3.c.
+    var MSM_SIGNALS = {
+        G: '- 1C 1P 1W - - - 2C 2P 2W - - - - 2S 2L 2X - - - - 5I 5Q 5X - - - - - 1S 1L 1X'.split(' '),
+        R: '- 1C 1P - - - - 2C 2P - - - - 3I 3Q 3X - 4A 4B 4X - 6A 6B 6X - - - - - - - -'.split(' '),
+        E: '- 1C 1A 1B 1X 1Z - 6C 6A 6B 6X 6Z - 7I 7Q 7X - 8I 8Q 8X - 5I 5Q 5X - - - - - - - -'.split(' '),
+        J: '- 1C - - 1E 1Z 1B - 6S 6L 6X 6E 6Z - 2S 2L 2X - - - - 5I 5Q 5X 5D 5P 5Z - - 1S 1L 1X'.split(' '),
+        C: '- 2I 2Q 2X 1S 1L 1Z 6I 6Q 6X 6D 6P 6Z 7I 7Q 7X - 8D 8P 8X - 5D 5P 5X 7D 7P 7Z - - 1D 1P 1X'.split(' '),
+        S: '- 1C - - - - - - - - - - - - - - - - - - - 5I 5Q 5X - - - - - - - -'.split(' '),
+        I: '- 1D 1P 1X - - - 9A 9B 9C 9X - - - - - - - - - - 5A 5B 5C 5X - - - - - - -'.split(' '),
+    };
+    var SIGNAL_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    var SIGNAL_SCALE = 16;
+
+    function signalStyle(sys, slot, name) {
+        var base = SYSTEM_COLOR[sys] || SYSTEM_COLOR['?'];
+        var intensity = 1 - Math.max(0, slot) * 0.08;
+        var color = '#' + [1, 3, 5].map(function (offset) {
+            return Math.round(parseInt(base.slice(offset, offset + 2), 16) * intensity)
+                .toString(16).padStart(2, '0');
+        }).join('');
+        return { label: (SYSTEM_LABEL[sys] || sys) + ' ' + name, color: color };
+    }
+
+    function describeSignal(sys, source, id, bands) {
+        var als = source === 'nmea' && (NMEA_SIGNALS[sys] || {})[id];
+        var msm = source === 'rtcm3' && (MSM_SIGNALS[sys] || [])[id - 1];
+        var digit = als ? als[1] : msm && msm[0];
+        var slot = digit ? bands.findIndex(function (band) { return band[1].includes(digit); }) : -1;
+        if (slot < 0) return null;
+        var band = bands[slot];
+        var secondary = band[3] && digit === '1';
+        var codeOrder = als ? -1 : (secondary ? band[3] : band[2]).indexOf(msm[1]);
+        var rank = als ? als[2] : codeOrder < 0 ? Infinity : codeOrder + 1 + (secondary ? band[2].length : 0);
+        var codeLabel = als ? als[0] : msm;
+        if (msm && band[0] === 'B1') codeLabel = (secondary ? 'B1C/' : 'B1I/') + msm;
+        var name = codeLabel + ' (' + band[0] + ')';
+        // Removing the separate B1C column must not lighten B2ab.
+        var colorSlot = band[0] === 'B2ab' ? 5 : slot;
+        return { id: id, slot: slot, rank: rank, style: signalStyle(sys, colorSlot, name) };
+    }
+
+    function preferred(candidate, current) {
+        if (!current) return true;
+        if (candidate.rank !== current.rank) return candidate.rank < current.rank;
+        if (candidate.snr !== current.snr) return candidate.snr > current.snr;
+        return candidate.id < current.id;
+    }
+
+    function collectGroups(msg) {
+        return (Array.isArray(msg.sats) ? msg.sats : []).filter(function (sat) {
+            return sat && Number.isInteger(sat.prn) && sat.prn > 0;
+        }).map(function (sat) {
+            var sys = SYSTEM_ORDER.indexOf(sat.sys) >= 0 ? sat.sys : '?';
+            var bands = BANDS[sys] || [];
+            var slots = bands.map(function () { return null; });
+            var fallback = null;
+            if (typeof sat.sig === 'string') {
+                for (var i = 0; i + 2 < sat.sig.length; i += 3) {
+                    var id = SIGNAL_ALPHABET.indexOf(sat.sig.charAt(i));
+                    var hi = SIGNAL_ALPHABET.indexOf(sat.sig.charAt(i + 1));
+                    var lo = SIGNAL_ALPHABET.indexOf(sat.sig.charAt(i + 2));
+                    var value = hi * 64 + lo;
+                    if (id < 0 || id > 32 || hi < 0 || lo < 0 || value >= 1600) continue;
+                    if (msg.source === 'rtcm3' && value === 0) continue;
+                    var bar = describeSignal(sys, msg.source, id, bands);
+                    if (!bar) continue; // No reliable frequency for this ID.
+                    bar.snr = value / SIGNAL_SCALE;
+                    if (preferred(bar, slots[bar.slot])) {
+                        slots[bar.slot] = bar;
+                    }
+                }
+            } else if (Number.isFinite(sat.snr) && sat.snr >= 0 && sat.snr <= 99) {
+                fallback = { id: -1, slot: -1, snr: sat.snr, style: signalStyle(sys, -1, 'SNR') };
+            }
+            var bars = slots.filter(Boolean);
+            if (fallback) bars.push(fallback);
+            return { sys: sys, prn: sat.prn, used: sat.used, bands: bands, slots: slots, bars: bars, fallback: fallback };
+        }).sort(function (a, b) {
+            return sortKey(a.sys) - sortKey(b.sys) || a.prn - b.prn;
+        });
+    }
+
+    function legendRows(widths, width, gap) {
+        var rows = 0;
+        var used = 0;
+        for (var i = 0; i < widths.length; ++i) {
+            if (!used || used + gap + widths[i] > width) {
+                ++rows;
+                used = widths[i];
+            } else {
+                used += gap + widths[i];
+            }
+        }
+        return rows;
+    }
+
+    function legendTrackWidth(widths, width, gap) {
+        var widest = Math.ceil(Math.max.apply(null, widths));
+        if (widest <= width && legendRows(widths, width, gap) <= 3) return width;
+        // Find the narrowest track that keeps the original order in at most three rows.
+        var lo = Math.max(width + 1, widest);
+        var hi = Math.max(lo, Math.ceil(widths.reduce(function (sum, item) {
+            return sum + item + gap;
+        }, 0)));
+        while (lo < hi) {
+            var mid = Math.floor((lo + hi) / 2);
+            if (legendRows(widths, mid, gap) > 3) lo = mid + 1;
+            else hi = mid;
+        }
+        return lo;
+    }
+
+    var observedLegend;
+
+    function layoutLegend(view, track, shell, hint) {
+        var width = shell.clientWidth;
+        var widths = Array.from(track.children, function (item) {
+            return item.getBoundingClientRect().width;
+        });
+        if (!width) return;
+        var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        var trackWidth = legendTrackWidth(widths, width, gap);
+        var more = trackWidth > width;
+        track.style.width = trackWidth + 'px';
+        shell.toggleAttribute('data-overflow', more);
+        if (more) view.setAttribute('tabindex', '0');
+        else view.removeAttribute('tabindex');
+        updateLegendHint(view, hint);
+    }
+
+    function updateLegendHint(view, hint) {
+        var right = view.scrollWidth - view.clientWidth - view.scrollLeft > 1;
+        var left = view.scrollLeft > 1;
+        hint.hidden = !right && !left;
+        hint.textContent = right ? (left ? '↔' : '›') : '‹';
+    }
+
+    function buildLegend(groups) {
+        var el = document.getElementById('sat-snr-legend');
+        if (!el) return;
+        var track = document.getElementById('sat-snr-legend-items') || el;
+        var shell = document.getElementById('sat-snr-legend-shell');
+        var hint = document.getElementById('sat-snr-legend-more');
+        var entries = new Map();
+        groups.forEach(function (sat) {
+            sat.bars.forEach(function (bar) {
+                entries.set(sat.sys + ':' + bar.id, { sys: sat.sys, bar: bar });
+            });
+        });
+        var html = Array.from(entries.values()).sort(function (a, b) {
+            return sortKey(a.sys) - sortKey(b.sys) || a.bar.id - b.bar.id;
+        }).map(function (item) {
+            var style = item.bar.style;
+            return '<span><i style="background:' + style.color + '"></i>' + style.label + '</span>';
+        }).join('');
+        var changed = track.innerHTML !== html;
+        if (changed) track.innerHTML = html;
+        if (!shell || !hint) return;
+        if (observedLegend !== el) {
+            observedLegend = el;
+            el.addEventListener('scroll', function () {
+                updateLegendHint(el, hint);
+            }, { passive: true });
+            var resize = function () { layoutLegend(el, track, shell, hint); };
+            if (typeof ResizeObserver === 'function') {
+                new ResizeObserver(resize).observe(shell);
+            } else {
+                window.addEventListener('resize', resize);
+            }
+            resize();
+        } else if (changed) {
+            layoutLegend(el, track, shell, hint);
+        }
+    }
+
+    var SNR_MIN = 0;
+    var GRID_STEP = 10;
+    var BAR_WIDTH = 6;
+    var BAR_PITCH = BAR_WIDTH + 2;
+    // A slot reserves half of its 2 px padding at either end of its group.
+    var GROUP_GAP = BAR_WIDTH - (BAR_PITCH - BAR_WIDTH);
+    // Leaves about 6 px before the widest Y-axis labels (roughly half the old gutter).
+    var LEFT_AXIS_WIDTH = 22;
+    var TOP_PADDING = 35;
+    var BOTTOM_LABEL_HEIGHT = 48;
+    var GSA_FRESH_MS = 9000; // ~3 broadcast cycles — matches sat_view's own stale window
+
+    function sortKey(sys) {
+        var idx = SYSTEM_ORDER.indexOf(sys);
+        return idx === -1 ? SYSTEM_ORDER.length : idx;
+    }
+
+    function scaleY(snr, chartHeight, maxSnr) {
+        return chartHeight * (1 - snr / maxSnr);
+    }
+
+    function calculateCanvasWidth(contentWidth, viewportWidth) {
+        return Math.max(contentWidth, viewportWidth || 0);
+    }
+
+    // A horizontal band name or value can exceed the 8 px slot pitch.
+    function drawSlotText(ctx, text, x, y, upwards) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-Math.PI / 2);
+        ctx.font = '8px sans-serif';
+        ctx.textAlign = upwards ? 'left' : 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 0, 0);
+        ctx.restore();
+    }
+
+    // Decide from the complete snapshot, before assigning canvas coordinates.
+    function activeSlotsBySystem(sats) {
+        var masks = new Map();
+        sats.forEach(function (sat) {
+            if (!masks.has(sat.sys)) masks.set(sat.sys, new Set());
+            sat.bars.forEach(function (bar) {
+                if (bar.slot >= 0) masks.get(sat.sys).add(bar.slot);
+            });
+        });
+        return masks;
+    }
+
+    var lastFrame;
+    var observedViewport;
+
+    function watchScroll(viewport, hint) {
+        if (!viewport || !hint || observedViewport === viewport) return;
+        observedViewport = viewport;
+        var width = viewport.clientWidth;
+        viewport.addEventListener('scroll', function () {
+            refreshScrollHint(viewport, hint);
+        }, { passive: true });
+        function resized() {
+            if (width !== viewport.clientWidth) {
+                width = viewport.clientWidth;
+                if (lastFrame) render(lastFrame);
+            }
+        }
+        if (typeof ResizeObserver === 'function') {
+            new ResizeObserver(resized).observe(viewport);
+        } else {
+            window.addEventListener('resize', resized);
+        }
+    }
+
+    function refreshScrollHint(viewport, hint) {
+        if (viewport && hint) {
+            hint.hidden = viewport.scrollWidth - viewport.clientWidth - viewport.scrollLeft <= 1;
+        }
+    }
+
+    function render(msg) {
+        var canvas = document.getElementById('sat-snr-canvas');
+        var axis = document.getElementById('sat-snr-axis');
+        var ticks = document.getElementById('sat-snr-ticks');
+        var title = axis && axis.querySelector && axis.querySelector('.sat-snr-axis-title');
+        var emptyEl = document.getElementById('sat-snr-empty');
+        if (!canvas) return;
+        var viewport = canvas.parentElement;
+        var hint = document.getElementById('sat-snr-more');
+        lastFrame = msg;
+        watchScroll(viewport, hint);
+
+        var sats = collectGroups(msg);
+        buildLegend(sats);
+        if (emptyEl) emptyEl.classList.toggle('hidden', sats.length > 0);
+        canvas.hidden = sats.length === 0;
+        if (axis) axis.hidden = canvas.hidden;
+        if (!sats.length) {
+            if (hint) hint.hidden = true;
+            return;
+        }
+
+        var activeSlots = activeSlotsBySystem(sats);
+        var maxSnr = 60;
+        var contentWidth = LEFT_AXIS_WIDTH + GROUP_GAP;
+        sats.forEach(function (sat) {
+            sat.x = contentWidth;
+            sat.slotsToDraw = sat.bands.map(function (_, slot) { return slot; })
+                .filter(function (slot) { return activeSlots.get(sat.sys).has(slot); });
+            // No group inset: the edge gap is the same for bars and gray marks.
+            sat.width = Math.max(1, sat.slotsToDraw.length) * BAR_PITCH;
+            contentWidth += sat.width + GROUP_GAP;
+            sat.bars.forEach(function (bar) {
+                maxSnr = Math.max(maxSnr, Math.ceil(bar.snr / GRID_STEP) * GRID_STEP);
+            });
+        });
+
+        var dpr = window.devicePixelRatio || 1;
+        var chartHeight = canvas.clientHeight ? canvas.clientHeight - TOP_PADDING - BOTTOM_LABEL_HEIGHT
+            : 188 - TOP_PADDING - BOTTOM_LABEL_HEIGHT;
+        var viewportWidth = canvas.parentElement ? canvas.parentElement.clientWidth : 0;
+        var cssWidth = calculateCanvasWidth(contentWidth, viewportWidth);
+        var cssHeight = TOP_PADDING + chartHeight + BOTTOM_LABEL_HEIGHT;
+
+        canvas.style.width = cssWidth + 'px';
+        canvas.style.height = cssHeight + 'px';
+        // Keep the backing store bounded even with many simultaneous MSM cells.
+        var horizontalDpr = Math.min(dpr, 12000 / cssWidth);
+        canvas.width = Math.round(cssWidth * horizontalDpr);
+        canvas.height = Math.round(cssHeight * dpr);
+
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(horizontalDpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+        // Y-axis grid + labels
+        ctx.strokeStyle = '#eaeaea';
+        var gridValues = [];
+        var tickMarkup = '';
+        for (var v = SNR_MIN; v <= maxSnr; v += GRID_STEP) gridValues.push(v);
+        gridValues.forEach(function (gv) {
+            var y = TOP_PADDING + scaleY(gv, chartHeight, maxSnr);
+            ctx.beginPath();
+            ctx.moveTo(LEFT_AXIS_WIDTH, y);
+            ctx.lineTo(cssWidth, y);
+            ctx.stroke();
+            tickMarkup += '<span style="top:' + y + 'px">' + gv + '</span>';
+        });
+
+        if (ticks && ticks.innerHTML !== tickMarkup) ticks.innerHTML = tickMarkup;
+
+        var titleBottom = title ? title.offsetTop + title.offsetHeight : 0;
+        var gsaFresh = typeof msg.gsa_age === 'number' && msg.gsa_age >= 0 && msg.gsa_age < GSA_FRESH_MS;
+
+        sats.forEach(function (sat) {
+            var mid = sat.x + sat.width / 2;
+            var bottom = TOP_PADDING + chartHeight;
+            var dim = gsaFresh && sat.used === 0;
+            ctx.font = '9px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            if (!sat.fallback) {
+                var count = Math.max(1, sat.slotsToDraw.length);
+                for (var index = 0; index < count; ++index) {
+                    var center = mid + (index - (count - 1) / 2) * BAR_PITCH;
+                    var slot = sat.slotsToDraw[index];
+                    if (!sat.slots[slot]) {
+                        ctx.strokeStyle = '#d0d0d0';
+                        ctx.beginPath();
+                        ctx.moveTo(center - BAR_WIDTH / 2, bottom - 1);
+                        ctx.lineTo(center + BAR_WIDTH / 2, bottom - 1);
+                        ctx.stroke();
+                    }
+                    if (sat.bands[slot]) {
+                        ctx.fillStyle = '#686868';
+                        drawSlotText(ctx, sat.bands[slot][0], center, bottom + 3, false);
+                    }
+                }
+            }
+            ctx.font = '9px sans-serif';
+            ctx.textBaseline = 'bottom';
+            ctx.globalAlpha = dim ? 0.35 : 1;
+            sat.bars.forEach(function (bar) {
+                var center = bar.slot < 0 ? mid :
+                    mid + (sat.slotsToDraw.indexOf(bar.slot) - (sat.slotsToDraw.length - 1) / 2) * BAR_PITCH;
+                var top = TOP_PADDING + scaleY(bar.snr, chartHeight, maxSnr);
+                ctx.fillStyle = bar.style.color;
+                var height = bar.snr === 0 ? 2 : bottom - top;
+                ctx.fillRect(center - BAR_WIDTH / 2, bottom - height, BAR_WIDTH, height);
+                var text = String(Number(bar.snr.toFixed(1)));
+                var labelY = bottom - height - 2;
+                var rotated = bar.slot >= 0;
+                ctx.save();
+                ctx.font = rotated ? '8px sans-serif' : '9px sans-serif';
+                var metrics = ctx.measureText(text);
+                var labelTop = labelY - (rotated ? metrics.width : metrics.actualBoundingBoxAscent);
+                // Keep the top row clear even when a tall bar scrolls under the fixed title.
+                if (labelTop < titleBottom + 1) {
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = dim ? bar.style.color : '#fff';
+                    drawSlotText(ctx, text, center, top + 2, false);
+                } else if (rotated) drawSlotText(ctx, text, center, labelY, true);
+                else ctx.fillText(text, center, labelY);
+                ctx.restore();
+            });
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = SYSTEM_COLOR[sat.sys] || SYSTEM_COLOR['?'];
+            ctx.textBaseline = 'top';
+            var prn = sat.sys + String(sat.prn).padStart(2, '0');
+            if (ctx.measureText(prn).width > sat.width + GROUP_GAP - 2) {
+                drawSlotText(ctx, prn, mid, bottom + 25, false);
+            } else {
+                ctx.fillText(prn, mid, bottom + 25);
+            }
+        });
+        refreshScrollHint(viewport, hint);
+    }
+
+    // websocket.js calls this for every {"type":"sat_view",...} frame.
+    if (typeof window !== 'undefined') window.renderSatSnr = render;
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+            calculateCanvasWidth: calculateCanvasWidth,
+            legendTrackWidth: legendTrackWidth,
+            collectGroups: collectGroups,
+            render: render
+        };
+    }
+})();
+;
+
+/* home.js */
+(function () {
+    'use strict';
+
+    const modeNames = ['Rover', 'Base', 'Unconfigured', 'Custom', 'RawData', 'PPK'];
+    const fixNames = ['No Fix', 'Single', 'DGPS', 'PPS', 'RTK Fixed', 'RTK Float', 'Estimated'];
+    // Same fix-status -> color mapping the pre-split app carried (there as
+    // getFixStatusColor()). fixCode is schema-2's numeric position.fix_status.
+    const fixStatusColors = {0:'#95a5a6', 1:'#f1c40f', 2:'#3498db', 3:'#9b59b6', 4:'#2ecc71', 5:'#1abc9c', 6:'#e67e22'};
+    const fixStatusColor = (fixCode) => fixStatusColors[fixCode] ?? fixStatusColors[0];
+    // v3.5D routes "serial2" to its onboard L6/CLAS module, not an actual
+    // external port - label it accordingly. data.hardware.is_nano_v35d is
+    // part of the same status payload this page already reads, so no
+    // separate config fetch is needed (contrast the old single-page app.js,
+    // which cached window.isNanoV35dUi from one /api/v1/config call).
+    const sourceNames = (isV35d) => ['Bluetooth', isV35d ? 'Internal L6' : 'External Port', 'NTRIP Client', 'TCP Client'];
+
+    const byId = (id) => document.getElementById(id);
+    const text = (id, value) => { const element = byId(id); if (element) element.textContent = value ?? '-'; };
+    const formatBytes = (value) => {
+        const bytes = Number(value) || 0;
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    };
+    const formatRate = (value) => {
+        const rate = Number(value) || 0;
+        return rate < 10000 ? rate.toFixed(0) + ' B/s' : (rate / 1024).toFixed(1) + ' KB/s';
+    };
+    const formatGnssUtc = (utc) => {
+        if (typeof utc !== 'string' || utc.length < 6) return '-';
+        const fraction = utc.match(/\.(\d)/);
+        return `${utc.slice(0, 2)}:${utc.slice(2, 4)}:${utc.slice(4, 6)}${fraction ? '.' + fraction[1] : ''}`;
+    };
+    const fixed = (value, digits, valid = () => true) => {
+        const number = Number(value);
+        return Number.isFinite(number) && valid(number) ? number.toFixed(digits) : '-';
+    };
+    const formatBasePosition = (position) => {
+        if (!position?.rtcm1005_ready) return '-,-,-';
+        const lat = Number(position.lat);
+        const lon = Number(position.lon);
+        const height = Number(position.height);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(height)) return '-,-,-';
+        return `${lat.toFixed(8)}°, ${lon.toFixed(8)}°, ${height.toFixed(3)} m`;
+    };
+    // Survey-In status from gnss.svin (dur s, acc mm, valid = complete); refs #33.
+    const formatSurveyIn = (svin) => {
+        if (!svin || typeof svin !== 'object') return null;
+        const dur = Number(svin.dur);
+        const acc = Number(svin.acc);
+        return {
+            dur: Number.isFinite(dur) && dur >= 0 ? dur.toFixed(0) + ' s' : '-',
+            acc: Number.isFinite(acc) && acc >= 0 ? (acc / 1000).toFixed(3) + ' m' : '-',
+            status: svin.valid ? 'Complete' : 'In Progress',
+            color: svin.valid ? '#16a34a' : '#f39c12',
+        };
+    };
+    const formatUptime = (seconds) => {
+        let remaining = Number(seconds) || 0;
+        const days = Math.floor(remaining / 86400); remaining %= 86400;
+        const hours = Math.floor(remaining / 3600); remaining %= 3600;
+        const minutes = Math.floor(remaining / 60);
+        return [days ? days + 'd' : '', hours ? hours + 'h' : '', minutes ? minutes + 'm' : '', Math.floor(remaining % 60) + 's'].filter(Boolean).join('');
+    };
+
+    function updateFooter(data) {
+        const uptime = data.device?.uptime ?? data.uptime;
+        text('footer-uptime', Number.isFinite(Number(uptime)) ? formatUptime(uptime) : '-');
+        const cpu = data.system?.cpu || {};
+        text('footer-cpu-load', Number(cpu.usage_percent) >= 0 ? Number(cpu.usage_percent).toFixed(0) + '%' : '-');
+        const temperature = cpu.temp_text || (Number.isFinite(Number(cpu.temp_c)) ? Number(cpu.temp_c).toFixed(1) + '°C' : '-');
+        text('footer-cpu-temp', temperature);
+        const memoryUsage = data.extended?.memory?.usage_percent;
+        text('footer-memory', Number.isFinite(Number(memoryUsage)) ? Number(memoryUsage).toFixed(0) + '%' : '-');
+    }
+
+    function updateGnss(data) {
+        const gnss = data.gnss || {};
+        const position = gnss.position || {};
+        const quality = gnss.quality || {};
+        const mode = Number(gnss.mode ?? 2);
+        const fixCode = Number(position.fix_status ?? 0);
+        const isBase = mode === 1;
+        const fixText = position.fix_status_text || fixNames[fixCode] || 'Unknown';
+        text('gnss-status-val-ws', fixText);
+        if (byId('gnss-status-val-ws')) byId('gnss-status-val-ws').style.color = fixStatusColor(fixCode);
+        text('gnss-sats-val-ws', quality.satellites ?? '-');
+        text('gnss-time-val-ws', formatGnssUtc(gnss.time?.utc));
+        text('gnss-lat-val-ws', fixed(position.lat, 8));
+        text('gnss-lon-val-ws', fixed(position.lon, 8));
+        text('gnss-height-val-ws', fixed(position.height, 3));
+        text('gnss-hdop-val-ws', fixed(quality.hdop, 2, (v) => v > 0 && v < 20 && fixCode > 0));
+        text('gnss-pdop-val-ws', fixed(quality.pdop, 2, (v) => v > 0 && v < 20 && fixCode > 0));
+        text('gnss-age-val-ws', fixed(quality.age, 1, (v) => v > 0));
+        // Accuracy comes from GST; '-' when absent (<= 0).
+        const accValid = (v) => v > 0;
+        text('gnss-lat-acc-val-ws', fixed(quality.lat_accuracy, 3, accValid));
+        text('gnss-lon-acc-val-ws', fixed(quality.lon_accuracy, 3, accValid));
+        text('gnss-alt-acc-val-ws', fixed(quality.alt_accuracy, 3, accValid));
+        text('gnss-current-mode', modeNames[mode] || 'Unknown');
+        text('gnss-base-position', formatBasePosition(position));
+        const svin = isBase ? formatSurveyIn(gnss.svin) : null;
+        ['svin-dur-item', 'svin-acc-item', 'svin-fix-item'].forEach((id) => {
+            if (byId(id)) byId(id).style.display = svin ? '' : 'none';
+        });
+        if (svin) {
+            text('svin-dur-val', svin.dur);
+            text('svin-acc-val', svin.acc);
+            text('svin-fix-val', svin.status);
+            if (byId('svin-fix-val')) byId('svin-fix-val').style.color = svin.color;
+        }
+        // One card in every mode: Base shows only its own rows (refs #36).
+        if (byId('gnss-status-live-block')) byId('gnss-status-live-block').style.display = isBase ? 'none' : '';
+        if (byId('gnss-status-base-block')) byId('gnss-status-base-block').style.display = isBase ? '' : 'none';
+        text('gnss-status-title', isBase ? 'GNSS Status (Fixed Pos Mode)' : 'GNSS Status');
+    }
+
+    function packetList(counts, fields) {
+        const parts = fields.flatMap(([key, label]) => Number(counts?.[key]) > 0 ? [label + '(' + (counts[key] % 100000) + ')'] : []);
+        return parts.join('  ') || '-';
+    }
+
+    function updateOverall(data) {
+        const gnss = data.gnss || {};
+        const isV35d = !!data.hardware?.is_nano_v35d;
+        const mode = modeNames[Number(gnss.mode ?? 2)] || 'Unknown';
+        text('gnss-mode-status-text', `${mode} Tx: ${formatBytes(gnss.total_bytes)} Rate: ${formatRate(gnss.rate_bps)}`);
+        text('gnss-mode-packets-value', packetList(gnss.packet_counts, [
+            ['gga','GGA'],['gsa','GSA'],['gsv','GSV'],['rmc','RMC'],['zda','ZDA'],['vtg','VTG'],['gst','GST'],
+            ['rtcm1005','1005'],['rtcm1077','1077'],['rtcm1087','1087'],['rtcm1097','1097'],['rtcm1117','1117'],['rtcm1127','1127'],
+            ['als_l6frame','L6_DATA'],['als_nav_pvt','PVT'],['als_nav_posllh','POSLLH']
+        ]));
+        const incoming = gnss.incoming_bytes || {};
+        const byteParts = [['bt','Bluetooth'],['serial2', isV35d ? 'Internal L6' : 'External Port'],['ntrip','NTRIP Client'],['tcp_client','TCP Client']]
+            .flatMap(([key,label]) => Number(incoming[key]) > 0 ? [`${label} ${formatBytes(incoming[key])}`] : []);
+        // "Incoming Packet Statistics" (Advanced page) gates the count/PRN
+        // breakdown below, same as the pre-split page - incoming byte totals
+        // above are always shown regardless of the toggle.
+        const statsEnabled = data.incoming_stats_enabled !== false;
+        // Each group renders on its own line (.status-value is
+        // white-space:pre-line, so plain '\n' is enough) - matches the
+        // pre-split page's one-<div>-per-group layout instead of running
+        // bytes/RTCM/L6 together on a single line.
+        const lines = [];
+        if (byteParts.length) lines.push(byteParts.join('  '));
+        if (statsEnabled) {
+            const incomingCounts = gnss.incoming_packet_counts || {};
+            const countText = packetList(incomingCounts, [
+                ['rtcm1005','1005'],['rtcm1077','1077'],['rtcm1087','1087'],['rtcm1097','1097'],['rtcm1117','1117'],['rtcm1127','1127'],
+                ['als_nav_pvt','PVT'],['als_nav_posllh','POSLLH'],['als_other','ALS']
+            ]);
+            if (countText !== '-') lines.push(countText);
+            // L6 (0x0210, e.g. QZSS CLAS) is broken down per-satellite PRN
+            // rather than one aggregate count.
+            const l6ByPrn = incomingCounts.als_l6frame_by_prn || {};
+            const l6Parts = Object.keys(l6ByPrn).map(Number).sort((a, b) => a - b)
+                .flatMap((prn) => Number(l6ByPrn[prn]) > 0 ? [`${prn}(${l6ByPrn[prn] % 100000})`] : []);
+            if (l6Parts.length) lines.push(l6Parts.join('  '));
+        }
+        const incomingText = lines.join('\n') || '-';
+        text('incoming-packets-value', incomingText);
+        if (byId('incoming-packets-empty')) byId('incoming-packets-empty').style.display = incomingText === '-' ? '' : 'none';
+
+        const services = data.services || {};
+        const serviceText = (service) => !service?.enabled ? 'Disabled' : service.connected ? 'Connected' : 'Waiting';
+        text('ntrip-client-status-text', serviceText(services.ntrip_client));
+        text('ntrip-server-status-text', serviceText(services.ntrip_server));
+        text('tcp-server-status-text', !services.tcp_server?.enabled ? 'Disabled' : `${services.tcp_server.clients || 0} client(s)`);
+        text('rtcm-source-status-text', sourceNames(isV35d)[data.rtcm_source] || 'Unknown');
+        text('external-port-status-text', (data.hardware?.external_port?.baud || data.external_baud || '-') + ' bps');
+    }
+
+    function updateSummaryCard(name, value, meta, state) {
+        text('summary-' + name + '-value', value);
+        text('summary-' + name + '-meta', meta);
+        const card = byId('summary-' + name + '-card');
+        if (card) {
+            card.classList.remove('state-active', 'state-warning', 'state-inactive');
+            card.classList.add('state-' + state);
+        }
+    }
+
+    function updateSummary(data) {
+        const services = data.services || {};
+        const source = Number(data.rtcm_source ?? -1);
+        const isV35d = !!data.hardware?.is_nano_v35d;
+        updateSummaryCard('rtcm-source', sourceNames(isV35d)[source] || 'Unknown', source >= 0 ? 'Selected input' : '-', source >= 0 ? 'active' : 'warning');
+        [['ntrip-client','ntrip_client'],['tcp-client','tcp_client'],['ntrip-server','ntrip_server'],['tcp-server','tcp_server']].forEach(([cardName,key]) => {
+            const service = services[key] || {};
+            const state = !service.enabled ? 'inactive' : service.connected || Number(service.clients) > 0 ? 'active' : 'warning';
+            updateSummaryCard(cardName, !service.enabled ? 'Disabled' : service.connected ? 'Connected' : 'Enabled', service.port ? 'Port ' + service.port : '-', state);
+        });
+        const ext = data.hardware?.external_port || {};
+        updateSummaryCard('external-port', ext.gnss_output === false ? 'Disabled' : 'Enabled', (ext.baud || data.external_baud || '-') + ' bps', ext.gnss_output === false ? 'inactive' : 'active');
+        const bluetooth = data.hardware?.bluetooth || {};
+        updateSummaryCard('bluetooth', bluetooth.connected ? 'Connected' : 'Disconnected', bluetooth.name || '-', bluetooth.connected ? 'active' : 'inactive');
+    }
+
+    function render(data) {
+        if (!data) return;
+        updateFooter(data);
+        if (!data.gnss) return;
+        updateGnss(data);
+        updateOverall(data);
+        updateSummary(data);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => window.UiStatus.subscribe(render), { once: true });
+})();
+;
+    </script>
+</body>
+</html>

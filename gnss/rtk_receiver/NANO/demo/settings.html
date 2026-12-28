@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="favicon.ico"><script src="bridge.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Settings - NANO RTK Receiver Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="settings">
+    <div class="container">
+        <div class="sticky-header-container">
+            <div class="main-header">
+                <div class="title-block">
+                    <a href="https://www.datagnss.com" target="_blank" rel="noopener">
+                        <img src="logo.png" alt="DATAGNSS" style="height: 35px; vertical-align: middle;">
+                    </a>
+                    <h1>NANO RTK Receiver Pro</h1>
+                </div>
+                <a href="advanced.html" style="color: #3498db; text-decoration: none; font-size: 13px; white-space: nowrap;">Advanced</a>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="receiver.html" id="nav-home" data-page-link="home">Home</a></li>
+                    <li><a href="gnss.html" id="nav-gnss" data-page-link="gnss">GNSS</a></li>
+                    <li><a href="settings.html" id="nav-settings" data-page-link="settings">Settings</a></li>
+                    <li><a href="system.html" id="nav-system" data-page-link="system">System</a></li>
+                </ul>
+            </nav>
+        </div>
+
+<div id="page-settings" class="page active">
+            <div id="wifi-settings-section" class="section">
+                <div class="section-header">
+                    <h2>WiFi Settings</h2>
+                </div>
+                <div class="section-content">
+                    <div id="sta-settings">
+                        <div class="form-group">
+                            <label>WiFi Network:</label>
+                            <div class="input-group">
+                                <select id="sta-ssid" class="form-control">
+                                    <option value="">Select or type network name...</option>
+                                    <option value="custom">Enter network manually...</option>
+                                </select>
+                                <input type="text" id="sta-ssid-input" class="form-control" style="display: none;" placeholder="Enter network name">
+                                <div class="input-group-append">
+                                    <button class="scan-button" type="button" id="scan-wifi">
+                                        <div class="spinner" style="display: none;"></div>
+                                        <span class="button-text">Scan</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password:</label>
+                            <div class="input-group">
+                                <div class="password-wrapper" style="flex:1">
+                                    <input type="password" id="sta-password" class="form-control">
+                                    <button type="button" class="password-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" fill="none" stroke-width="1.5" /><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.5" /></svg></button>
+                                </div>
+                                <div class="input-group-append">
+                                    <button class="scan-button" type="button" id="apply-wifi">
+                                        <div class="spinner" style="display: none;"></div>
+                                        <span class="button-text">Apply</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="wifi-status" style="margin-top: 8px; font-size: 14px;">
+                                <span id="wifi-connect-status" style="color: #666;">Not Connected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="wifi-profiles-section" style="margin-top: 16px;">
+                        <div class="wifi-profiles-grid">
+                            <div class="wifi-profiles-header">
+                                <span>SSID</span>
+                                <span>Password</span>
+                            </div>
+                            <div class="wifi-profiles-row">
+                                <input type="text" class="form-control wifi-profile-ssid" id="wifi-profile-ssid-0" placeholder="SSID" autocomplete="off" autocapitalize="none" spellcheck="false">
+                                <div class="password-wrapper">
+                                    <input type="password" class="form-control wifi-profile-pass" id="wifi-profile-pass-0" placeholder="Password" autocomplete="off">
+                                    <button type="button" class="password-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" fill="none" stroke-width="1.5" /><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.5" /></svg></button>
+                                </div>
+                            </div>
+                            <div class="wifi-profiles-row">
+                                <input type="text" class="form-control wifi-profile-ssid" id="wifi-profile-ssid-1" placeholder="SSID" autocomplete="off" autocapitalize="none" spellcheck="false">
+                                <div class="password-wrapper">
+                                    <input type="password" class="form-control wifi-profile-pass" id="wifi-profile-pass-1" placeholder="Password" autocomplete="off">
+                                    <button type="button" class="password-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" fill="none" stroke-width="1.5" /><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.5" /></svg></button>
+                                </div>
+                            </div>
+                            <div class="wifi-profiles-row">
+                                <input type="text" class="form-control wifi-profile-ssid" id="wifi-profile-ssid-2" placeholder="SSID" autocomplete="off" autocapitalize="none" spellcheck="false">
+                                <div class="password-wrapper">
+                                    <input type="password" class="form-control wifi-profile-pass" id="wifi-profile-pass-2" placeholder="Password" autocomplete="off">
+                                    <button type="button" class="password-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" fill="none" stroke-width="1.5" /><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.5" /></svg></button>
+                                </div>
+                            </div>
+                            <div class="wifi-profiles-row">
+                                <input type="text" class="form-control wifi-profile-ssid" id="wifi-profile-ssid-3" placeholder="SSID" autocomplete="off" autocapitalize="none" spellcheck="false">
+                                <div class="password-wrapper">
+                                    <input type="password" class="form-control wifi-profile-pass" id="wifi-profile-pass-3" placeholder="Password" autocomplete="off">
+                                    <button type="button" class="password-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" fill="none" stroke-width="1.5" /><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.5" /></svg></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px;">
+                            <button type="button" class="scan-button" id="apply-wifi-profiles">
+                                <div class="spinner" style="display: none;"></div>
+                                <span class="button-text">Save Profiles</span>
+                            </button>
+                            <span id="wifi-profiles-status" style="font-size: 13px; color: #666;"></span>
+                        </div>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Connect the receiver to Wi-Fi.</summary>
+                    <p>Use Scan to find a nearby network, or manage saved Wi-Fi profiles. After switching networks, reconnect to the receiver on its current network.</p>
+                </details>
+            </div>
+            <div id="external-port-section" class="section">
+                <div class="section-header">
+                    <div class="section-title-with-help">
+                        <h2>External Port</h2>
+
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <button class="scan-button" type="button" id="apply-external-port" style="display: none;">
+                            <div class="spinner" style="display: none;"></div>
+                            <span class="button-text">Apply</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="form-group" id="radio-detection-options" hidden>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="auto-configure-radio">
+                            <label class="custom-control-label" for="auto-configure-radio">Auto-configure radio device (DATAGNSS radio only)</label>
+                        </div>
+                        <div id="radio-detect-controls" hidden>
+                            <button class="scan-button" type="button" id="detect-radio">
+                                <div class="spinner" style="display: none;"></div>
+                                <span class="button-text">Detect</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="swap-external-port-rx-tx">
+                            <label class="custom-control-label" for="swap-external-port-rx-tx">Swap RX/TX pins for the external JST connector</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="output-to-telemetry-radio">
+                            <label class="custom-control-label" for="output-to-telemetry-radio">Optimized for telemetry radio</label>
+                        </div>
+                    </div>
+                    <div class="form-group" style="display: none;">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="gnss-data-serial2-output-enabled">
+                            <label class="custom-control-label" for="gnss-data-serial2-output-enabled">Forward GNSS data to External Port</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Baud Rate:</label>
+                        <div class="input-group">
+                            <select id="external-baud">
+                                <option value="230400">230400</option>
+                                <option value="115200">115200</option>
+                                <option value="9600">9600</option>
+                                <option value="460800">460800</option>
+                                <option value="57600">57600</option>
+                            </select>
+                        </div>
+                        <div class="rtcm-status" style="margin-top: 8px; font-size: 14px;">
+                            <span id="external-port-apply-status" role="status" style="color: #666;">External port is ready</span>
+                        </div>
+                        <!--
+                        <div class="info-tips">
+                            <span class="tips-icon">💡</span>
+                            <span class="tips-text">After modifying the baud rate, device needs to be rebooted to take effect.</span>
+                        </div>
+                        -->
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Match the external serial device.</summary>
+                    <p>Use the same baud rate on both ends of the 6-pin JST-GH port. Adjust RX/TX swapping and telemetry settings where supported. On v3.5D, baud is fixed at 115200 and swapping is disabled.</p>
+                    <p>A telemetry radio can forward RTCM corrections to a rover. The JST-GH connector carries 5 V, ground, RX, TX, and I²C clock and data. Only supported models expose the I²C compass interface.</p>
+                </details>
+            </div>
+            <div id="tcp-server-section" class="section">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <div class="section-title-with-help">
+                            <h2>TCP Server(port: 9009)</h2>
+
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="tcp-server-enabled">
+                            <label class="custom-control-label" for="tcp-server-enabled">Enable</label>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <button class="scan-button" type="button" id="apply-tcp-server" style="display: none;">
+                            <div class="spinner" style="display: none;"></div>
+                            <span class="button-text">Apply</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="rtcm-status" style="margin-top: 0;">
+                        <span id="tcp-server-apply-status" style="color: #666;">TCP server is ready</span>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Share receiver data over TCP.</summary>
+                    <p>Enable the server to let other devices connect to port 9009. The output follows the receiver mode, such as navigation NMEA in Rover or RTCM corrections in Base.</p>
+                </details>
+            </div>
+
+            <div id="settings-status" class="status" style="display: none;"></div>
+        </div>
+
+        <div class="help-modal" id="global-help-modal" aria-hidden="true">
+            <div class="help-modal-backdrop" data-help-close></div>
+            <div class="help-modal-content" role="dialog" aria-modal="true" aria-labelledby="global-help-modal-title" tabindex="-1">
+                <button type="button" class="help-modal-close" data-help-close aria-label="Close">&times;</button>
+                <h3 id="global-help-modal-title"></h3>
+                <div id="global-help-modal-body" class="help-modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p class="footer-links">
+            © 2013-2026 <a href="https://www.datagnss.com" target="_blank" rel="noopener" style="color: #006bff; text-decoration: none;">DATAGNSS</a> | <a href="update.html" style="color: #006bff; text-decoration: none;">Firmware Update</a>
+        </p>
+
+    </footer>
+
+    <script src="settings-bundle.js"></script>
+</body>
+</html>

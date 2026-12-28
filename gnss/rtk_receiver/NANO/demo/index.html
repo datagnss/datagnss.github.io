@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="favicon.ico">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NANO RTK Receiver Pro · Web simulator</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f5f5;
+        color: #171717;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      header {
+        height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4vw;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fff;
+      }
+      .brand {
+        font-weight: 750;
+        letter-spacing: 0.07em;
+      }
+      .tag {
+        color: #666;
+        font-size: 12px;
+        border: 1px solid #ddd;
+        padding: 5px 10px;
+        border-radius: 20px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(320px, 38%) minmax(0, 1fr);
+        gap: 20px;
+        width: min(1450px, 100%);
+        margin: auto;
+        padding: 20px;
+        align-items: start;
+      }
+      .left {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 17px 18px;
+        gap: 8px;
+      }
+      .head b {
+        font-size: 17px;
+      }
+      .sub {
+        color: #666;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      .view-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 16px;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        font-size: 12px;
+        color: #666;
+      }
+      .view-row select {
+        padding: 6px 8px;
+        max-width: 160px;
+      }
+      .model {
+        display: block;
+        width: 100%;
+        height: clamp(340px, 43vh, 540px);
+        border: 0;
+      }
+      .model[hidden],
+      .photo[hidden] {
+        display: none;
+      }
+      .photo {
+        background: #eff2f3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: clamp(290px, 48vh, 480px);
+        position: relative;
+      }
+      .product {
+        position: relative;
+        height: 100%;
+        aspect-ratio: 1380/2100;
+      }
+      .product.full {
+        aspect-ratio: 832/1952;
+      }
+      .product img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .lamp {
+        position: absolute;
+        left: 37.84%;
+        width: 3.52%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        top: var(--top);
+        background: var(--color, #51565a);
+        transform: translate(-50%, -50%);
+        box-shadow: inset 0 0 2px #0003;
+      }
+      .lamp.lit {
+        box-shadow:
+          0 0 8px 2px var(--color),
+          inset 0 0 2px #fff7;
+      }
+      .lamp.blink {
+        animation: blink 2s steps(1, end) infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          background: var(--color);
+          box-shadow: 0 0 8px 2px var(--color);
+        }
+        50% {
+          background: #51565a;
+          box-shadow: none;
+        }
+      }
+      #lamp-bt {
+        --top: 79.82%;
+      }
+      #lamp-mode {
+        --top: 82.44%;
+      }
+      #lamp-stat {
+        --top: 85.05%;
+      }
+      .full .lamp {
+        left: 42.48%;
+        width: 1.47%;
+      }
+      .full #lamp-bt {
+        --top: 30.56%;
+      }
+      .full #lamp-mode {
+        --top: 31.4%;
+      }
+      .full #lamp-stat {
+        --top: 32.2%;
+      }
+      .legend {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 13px 16px;
+        gap: 8px;
+        border-bottom: 1px solid #eee;
+      }
+      .legend i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 1px solid #bbb;
+        margin-right: 5px;
+      }
+      .legend strong {
+        font-size: 12px;
+      }
+      .legend small {
+        display: block;
+        margin-top: 4px;
+        color: #666;
+        font-size: 11px;
+        padding-left: 14px;
+      }
+      .controls {
+        padding: 15px 17px;
+      }
+      .controls h2 {
+        font-size: 14px;
+        margin: 0 0 12px;
+      }
+      .controls label {
+        font-size: 12px;
+        color: #555;
+        display: block;
+      }
+      .controls select {
+        width: 100%;
+        margin: 6px 0 10px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 5px 0 14px;
+      }
+      .row label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .row input {
+        accent-color: #111;
+      }
+      button,
+      select {
+        font: inherit;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px 10px;
+        color: #171717;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        background: #eee;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .primary {
+        background: #111;
+        color: #fff;
+        width: 100%;
+        border-color: #111;
+        font-weight: 600;
+      }
+      .primary:hover {
+        background: #333;
+      }
+      .right {
+        position: relative;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        background: #fafafa;
+        overflow: hidden;
+        height: calc(100vh - 102px);
+        min-height: 570px;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border: 0;
+      }
+      #overlay {
+        position: absolute;
+        inset: 0;
+        background: #fafafaf0;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        color: #555;
+      }
+      #overlay[hidden] {
+        display: none;
+      }
+      .correction-state {
+        font-size: 12px;
+        color: #666;
+        margin: 7px 0 0;
+        min-height: 18px;
+      }
+      .correction-state[data-phase='receiving'] {
+        color: #157b38;
+      }
+      .correction-state[data-phase='connecting'] {
+        color: #a36500;
+      }
+      .note {
+        font-size: 11px;
+        color: #777;
+        line-height: 1.5;
+        margin: 10px 0 0;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 12px;
+          gap: 12px;
+        }
+        .photo {
+          height: 320px;
+        }
+        .model {
+          height: 340px;
+        }
+        .right {
+          height: 950px;
+          min-height: 0;
+        }
+        .head b {
+          font-size: 16px;
+        }
+        header {
+          height: 55px;
+        }
+        .brand {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">DATAGNSS / NANO RTK RECEIVER PRO</div>
+      <span class="tag">Interactive simulator</span>
+    </header>
+    <main class="layout">
+      <aside class="left">
+        <div class="head">
+          <div>
+            <b>NANO RTK Receiver Pro</b>
+            <div class="sub" id="power-state">Online</div>
+          </div>
+          <button id="power">⏻ Power off</button>
+        </div>
+        <div class="view-row">
+          Receiver view<select id="view">
+            <option value="3d" selected>Interactive 3D</option>
+            <option value="detail">Receiver + antenna</option>
+            <option value="full">Full assembly</option>
+          </select>
+        </div>
+        <iframe
+          id="model"
+          class="model"
+          title="Interactive NANO RTK V5 model"
+          src="model.html"
+        ></iframe>
+        <div class="photo" id="photo" hidden>
+          <div class="product" id="product">
+            <img
+              id="product-image"
+              src="nano.png"
+              alt="NANO RTK front view"
+            /><i class="lamp" id="lamp-bt" title="Bluetooth"></i
+            ><i class="lamp" id="lamp-mode" title="Mode"></i
+            ><i class="lamp" id="lamp-stat" title="Status"></i>
+          </div>
+        </div>
+        <div class="legend">
+          <div>
+            <i id="dot-bt"></i><strong>BT</strong><small id="text-bt"></small>
+          </div>
+          <div>
+            <i id="dot-mode"></i><strong>MODE</strong
+            ><small id="text-mode"></small>
+          </div>
+          <div>
+            <i id="dot-stat"></i><strong>STAT</strong
+            ><small id="text-stat"></small>
+          </div>
+        </div>
+        <div class="controls">
+          <h2>Simulation controls</h2>
+          <label
+            >GNSS environment<select id="environment">
+              <option value="0">No satellite signal</option>
+              <option value="1" selected>Open sky · Single</option>
+              <option value="2">DGPS</option>
+              <option value="5">Corrections · RTK Float</option>
+              <option value="4">Corrections · RTK Fixed</option>
+            </select></label
+          >
+          <div class="row">
+            Bluetooth<label><input type="checkbox" id="bt" /> Connected</label>
+          </div>
+          <button class="primary" id="acquire">Connect corrections</button>
+          <div id="correction-state" class="correction-state" role="status">
+            Bluetooth · Disconnected
+          </div>
+          <p class="note">
+            Simulation only. Use sample credentials; settings reset when this
+            page is reloaded.
+          </p>
+        </div>
+      </aside>
+      <section class="right">
+        <iframe id="receiver" title="Original ESP32-RTK Web UI"></iframe>
+        <div id="overlay" hidden></div>
+      </section>
+    </main>
+    <script src="simulator.js"></script>
+    <script>
+      document.getElementById('receiver').src = 'receiver.html';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="favicon.ico"><script src="bridge.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System - NANO RTK Receiver Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="system">
+    <div class="container">
+        <div class="sticky-header-container">
+            <div class="main-header">
+                <div class="title-block">
+                    <a href="https://www.datagnss.com" target="_blank" rel="noopener">
+                        <img src="logo.png" alt="DATAGNSS" style="height: 35px; vertical-align: middle;">
+                    </a>
+                    <h1>NANO RTK Receiver Pro</h1>
+                </div>
+                <a href="advanced.html" style="color: #3498db; text-decoration: none; font-size: 13px; white-space: nowrap;">Advanced</a>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="receiver.html" id="nav-home" data-page-link="home">Home</a></li>
+                    <li><a href="gnss.html" id="nav-gnss" data-page-link="gnss">GNSS</a></li>
+                    <li><a href="settings.html" id="nav-settings" data-page-link="settings">Settings</a></li>
+                    <li><a href="system.html" id="nav-system" data-page-link="system">System</a></li>
+                </ul>
+            </nav>
+        </div>
+
+<div id="page-system" class="page active">
+
+            <div id="system-info" class="section">
+                <div class="section-header">
+                    <h2>System Information</h2>
+                </div>
+                <div class="section-content">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Model</label>
+                            <span id="device-model-static">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Device ID</label>
+                            <span id="device-id-static">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>
+                                Firmware
+                            </label>
+                                <span id="fw-ver-static">-</span>
+
+                        </div>
+                        <div class="info-item">
+                            <label>GNSS Version</label>
+                            <span id="gnss-version">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>WiFi IP</label>
+                            <span id="wifi-ip">-</span>
+                        </div>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Identify the device and its versions.</summary>
+                    <p>Check the model, device ID, main firmware and GNSS module version. WiFi IP shows the current address when the receiver is connected to Wi-Fi.</p>
+                </details>
+            </div>
+
+            <div class="section system-controls">
+                <div class="button-group system-control-buttons">
+                    <button type="button" id="reset-config" class="danger-button">Reset Configuration</button>
+                    <button type="button" id="reboot-system" class="danger-button">Reboot NANO</button>
+                </div>
+                <div style="margin-top: 15px; text-align: center;display: none;">
+                    <a href="advanced.html" style="color: #006bff; text-decoration: none; font-size: 14px;">Advanced Settings</a>
+                </div>
+                <details class="card-help">
+                    <summary>Check before restarting or resetting.</summary>
+                    <p>Reboot NANO restarts the receiver and briefly interrupts connections. Reset Configuration restores defaults and restarts the receiver. You may need to set up connectivity again.</p>
+                </details>
+            </div>
+
+            <div id="system-status" class="status" style="display: none;"></div>
+        </div>
+
+        <div class="help-modal" id="global-help-modal" aria-hidden="true">
+            <div class="help-modal-backdrop" data-help-close></div>
+            <div class="help-modal-content" role="dialog" aria-modal="true" aria-labelledby="global-help-modal-title" tabindex="-1">
+                <button type="button" class="help-modal-close" data-help-close aria-label="Close">&times;</button>
+                <h3 id="global-help-modal-title"></h3>
+                <div id="global-help-modal-body" class="help-modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p class="footer-links">
+            © 2013-2026 <a href="https://www.datagnss.com" target="_blank" rel="noopener" style="color: #006bff; text-decoration: none;">DATAGNSS</a> | <a href="update.html" style="color: #006bff; text-decoration: none;">Firmware Update</a>
+        </p>
+
+    </footer>
+
+    <script src="system-bundle.js"></script>
+</body>
+</html>

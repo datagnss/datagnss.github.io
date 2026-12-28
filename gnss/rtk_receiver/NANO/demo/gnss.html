@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="favicon.ico"><script src="bridge.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GNSS - NANO RTK Receiver Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="gnss">
+    <div class="container">
+        <div class="sticky-header-container">
+            <div class="main-header">
+                <div class="title-block">
+                    <a href="https://www.datagnss.com" target="_blank" rel="noopener">
+                        <img src="logo.png" alt="DATAGNSS" style="height: 35px; vertical-align: middle;">
+                    </a>
+                    <h1>NANO RTK Receiver Pro</h1>
+                </div>
+                <a href="advanced.html" style="color: #3498db; text-decoration: none; font-size: 13px; white-space: nowrap;">Advanced</a>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="receiver.html" id="nav-home" data-page-link="home">Home</a></li>
+                    <li><a href="gnss.html" id="nav-gnss" data-page-link="gnss">GNSS</a></li>
+                    <li><a href="settings.html" id="nav-settings" data-page-link="settings">Settings</a></li>
+                    <li><a href="system.html" id="nav-system" data-page-link="system">System</a></li>
+                </ul>
+            </nav>
+        </div>
+
+<div id="page-gnss" class="page active">
+            <div class="section">
+                <div class="section-header">
+                    <h2 style="margin: 0;">Receiver Settings</h2>
+                    <div style="display: flex; align-items: center;">
+                        <button class="scan-button" type="button" id="apply-gnss" style="display: none;">
+                            <div class="spinner" style="display: none;"></div>
+                            <span class="button-text">Apply</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="gnss-mode-rate-row">
+                        <div class="form-group">
+                            <label>Mode:
+                                <button type="button" class="help-icon" aria-label="GNSS mode help"
+                                    data-help-title="GNSS Mode"
+                                    data-help-text="Rover mode outputs the standard navigation NMEA profile. PPK mode adds RTCM3 MSM7 1077/1087/1097/1117/1127 to the Rover NMEA profile. Base mode outputs base-station RTCM at 1Hz. RawData mode outputs MSM7 and ephemeris data. Custom mode lets you select messages. Unconfigured mode disables automatic GNSS configuration."
+                                    data-help-src="gnss-mode.html">?</button>
+                            </label>
+                            <select id="gnss-mode">
+                                <option value="0">Rover</option>
+                                <option value="5">PPK</option>
+                                <option value="1">Base</option>
+                                <option value="4">RawData</option>
+                                <option value="3">Custom</option>
+                                <option value="2">Unconfigured</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Output Rate (Hz):
+                                <button type="button" class="help-icon" aria-label="Output rate help"
+                                    data-help-title="Output Rate"
+                                    data-help-text="The “Output Rates” setting is used to configure the data output rate, supporting options of 1/5/10Hz, which correspond to output intervals of 1000ms, 200ms, and 100ms, respectively."
+                                    data-help-src="output-rates.html">?</button>
+                            </label>
+                            <select id="gnss-output-rate">
+                                <option value="1">1 Hz</option>
+                                <option value="5">5 Hz</option>
+                                <option value="10">10 Hz</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="rtcm3-output-hint" style="display: none; margin-top: 8px; font-size: 13px;">
+                        <a href="advanced.html#rtcm3-output-setting">need output rtcm3 data?</a>
+                    </div>
+
+                    <div id="gnss-config-section">
+                        <div id="gnss-mode-tip" style="margin-top: 12px; margin-bottom: 8px; padding: 8px 5px; border-radius: 5px; background: #f5f7fb; color: #445; font-size: 13px; line-height: 1.5;">
+                            Rover mode outputs standard NMEA messages for navigation use. RTCM output stays disabled unless you switch to another mode.
+                        </div>
+                        <div id="ble-5hz-warning" style="display: none; margin-bottom: 8px; padding: 8px 5px; border-radius: 5px; background: #fff3cd; color: #856404; font-size: 13px; line-height: 1.5;">
+                            5Hz/10Hz output generates high data volume. iOS devices using BLE connection may experience instability. Please choose carefully.
+                        </div>
+                        <!-- Message Configuration Section -->
+                        <div id="message-config" style="display: none;">
+                            <div class="form-group">
+                                <label>Message Configuration:
+                                    <button type="button" class="help-icon" aria-label="Message configuration help"
+                                        data-help-title="Message Configuration"
+                                        data-help-text=""
+                                        data-help-src="message-config.html">?</button>
+                                </label>
+
+                                <!-- NMEA Messages -->
+                                <div id="nmea-config" class="message-group">
+                                    <h4 class="message-group-header" data-toggle="nmea">
+                                        <span class="toggle-icon">+</span>
+                                        <span class="message-title">NMEA Messages</span>
+                                        <label class="message-header-toggle">
+                                            <input type="checkbox" id="nmea-enabled">
+                                            <span>Enable</span>
+                                        </label>
+                                    </h4>
+                                    <div id="nmea-content" class="message-content" style="display: none;">
+                                        <div id="nmea-messages" style="margin-left: 20px; margin-top: 10px;">
+                                        <div class="message-item">
+                                            <label class="message-label" for="nmea-gga-period">GGA (GNSS Fix Data)</label>
+                                            <input type="checkbox" class="message-toggle" id="nmea-gga-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="nmea-gsa-period">GSA (GNSS DOP and Active Satellites)</label>
+                                            <input type="checkbox" class="message-toggle" id="nmea-gsa-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="nmea-rmc-period">RMC (Recommended Minimum)</label>
+                                            <input type="checkbox" class="message-toggle" id="nmea-rmc-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="nmea-gst-period">GST (GNSS Pseudorange Noise Statistics)</label>
+                                            <input type="checkbox" class="message-toggle" id="nmea-gst-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="nmea-gsv-period">GSV (GNSS Satellites in View)</label>
+                                            <input type="checkbox" class="message-toggle" id="nmea-gsv-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="nmea-zda-period">ZDA (Date & Time)</label>
+                                            <input type="checkbox" class="message-toggle" id="nmea-zda-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="nmea-txt-period">TXT (Text Transmission)</label>
+                                            <input type="checkbox" class="message-toggle" id="nmea-txt-period" value="1">
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+
+                                <!-- RTCM Messages -->
+                                <div id="rtcm-config" class="message-group" style="margin-top: 10px;">
+                                    <h4 class="message-group-header" data-toggle="rtcm">
+                                        <span class="toggle-icon">+</span>
+                                        <span class="message-title">RTCM Messages</span>
+                                        <label class="message-header-toggle">
+                                            <input type="checkbox" id="rtcm-enabled">
+                                            <span>Enable</span>
+                                        </label>
+                                    </h4>
+                                    <div id="rtcm-content" class="message-content" style="display: none;">
+                                        <div id="rtcm-messages" style="margin-left: 20px; margin-top: 10px;">
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1077-period">1077 (GPS MSM7)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1077-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1087-period">1087 (GLONASS MSM7)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1087-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1097-period">1097 (Galileo MSM7)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1097-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1117-period">1117 (QZSS MSM7)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1117-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1127-period">1127 (BeiDou MSM7)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1127-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1005-period">1005 (Antenna Reference Point)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1005-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1019-period">1019 (GPS Ephemeris)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1019-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1020-period">1020 (GLONASS Ephemeris)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1020-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1042-period">1042 (BeiDou Ephemeris)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1042-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1044-period">1044 (QZSS Ephemeris)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1044-period" value="1">
+                                        </div>
+                                        <div class="message-item">
+                                            <label class="message-label" for="rtcm-1046-period">1046 (Galileo Ephemeris)</label>
+                                            <input type="checkbox" class="message-toggle" id="rtcm-1046-period" value="1">
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Fixed Base Position Section -->
+                        <div id="fixed-position" style="display: none;">
+                            <div class="form-group">
+                                <label>Fixed Position Mode: <a href="advanced.html#survey-in" id="survey-in-advanced-link" style="font-size: 12px; color: #3498db; margin-left: 8px; display: none;">Config Survey-In</a></label>
+                                <select id="pos-mode">
+                                    <option value="2">Survey-In</option>
+                                    <option value="0">Fixed Lat/Lon/H</option>
+                                </select>
+                            </div>
+
+                            <!-- Survey-In Settings -->
+                            <div id="survey-in-inputs" style="display: none;">
+                                <div class="form-group">
+                                    <label>Minimum Duration (s):</label>
+                                    <input type="number" id="min-duration" value="30">
+                                </div>
+                                <div class="form-group">
+                                    <label>Accuracy Limit (mm):</label>
+                                    <input type="number" id="acc-limit" value="10000">
+                                </div>
+                            </div>
+
+                            <!-- LLA Coordinates -->
+                            <div id="lla-inputs" style="display: none;">
+                                <div class="form-group">
+                                    <label>Latitude:</label>
+                                    <input type="text" id="latitude" placeholder="Decimal degrees">
+                                </div>
+                                <div class="form-group">
+                                    <label>Longitude:</label>
+                                    <input type="text" id="longitude" placeholder="Decimal degrees">
+                                </div>
+                                <div class="form-group">
+                                    <label>Altitude:</label>
+                                    <input type="text" id="altitude" placeholder="Meters">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="rtcm-status" style="margin-top: 12px;">
+                        <span id="gnss-apply-status" style="color: #666;">Configure GNSS settings and click Apply to activate</span>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Choose a receiver mode and output rate.</summary>
+                    <p>Rover is for navigation. PPK includes NMEA and RTCM MSM7. Base shows fixed-position settings and sends corrections. Custom lets you choose messages, Raw sends observations and ephemerides, and Unconfigured leaves receiver settings to manual control.</p>
+                    <p>The available controls depend on the mode. On v3.5D, Rover mode and the 1 Hz output rate are fixed. On v3.5D receivers with RTCM3 output support, a link opens the advanced output settings. At 5 Hz or above on other models, the page warns that higher data volume may make iOS Bluetooth connections unstable. The question marks beside individual fields explain their options.</p>
+                </details>
+            </div>
+            <div id="rtcm-source-section" class="section">
+                <div class="section-header">
+                    <div class="section-title-with-help">
+                        <h2>RTK Correction Source</h2>
+
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label>Source:</label>
+                        <div class="input-group">
+                            <select id="rtcm-source">
+                                <option value="0">Bluetooth</option>
+                                <option value="1">External Port</option>
+                                <option value="2">NTRIP Client</option>
+                                <option value="3">TCP Client</option>
+                            </select>
+                            <div class="input-group-append">
+                                <button class="scan-button" type="button" id="apply-rtcm-source" style="display: none;">
+                                    <div class="spinner" style="display: none;"></div>
+                                    <span class="button-text">Apply</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="rtcm-status" style="margin-top: 8px; font-size: 14px;">
+                            <span id="rtcm-apply-status" style="color: #666;">Select a source and click Apply to change</span>
+                        </div>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Choose where corrections come from.</summary>
+                    <p>Select Bluetooth, External Port (Internal L6 on v3.5D), NTRIP Client, or TCP Client. The NTRIP or TCP settings appear when that input is selected.</p>
+                    <p>Use Bluetooth when a mobile app forwards corrections, or External Port when a radio supplies them. For a network source, enter the connection settings in the NTRIP or TCP card that appears.</p>
+                </details>
+            </div>
+            <div id="ntrip-client-section" class="section">
+                <div class="section-header ntrip-client-header">
+                    <div class="section-title-group">
+                        <div class="section-title-with-help">
+                            <h2>NTRIP Client</h2>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="ntrip-client-enabled">
+                            <label class="custom-control-label" for="ntrip-client-enabled">Enable</label>
+                        </div>
+                    </div>
+                    <div class="ntrip-client-header-actions">
+                        <a class="ntrip-client-check-link" href="https://online.gnsslab.net/rtcm/" target="_blank" rel="noopener noreferrer">Check stream compatibility</a>
+                        <button class="scan-button" type="button" id="apply-ntrip-client" style="display: none;">
+                            <div class="spinner" style="display: none;"></div>
+                            <span class="button-text">Apply</span>
+                        </button>
+                    </div>
+                </div>
+                    <div class="section-content">
+                        <div id="ntrip-client-config" style="display: none;">
+                            <div class="form-group" style="display: none;">
+                                <label>NTRIP Version:</label>
+                                <select id="ntrip-client-version">
+                                    <option value="1">v1</option>
+                                    <option value="2">v2</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="ntrip-client-service-row" style="display:none">
+                                <label for="ntrip-client-service-type">Service</label>
+                                <select class="form-control" id="ntrip-client-service-type">
+                                    <option value="custom">Custom caster</option>
+                                </select>
+                            </div>
+                            <div id="ntrip-client-manual-config">
+                                <div class="form-row">
+                                    <div class="form-group" style="flex: 2;">
+                                        <label for="ntrip-client-server">Server</label>
+                                        <input type="text" class="form-control" id="ntrip-client-server" placeholder="Enter server address">
+                                    </div>
+                                    <div class="form-group" style="flex: 1;">
+                                        <label for="ntrip-client-port">Port</label>
+                                        <input type="number" class="form-control" id="ntrip-client-port" value="2101">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ntrip-client-mountpoint">Mountpoint</label>
+                                    <input type="text" class="form-control" id="ntrip-client-mountpoint" placeholder="Enter mountpoint">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ntrip-client-username">Username</label>
+                                    <input type="text" class="form-control" id="ntrip-client-username" placeholder="Enter username">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ntrip-client-password">Password</label>
+                                    <div class="password-wrapper">
+                                        <input type="password" class="form-control" id="ntrip-client-password" placeholder="Enter password">
+                                        <button type="button" class="password-toggle" id="ntrip-client-password-toggle" aria-label="Show password">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" fill="none" stroke-width="1.5" />
+                                                <circle cx="12" cy="12" r="3" fill="none" stroke-width="1.5" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="ntrip-client-send-gga">
+                                    <label class="custom-control-label" for="ntrip-client-send-gga">Send GGA</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rtcm-status" style="margin-top: 5px;">
+                            <span id="ntrip-client-apply-status" role="status" style="color: #666;">Configure NTRIP client settings and click Apply to connect</span>
+                        </div>
+                    </div>
+                    <details class="card-help">
+                        <summary>Receive corrections from a caster.</summary>
+                        <p>Enable the client, enter the caster address, port, and mountpoint, and supply credentials if required. Click Apply and check the connection status. Turn on Send GGA if the caster needs your position.</p>
+                    </details>
+                </div>
+
+            <div id="tcp-client-section" style="display: none;" class="section">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <div class="section-title-with-help">
+                            <h2>TCP Client</h2>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="tcp-client-enabled">
+                            <label class="custom-control-label" for="tcp-client-enabled">Enable</label>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <button class="scan-button" type="button" id="apply-tcp-client" style="display: none;">
+                            <div class="spinner" style="display: none;"></div>
+                            <span class="button-text">Apply</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <input type="text" id="tcp-client-host" placeholder="xx.xx.xx.xx:yyyy">
+                    </div>
+                    <div class="rtcm-status" style="margin-top: 5px;">
+                        <span id="tcp-client-apply-status" style="color: #666;">Configure TCP client settings and click Apply to connect</span>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Receive corrections over TCP.</summary>
+                    <p>Enter the address and port of the TCP source and apply the settings. This card appears when TCP Client is the selected RTK correction source.</p>
+                </details>
+            </div>
+
+            <div id="ntrip-server-section" class="section">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <div class="section-title-with-help">
+                            <h2>NTRIP Server</h2>
+
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="ntrip-server-enabled">
+                            <label class="custom-control-label" for="ntrip-server-enabled">Enable</label>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <button class="scan-button" type="button" id="apply-ntrip-server" style="display: none;">
+                            <div class="spinner" style="display: none;"></div>
+                            <span class="button-text">Apply</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div id="ntrip-server-config" style="display: none;">
+                        <div class="form-group" id="ntrip-server-service-row" style="display:none">
+                            <label for="ntrip-server-service-type">Service</label>
+                            <select class="form-control" id="ntrip-server-service-type">
+                                <option value="custom">Custom caster</option>
+                            </select>
+                        </div>
+                        <div id="ntrip-server-manual-config">
+                            <div class="form-group" style="display: none;">
+                                <label for="ntrip-server-source">Source</label>
+                                <select class="form-control" id="ntrip-server-source">
+                                    <option value="0">GNSS Receiver</option>
+                                    <option value="1">External UART</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 2;">
+                                    <label for="ntrip-server-server">Server</label>
+                                    <input type="text" class="form-control" id="ntrip-server-server" placeholder="Enter server address">
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label for="ntrip-server-port">Port</label>
+                                    <input type="number" class="form-control" id="ntrip-server-port" value="2101">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ntrip-server-mountpoint">Mountpoint</label>
+                                <input type="text" class="form-control" id="ntrip-server-mountpoint" placeholder="Enter mountpoint">
+                            </div>
+                            <div class="form-group">
+                                <label for="ntrip-server-auth">Authentication</label>
+                                <input type="text" class="form-control" id="ntrip-server-auth" placeholder="Enter authentication">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rtcm-status" style="margin-top: 12px;">
+                        <span id="ntrip-server-apply-status" role="status" style="color: #666;">Configure NTRIP server settings and click Apply to start streaming</span>
+                    </div>
+                </div>
+                <details class="card-help">
+                    <summary>Send corrections to a caster.</summary>
+                    <p>Enable the server and enter the caster address, port, mountpoint, and authentication for your outgoing correction stream. Click Apply, then check the upstream connection status.</p>
+                    <p>No NTRIP server account? Apply from DATAGNSS caster <wbr>https://caster.gnsslab.net</p>
+                </details>
+            </div>
+
+            <div id="gnss-status" class="status" style="display: none;"></div>
+        </div>
+
+        <div class="help-modal" id="global-help-modal" aria-hidden="true">
+            <div class="help-modal-backdrop" data-help-close></div>
+            <div class="help-modal-content" role="dialog" aria-modal="true" aria-labelledby="global-help-modal-title" tabindex="-1">
+                <button type="button" class="help-modal-close" data-help-close aria-label="Close">&times;</button>
+                <h3 id="global-help-modal-title"></h3>
+                <div id="global-help-modal-body" class="help-modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p class="footer-links">
+            © 2013-2026 <a href="https://www.datagnss.com" target="_blank" rel="noopener" style="color: #006bff; text-decoration: none;">DATAGNSS</a> | <a href="update.html" style="color: #006bff; text-decoration: none;">Firmware Update</a>
+        </p>
+
+    </footer>
+
+    <script src="gnss-bundle.js"></script>
+</body>
+</html>
