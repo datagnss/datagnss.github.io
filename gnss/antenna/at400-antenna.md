@@ -25,7 +25,7 @@ It supports L1/L2/L5/L6 bands [new updated].
 
 |            Parameter            | Specification |
 | :-----------------------------: | :-----------: |
-|           Active gain           |   32.0±2dB   |
+|            LNA Gain             | 35 dB (Typical) |
 |          Noise figure          |  ≤1.8dB typ  |
 |            V.S.W.R.            |     ≤2.0     |
 |             voltage             |  DC3.3～5.5V  |
